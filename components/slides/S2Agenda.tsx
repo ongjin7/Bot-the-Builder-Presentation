@@ -141,9 +141,7 @@ export default function S2Agenda({ step }: { step: number }) {
       </h2>
 
       {/* Everything but the agenda steps back once the agenda appears */}
-      <div
-        className={`rv absolute inset-0 ${step >= 1 ? "opacity-55 saturate-50" : ""}`}
-      >
+      <div className="absolute inset-0">
         <div className="hand absolute left-[92px] top-[318px] text-[46px] leading-none text-ink-2">
           an architect and a bot, spinning ideas together…
         </div>
@@ -304,10 +302,6 @@ export default function S2Agenda({ step }: { step: number }) {
           </div>
           <div className="hand mt-4 text-[38px] leading-none text-ink">
             …and ideas become a building!
-          </div>
-          <div className="mono mt-2 text-[13px] text-ink-3">
-            LKCSB · rendered in BOT the Builder · illustrative concept, not a
-            verified design
           </div>
         </Rv>
       </div>

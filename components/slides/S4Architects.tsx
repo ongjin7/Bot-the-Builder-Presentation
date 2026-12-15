@@ -48,7 +48,7 @@ export default function S4Architects({ step }: { step: number }) {
         </div>
 
         <div className="grid flex-1 grid-cols-3 gap-[34px]" style={{ height: 440 }}>
-          <Rv step={step} at={0} until={2}>
+          <Rv step={step} at={0}>
             <Insight n="1" title="Inspiration can be expanded" so="Bring in unfamiliar cultures, environments and disciplines.">
               <div className="mb-3 flex gap-2">
                 <img src={IMG.srcBooks} alt="Architecture books" className="h-[86px] w-auto" />
@@ -57,7 +57,7 @@ export default function S4Architects({ step }: { step: number }) {
               Today: experience, books, web searches and brainstorming (F1). Ideation is still largely manual (F2).
             </Insight>
           </Rv>
-          <Rv step={step} at={1} until={2}>
+          <Rv step={step} at={1}>
             <Insight n="2" title="Context can inspire creativity" so="Treat the site as a source of ideas, not only a constraint.">
               A sloping site invites a basement; rivers, greenery and parks can shape identity (F5–F6).
               <span className="serif mt-3 block text-[25px] leading-tight text-ink">
@@ -65,7 +65,7 @@ export default function S4Architects({ step }: { step: number }) {
               </span>
             </Insight>
           </Rv>
-          <Rv step={step} at={2} until={2}>
+          <Rv step={step} at={2}>
             <Insight n="3" title="AI can offer more than visuals" so="Support the creative process that leads to the image.">
               <div className="mb-3 flex items-center gap-2">
                 <img src={IMG.katongPlan} alt="Katong location plan" className="h-[82px] w-[150px] border border-line bg-white object-cover" />

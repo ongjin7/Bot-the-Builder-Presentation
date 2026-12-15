@@ -80,7 +80,7 @@ export default function S6Iterations({ step }: { step: number }) {
 
       <div className="mt-[26px] flex gap-[40px]">
         {/* A — the ARCHITECT master prompt as a building */}
-        <Rv step={step} at={0} until={0} className="w-[392px] shrink-0">
+        <Rv step={step} at={0} className="w-[392px] shrink-0">
           <div className="mono text-[15px] text-ink-3">A · Master prompt</div>
           <div className="relative mt-3">
             {/* roof */}
@@ -107,7 +107,7 @@ export default function S6Iterations({ step }: { step: number }) {
 
         <div className="flex-1">
           {/* B — build and test */}
-          <Rv step={step} at={1} until={1} className="flex gap-[28px]">
+          <Rv step={step} at={1} className="flex gap-[28px]">
             <div className="w-[400px] shrink-0">
               <div className="mono text-[15px] text-ink-3">B · Rapid prototyping</div>
               <div className="mt-2 space-y-2">

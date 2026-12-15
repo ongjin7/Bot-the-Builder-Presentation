@@ -4,15 +4,15 @@ A seven-slide, browser-based presentation for **MGMT6114 Creative Idea Generatio
 
 **Five minutes to understand how we built BOT. Seven minutes to experience what BOT can build.**
 
-| # | Slide | Time | Build steps |
-|---|---|---:|---:|
-| 1 | BOT the Builder (cover) | 10 s | 1 |
-| 2 | Today, we build something different | 20 s | 2 |
-| 3 | It started with eleven ideas | 40 s | 4 |
-| 4 | Understanding how architects create | 50 s | 4 |
-| 5 | Before building BOT, we tested how it should think | 80 s | 4 |
-| 6 | From experiments to experience | 80 s | 5 |
-| 7 | Enough talking. Let's build. | 20 s | 2 |
+| # | Slide | Time |
+|---|---|---:|
+| 1 | BOT the Builder (cover) | 10 s |
+| 2 | Today, we build something different | 20 s |
+| 3 | It started with eleven ideas | 40 s |
+| 4 | Understanding how architects create | 50 s |
+| 5 | Before building BOT, we tested how it should think | 80 s |
+| 6 | From experiments to experience | 80 s |
+| 7 | Enough talking. Let's build. | 20 s |
 
 The live app is **BOT the Builder** at https://mgmt-6114-bot-the-builder.vercel.app/ (a separate repository and deployment).
 
@@ -22,7 +22,7 @@ The deck makes **no AI or API calls**. All images are pre-sized WebP files in `p
 
 | Key | Action |
 |---|---|
-| → · Space · Enter · Page Down | Next build step or slide |
+| → · Space · Enter · Page Down | Next slide |
 | ← · Backspace · Page Up | Previous |
 | 1–7 | Jump to a slide |
 | F | Full screen |
@@ -30,7 +30,8 @@ The deck makes **no AI or API calls**. All images are pre-sized WebP files in `p
 | P | Presenter window: notes, next slide, slide and total timers. It controls the main deck. |
 | ? | Shortcut help |
 
-- The URL tracks the position: `#/5` is slide 5, and `#/5.3` is slide 5, build step 3.
+- The URL tracks the position: `#/5` is slide 5.
+- There are no click-through builds: each slide opens with all of its content showing, so one press moves to the next slide.
 - The slide is a fixed 1920 × 1080 canvas, scaled to any screen and letterboxed. Nothing scrolls.
 - On-screen controls appear when the mouse moves and hide after about 3 seconds.
 - On slide 7:
