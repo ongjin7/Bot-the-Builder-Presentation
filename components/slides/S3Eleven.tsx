@@ -1,5 +1,5 @@
+import type { ReactNode } from "react";
 import { IMG } from "@/lib/assets";
-import { Arrow } from "../ui";
 
 // Read from the whiteboard (report Appendix A1).
 const ELEVEN = [
@@ -39,125 +39,152 @@ const CELL: Record<R, { bg: string; fg: string; t: string }> = {
   L: { bg: "#ece8de", fg: "#6b6c76", t: "Low" },
 };
 
-function StageHead({
+/* Grid: four stages separated by three equal gutters, each holding one arrow. */
+const COLS = [372, 262, 528, 402];
+const GUTTER = 60;
+const HEAD_H = 132;
+
+function Stage({
+  w,
   n,
   label,
-  sub,
+  tag,
+  children,
 }: {
+  w: number;
   n: string;
   label: string;
-  sub: string;
+  tag: string;
+  children: ReactNode;
 }) {
   return (
-    <div className="flex items-end gap-4 border-b-[5px] border-ink pb-3">
-      <span className="display text-[156px] leading-[0.76] text-cobalt">
-        {n}
-      </span>
-      <span className="pb-1">
-        <span className="display block text-[38px] leading-none">{label}</span>
-        {sub && (
-          <span className="mono mt-2 block whitespace-pre-line text-[15px] font-semibold leading-snug tracking-wide text-ink-2">
-            {sub}
-          </span>
-        )}
-      </span>
+    <div className="shrink-0" style={{ width: w }}>
+      <div
+        className="flex items-end gap-4 border-b-[5px] border-ink pb-3"
+        style={{ height: HEAD_H }}
+      >
+        <span className="display text-[150px] leading-[0.74] text-cobalt">
+          {n}
+        </span>
+        <span className="display pb-[2px] text-[36px] leading-none text-ink">
+          {label}
+        </span>
+      </div>
+      <div className="mono mt-4 inline-block bg-cobalt-50 px-2 py-[3px] text-[14px] font-semibold uppercase tracking-[0.08em] text-navy">
+        {tag}
+      </div>
+      <div className="mt-4">{children}</div>
     </div>
   );
 }
 
-function Join() {
+function Gutter() {
   return (
-    <div className="flex w-[54px] shrink-0 justify-center pt-[62px]">
-      <Arrow className="h-[30px] w-[50px]" color="#e2402a" width={4} />
+    <div
+      className="relative shrink-0"
+      style={{ width: GUTTER, height: HEAD_H }}
+    >
+      <svg
+        viewBox="0 0 40 20"
+        className="absolute left-1/2 top-[58px] h-[22px] w-[40px] -translate-x-1/2"
+        aria-hidden="true"
+      >
+        <path
+          d="M2 10 H34 M26 3 L35 10 L26 17"
+          fill="none"
+          stroke="#e2402a"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
     </div>
+  );
+}
+
+function Chip({
+  children,
+  on = false,
+  big = false,
+}: {
+  children: ReactNode;
+  on?: boolean;
+  big?: boolean;
+}) {
+  return (
+    <span
+      className={`inline-block border-2 px-3 font-medium ${big ? "py-[6px] text-[28px]" : "py-[2px] text-[20px]"} ${on ? "border-cobalt bg-cobalt text-white" : "border-ink bg-sheet text-ink"}`}
+    >
+      {children}
+    </span>
   );
 }
 
 /** 03 — Divergence to convergence: 11 → 5 → 4 lenses → 1. */
 export default function S3Eleven() {
   return (
-    <div className="grid-paper absolute inset-0 px-[88px] pt-[96px]">
-      <h2 className="display mt-[18px] text-[100px] text-ink">
+    <div className="grid-paper absolute inset-0 px-[88px] pt-[76px]">
+      <h2 className="display text-[100px] leading-none text-ink">
         It started with <span className="text-cobalt">eleven ideas.</span>
       </h2>
 
-      <div className="mt-[40px] flex items-start">
-        {/* 11 — diverge */}
-        <div className="w-[420px] shrink-0">
-          <StageHead
-            n="11"
-            label="Domains"
-            sub={"Divergent thinking\nDefer judgement"}
-          />
-          <div className="mt-5 flex flex-wrap gap-[9px]">
+      <div className="mt-[52px] flex items-start">
+        {/* 11 */}
+        <Stage
+          w={COLS[0]}
+          n="11"
+          label="Domains"
+          tag="Divergent thinking · defer judgement"
+        >
+          <div className="flex flex-wrap gap-[8px]">
             {ELEVEN.map((d) => (
-              <span
-                key={d}
-                className={`border-2 px-3 py-[2px] text-[22px] font-medium ${d === "Architecture" ? "border-cobalt bg-cobalt text-white" : "border-ink bg-sheet"}`}
-              >
+              <Chip key={d} on={d === "Architecture"}>
                 {d}
-              </span>
+              </Chip>
             ))}
           </div>
-          <div className="mt-7 flex items-start gap-5">
-            <div className="tape relative w-[236px] shrink-0 rotate-[-1.5deg] bg-white p-[7px] shadow-[0_10px_24px_-12px_rgb(0_0_0/0.45)]">
-              <img
-                src={IMG.whiteboard}
-                alt="Our brainstorming whiteboard: ideas, shortlist and 'systems thinking to converge'"
-                className="block w-full"
-              />
-              <div className="mono mt-1 text-[12px] text-ink-3">
-                Our whiteboard
-              </div>
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="serif text-[27px] leading-[1.05] text-ink">
-                “Goals as hypotheses”
-              </div>
-              <div className="mt-2 text-[17px] leading-snug text-ink-2">
-                We let our project direction emerge rather than deciding it
-                upfront.
-              </div>
-              <div className="mono mt-2 text-[13px] text-ink-3">
-                March (1971)
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <Join />
-
-        {/* 5 — shortlist, unranked */}
-        <div className="w-[292px] shrink-0">
-          <StageHead n="5" label="Shortlisted" sub="Convergent thinking" />
-          <div className="mt-6 flex flex-col items-start gap-y-3">
-            {SHORTLIST.map((d, i) => (
-              <span
-                key={d}
-                className={`display px-2 text-[44px] leading-[1.05] ${d === "Architecture" ? "bg-cobalt text-white" : "border-2 border-ink bg-sheet text-ink"}`}
-                style={{
-                  transform: `rotate(${[-2, 1.5, -1, 2, -1.5][i]}deg)`,
-                  marginLeft: [0, 34, 6, 22, 44][i],
-                }}
-              >
-                {d}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <Join />
-
-        {/* 4 lenses — assess */}
-        <div className="w-[530px] shrink-0">
-          <StageHead
-            n="4"
-            label="Assessment lenses"
-            sub="IDEO’s three + our own"
+          <img
+            src={IMG.whiteboard}
+            alt="Our brainstorming whiteboard"
+            className="mt-5 block h-[150px] w-full border-[5px] border-white object-cover shadow-[0_8px_18px_-8px_rgb(0_0_0/0.45)]"
+            style={{ objectPosition: "50% 40%" }}
           />
+          <div className="mt-4 flex items-baseline gap-3">
+            <span className="serif text-[26px] leading-none text-ink">
+              “Goals as hypotheses”
+            </span>
+            <span className="mono text-[12px] text-ink-3">March (1971)</span>
+          </div>
+          <div className="mt-[6px] text-[17px] leading-snug text-ink-2">
+            We let our direction emerge rather than deciding it upfront.
+          </div>
+        </Stage>
+
+        <Gutter />
+
+        {/* 5 */}
+        <Stage w={COLS[1]} n="5" label="Shortlisted" tag="Convergent thinking">
+          <div className="flex flex-wrap gap-[12px]">
+            {SHORTLIST.map((d) => (
+              <Chip key={d} big on={d === "Architecture"}>
+                {d}
+              </Chip>
+            ))}
+          </div>
+        </Stage>
+
+        <Gutter />
+
+        {/* 4 */}
+        <Stage
+          w={COLS[2]}
+          n="4"
+          label="Assessment lenses"
+          tag="IDEO’s three + our own"
+        >
           <table
-            className="mt-4 w-full border-separate"
-            style={{ borderSpacing: "5px 6px" }}
+            className="w-full border-separate"
+            style={{ borderSpacing: "4px 5px", margin: "-5px -4px" }}
           >
             <thead>
               <tr>
@@ -165,7 +192,7 @@ export default function S3Eleven() {
                 {LENSES.map((l, i) => (
                   <th
                     key={l}
-                    className={`h-[60px] w-[98px] px-1 align-middle text-[16px] font-semibold leading-[1.1] ${i === 3 ? "bg-signal text-ink" : "bg-[#e7e3d6] text-ink-2"}`}
+                    className={`h-[52px] w-[94px] px-1 align-middle text-[15px] font-semibold leading-[1.1] ${i === 3 ? "bg-signal text-ink" : "bg-[#e7e3d6] text-ink-2"}`}
                   >
                     {l}
                   </th>
@@ -176,19 +203,19 @@ export default function S3Eleven() {
               {MATRIX.map((row) => (
                 <tr key={row.d}>
                   <td
-                    className={`pr-2 text-right text-[22px] font-semibold ${row.d === "Architecture" ? "text-cobalt" : "text-ink"}`}
+                    className={`pr-2 text-right text-[20px] font-semibold ${row.d === "Architecture" ? "text-cobalt" : "text-ink"}`}
                   >
                     {row.d}
                   </td>
                   {row.r.map((r, i) => (
                     <td
                       key={i}
-                      className="mono h-[46px] text-center text-[17px] font-semibold uppercase"
+                      className="mono h-[42px] text-center text-[16px] font-semibold uppercase"
                       style={{
                         background: CELL[r].bg,
                         color: CELL[r].fg,
-                        outline: i === 3 ? "4px solid #f1cf54" : "none",
-                        outlineOffset: 0,
+                        boxShadow:
+                          i === 3 ? "inset 0 0 0 3px #f1cf54" : undefined,
                       }}
                     >
                       {CELL[r].t}
@@ -198,60 +225,92 @@ export default function S3Eleven() {
               ))}
             </tbody>
           </table>
-          <div className="mt-4 border-l-[6px] border-signal pl-3 text-[19px] leading-snug text-ink-2">
-            <b className="text-ink">Creative Opportunity</b>: our additional
-            lens, assessing the scope for unconventional ideation and human–AI
+          <div className="mt-4 border-l-[6px] border-signal pl-3 text-[17px] leading-snug text-ink-2">
+            <b className="text-ink">Creative Opportunity</b>: our own lens,
+            assessing the scope for unconventional ideation and human–AI
             creative exploration.
           </div>
-          <div className="mono mt-2 text-[13px] text-ink-3">
+          <div className="mono mt-2 text-[12px] text-ink-3">
             Preliminary qualitative assessment by the team.
           </div>
-        </div>
+        </Stage>
 
-        <Join />
+        <Gutter />
 
-        {/* 1 — selected */}
-        <div className="min-w-0 flex-1">
-          <StageHead n="1" label="Domain selected" sub="" />
-          <div className="mt-5 bg-cobalt px-5 py-4 text-white shadow-[0_20px_40px_-20px_rgb(23_37_143/0.7)]">
-            <div className="display text-[58px] leading-none">Architecture</div>
+        {/* 1 */}
+        <Stage
+          w={COLS[3]}
+          n="1"
+          label="Domain selected"
+          tag="Exploration vs exploitation"
+        >
+          <div className="bg-cobalt px-5 pb-4 pt-3 text-white shadow-[0_18px_36px_-18px_rgb(23_37_143/0.7)]">
+            <div className="display text-[60px] leading-none">Architecture</div>
             <div className="mono mt-1 text-[14px] font-semibold text-signal">
               High on all four lenses
             </div>
           </div>
-
-          <div className="mt-5 border-2 border-dashed border-ink-3 px-4 py-3">
-            <div className="display text-[25px] leading-none text-ink-3">
-              Gaming · the familiar choice
+          <div className="mt-5 grid grid-cols-[150px_1fr] gap-x-4 gap-y-5">
+            <div>
+              <div className="mono text-[12px] font-semibold uppercase tracking-wider text-ink-3">
+                Familiar
+              </div>
+              <div className="display text-[27px] leading-none text-ink-3">
+                Gaming
+              </div>
             </div>
-            <div className="mt-2 text-[17px] leading-snug text-ink-2">
+            <div className="text-[16px] leading-snug text-ink-2">
               Existing team expertise, but generative AI was already established
               in game ideation and prototyping.
             </div>
-          </div>
-          <div className="mt-3 border-l-[6px] border-cobalt bg-cobalt-50 px-4 py-3">
-            <div className="display text-[25px] leading-none text-cobalt">
-              Architecture · the exploratory choice
+            <div>
+              <div className="mono text-[12px] font-semibold uppercase tracking-wider text-cobalt">
+                Exploratory
+              </div>
+              <div className="display text-[27px] leading-none text-cobalt">
+                Architecture
+              </div>
             </div>
-            <div className="mt-2 text-[17px] leading-snug text-ink">
+            <div className="text-[16px] font-medium leading-snug text-ink">
               Beyond our existing expertise, with greater perceived opportunity
               for AI-assisted creativity.
             </div>
           </div>
-          <div className="mono mt-2 whitespace-nowrap text-[12px] text-ink-3">
-            Exploration vs. exploitation · March (1991)
-          </div>
-        </div>
+          <div className="mono mt-4 text-[12px] text-ink-3">March (1991)</div>
+        </Stage>
       </div>
 
-      <div className="absolute inset-x-[88px] bottom-[48px] flex items-center gap-5 bg-signal px-7 py-4">
-        <span className="mono shrink-0 bg-ink px-3 py-1 text-[15px] text-white">
-          Takeaway
-        </span>
-        <span className="text-[32px] font-semibold leading-tight text-ink">
-          We chose architecture for its creative potential, not simply our
-          existing expertise.
-        </span>
+      {/* Takeaway, leading into the practitioner interview */}
+      <div className="absolute inset-x-[88px] bottom-[48px] flex items-stretch">
+        <div className="flex flex-1 items-center gap-5 bg-signal px-7 py-4">
+          <span className="mono shrink-0 bg-ink px-3 py-1 text-[15px] text-white">
+            Takeaway
+          </span>
+          <span className="text-[28px] font-semibold leading-tight text-ink">
+            We chose architecture for its creative potential, not simply our
+            existing expertise.
+          </span>
+        </div>
+        <div className="flex w-[560px] shrink-0 items-center gap-4 bg-ink px-7 py-4 text-white">
+          <span className="text-[23px] leading-snug">
+            <span className="serif italic text-signal">But</span> we went one
+            step further: we engaged a practising architect to validate it.
+          </span>
+          <svg
+            viewBox="0 0 40 20"
+            className="h-[22px] w-[40px] shrink-0"
+            aria-hidden="true"
+          >
+            <path
+              d="M2 10 H34 M26 3 L35 10 L26 17"
+              fill="none"
+              stroke="#f1cf54"
+              strokeWidth="3.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
       </div>
     </div>
   );
