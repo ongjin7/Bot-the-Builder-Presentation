@@ -160,12 +160,22 @@ export default function S3Eleven() {
           tag="Convergent thinking"
           delay={250}
         />
-        <Head
-          n="4"
-          name="The lenses"
-          tag="IDEO’s three + our own"
-          delay={500}
-        />
+        {/* The four lenses: the method between five and one, set as an evaluation sheet rather than a stage number */}
+        <div className="rise flex items-end" style={at(500)}>
+          <div className="w-full border-2 border-ink bg-sheet px-5 pb-3 pt-2 shadow-[6px_6px_0_#1c1d24]">
+            <div className="flex items-center justify-between">
+              <span className="mono text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-3">
+                Evaluation sheet
+              </span>
+            </div>
+            <div className="display mt-1 text-[54px] leading-[0.95] text-ink">
+              The four <span className="text-cobalt">lenses</span>
+            </div>
+            <div className="hand text-[26px] leading-none text-ink-2">
+              Assessing our five shortlisted domains
+            </div>
+          </div>
+        </div>
 
         {/* Column 4: the reveal, spanning every row */}
         <div
@@ -224,11 +234,17 @@ export default function S3Eleven() {
           className="relative col-span-3 grid items-center gap-x-[40px]"
           style={{ gridTemplateColumns: "372px 250px 528px", marginRight: -40 }}
         >
-          <div className="absolute inset-x-0 top-1/2 h-0 border-t-2 border-ink" />
           {[0, 1, 2].map((i) => (
             <div key={i} className="relative h-full">
-              <span className="absolute left-0 top-1/2 block h-[22px] w-[2px] -translate-y-1/2 rotate-45 bg-ink" />
-              <span className="absolute left-0 top-1/2 block h-[30px] w-[2px] -translate-y-1/2 bg-ink" />
+              <span
+                className={`absolute left-0 right-[-40px] top-1/2 h-0 border-t-2 border-ink ${i === 2 ? "border-dashed" : ""}`}
+              />
+              {i < 2 && (
+                <>
+                  <span className="absolute left-0 top-1/2 block h-[22px] w-[2px] -translate-y-1/2 rotate-45 bg-ink" />
+                  <span className="absolute left-0 top-1/2 block h-[30px] w-[2px] -translate-y-1/2 bg-ink" />
+                </>
+              )}
             </div>
           ))}
           <span className="absolute right-0 top-1/2 block h-[12px] w-[12px] -translate-y-1/2 translate-x-1/2 rounded-full bg-cobalt" />
