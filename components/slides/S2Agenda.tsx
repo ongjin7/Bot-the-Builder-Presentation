@@ -1,182 +1,180 @@
 import { IMG } from "@/lib/assets";
-import { BotMascot, Rv } from "../ui";
+import { Rv } from "../ui";
 
-/* Every word on this storyboard comes from BOT's LKCSB demo journey (lib/journeys.ts, slot A). */
-const IDEAS = [
-  { name: "Campus cloister", d: "near", c: "#293fd5" },
-  { name: "Tropical verandah", d: "middle", c: "#f1cf54" },
-  { name: "Terraced hillside", d: "far", c: "#e2402a" },
-];
+const INK = "#1c1d24";
+const COBALT = "#293fd5";
+const SIGNAL = "#f1cf54";
+const ROUTE = "#e2402a";
+const SHEET = "#fbfaf6";
 
-/** The architect, drawn in the same geometric line style as BOT. Faces right, towards the building. */
-function Architect({ className = "" }: { className?: string }) {
+/** Crayon look: wobble the line, then let the paper show through as grain. */
+function CrayonFilter() {
   return (
-    <svg viewBox="0 0 150 300" className={className} aria-hidden="true">
-      <g stroke="#1c1d24" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
-        {/* legs + shoes */}
-        <path d="M50 182 L46 282 L66 282 L74 206 L82 282 L102 282 L98 182 Z" fill="#1c1d24" />
-        <path d="M42 284 L68 284 L68 292 L36 292 Z" fill="#1c1d24" />
-        <path d="M80 284 L106 284 L114 292 L80 292 Z" fill="#1c1d24" />
-        {/* drawing roll under the left arm */}
-        <g transform="rotate(-24 38 126)">
-          <rect x="2" y="117" width="72" height="18" rx="3" fill="#f1cf54" />
-          <ellipse cx="2" cy="126" rx="4" ry="9" fill="#fbfaf6" />
-          <line x1="22" y1="117" x2="22" y2="135" strokeWidth="2" />
-        </g>
-        {/* jacket */}
-        <path d="M42 84 Q74 72 106 84 L114 186 L34 186 Z" fill="#293fd5" />
-        <path d="M62 80 L74 110 L86 80" fill="#fbfaf6" />
-        <line x1="74" y1="110" x2="74" y2="186" />
-        {/* left arm (holding the roll) */}
-        <path d="M44 90 L30 148 L46 152" fill="none" />
-        {/* right arm, pointing up to the building */}
-        <path d="M104 90 L128 62 L140 38" fill="none" />
-        <circle cx="141" cy="35" r="6" fill="#fbfaf6" />
-        {/* head */}
-        <line x1="74" y1="64" x2="74" y2="78" />
-        <circle cx="74" cy="42" r="24" fill="#fbfaf6" />
-        <path d="M50 40 Q50 14 74 14 Q98 14 98 38 Q88 26 72 28 Q58 30 50 40 Z" fill="#1c1d24" />
-        <circle cx="70" cy="44" r="7" fill="none" strokeWidth="2.5" />
-        <circle cx="88" cy="44" r="7" fill="none" strokeWidth="2.5" />
-        <line x1="77" y1="44" x2="81" y2="44" strokeWidth="2.5" />
-        <path d="M78 56 Q84 59 90 55" fill="none" strokeWidth="2.5" />
-      </g>
+    <svg width="0" height="0" className="absolute" aria-hidden="true">
+      <defs>
+        <filter id="crayon" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="wobble" />
+          <feDisplacementMap in="SourceGraphic" in2="wobble" scale="4" xChannelSelector="R" yChannelSelector="G" result="wobbly" />
+          <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8" result="grain" />
+          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.55" result="mask" />
+          <feComposite in="wobbly" in2="mask" operator="in" />
+        </filter>
+      </defs>
     </svg>
   );
 }
 
-function Node({ n, label }: { n: string; label: string }) {
+/** The architect at the drafting table, pencil in hand. */
+function Architect() {
   return (
-    <div className="flex items-center gap-4">
-      <span className="mono grid h-[38px] w-[38px] shrink-0 place-items-center rounded-full border-[3px] border-route bg-paper text-[15px] font-semibold text-ink">{n}</span>
-      <span className="mono text-[18px] font-semibold uppercase tracking-[0.14em] text-ink-2">{label}</span>
-    </div>
+    <g transform="translate(330 560) scale(1.4)" strokeWidth="3.6">
+      <path d="M50 182 L46 282 L66 282 L74 206 L82 282 L102 282 L98 182 Z" fill="#3a3b46" />
+      <path d="M40 284 L68 284 L68 293 L34 293 Z" fill={INK} />
+      <path d="M80 284 L106 284 L116 293 L80 293 Z" fill={INK} />
+      <path d="M42 84 Q74 72 106 84 L114 186 L34 186 Z" fill={COBALT} />
+      <path d="M62 80 L74 110 L86 80" fill={SHEET} />
+      <path d="M44 92 L34 150 L48 156" fill="none" />
+      {/* arm reaching to the board with a pencil */}
+      <path d="M104 92 L136 124 L170 118" fill="none" />
+      <path d="M168 104 L196 132" stroke={SIGNAL} strokeWidth="9" />
+      <path d="M196 132 L202 138" strokeWidth="3" />
+      <line x1="74" y1="64" x2="74" y2="78" />
+      <circle cx="74" cy="42" r="24" fill={SHEET} />
+      <path d="M50 40 Q50 14 74 14 Q98 14 98 38 Q88 26 72 28 Q58 30 50 40 Z" fill={INK} />
+      <circle cx="66" cy="44" r="7.5" fill="#fff" strokeWidth="2.6" />
+      <circle cx="88" cy="44" r="7.5" fill="#fff" strokeWidth="2.6" />
+      <line x1="73.5" y1="43" x2="80.5" y2="43" strokeWidth="2.6" />
+      <circle cx="67" cy="45" r="2.4" fill={INK} stroke="none" />
+      <circle cx="89" cy="45" r="2.4" fill={INK} stroke="none" />
+      <path d="M70 58 Q78 64 86 58" fill="none" strokeWidth="2.6" />
+      <circle cx="96" cy="54" r="4.5" fill="#f4a9a0" stroke="none" />
+      <circle cx="58" cy="54" r="4.5" fill="#f4a9a0" stroke="none" />
+    </g>
   );
 }
 
-/** 02 — From a brief to a building: the architect and BOT, from first ideas to a render, then today's two parts. */
+/** BOT (same geometry as the app's mascot), waving a spanner. */
+function Bot() {
+  return (
+    <g transform="translate(858 696) scale(1.9)" strokeWidth="2.8">
+      <line x1="88" y1="92" x2="112" y2="70" />
+      <line x1="112" y1="70" x2="122" y2="44" />
+      <rect x="112" y="28" width="30" height="14" rx="3" fill={COBALT} transform="rotate(28 127 35)" />
+      <circle cx="112" cy="70" r="5" fill="#fff" />
+      <line x1="32" y1="92" x2="12" y2="80" />
+      <line x1="60" y1="20" x2="60" y2="32" />
+      <path d="M60 4 L68 12 L60 20 L52 12 Z" fill={SIGNAL} />
+      <rect x="24" y="32" width="72" height="40" rx="12" fill="#fff" />
+      <circle cx="48" cy="52" r="11" fill="#fff" />
+      <circle cx="46" cy="52" r="7" fill={COBALT} />
+      <path d="M68 50 Q76 58 84 50" fill="none" />
+      <rect x="32" y="78" width="56" height="40" rx="8" fill={COBALT} />
+      <rect x="40" y="86" width="22" height="18" rx="3" fill="#cbd1f7" />
+      <circle cx="76" cy="90" r="4" fill={SIGNAL} />
+      <line x1="68" y1="100" x2="82" y2="100" stroke="#fff" />
+      <line x1="68" y1="107" x2="80" y2="107" stroke="#fff" />
+      <line x1="60" y1="118" x2="60" y2="130" />
+      <line x1="60" y1="130" x2="40" y2="146" />
+      <line x1="60" y1="130" x2="80" y2="146" />
+      <line x1="60" y1="130" x2="60" y2="146" />
+    </g>
+  );
+}
+
+/** 02 — An architect and BOT spinning ideas into a building; then today's two parts. */
 export default function S2Agenda({ step }: { step: number }) {
   return (
     <div className="grid-paper absolute inset-0 overflow-hidden">
-      {/* The building: pencil sketch, then reality sweeps in */}
-      <div className="fade-left absolute inset-y-0 left-[600px] right-0">
-        <img src={IMG.lkFuse} alt="BOT's pencil sketch of Verandah Cloister" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: "50% 58%" }} />
-        <img src={IMG.lkDay} alt="BOT's render of the LKCSB residential transformation" className="reality absolute inset-0 h-full w-full object-cover" style={{ objectPosition: "44% 50%" }} />
-        <div
-          className="absolute inset-0"
-          style={{ background: "radial-gradient(ellipse 46% 42% at 16% 100%, rgb(244 241 231 / 0.96) 0%, rgb(244 241 231 / 0.75) 45%, transparent 100%)" }}
-        />
-      </div>
-
-      {/* Route that ties the story together */}
-      <svg viewBox="0 0 1920 1080" className="bp-fade pointer-events-none absolute inset-0 h-full w-full" style={{ animationDelay: "300ms" }} aria-hidden="true">
-        <path d="M107 449 V849 M444 849 H616" fill="none" stroke="#e2402a" strokeWidth="3.5" strokeDasharray="10 10" />
-      </svg>
+      <CrayonFilter />
 
       {/* Headline */}
       <h2 className="display absolute left-[88px] top-[84px] text-[112px] leading-[0.86] text-ink">
         Today, we build
         <br />
-        <span className="text-cobalt">something</span>
-        <br />
-        <span className="text-cobalt">different.</span>
+        <span className="text-cobalt">something different.</span>
       </h2>
+      <div className="hand absolute left-[92px] top-[318px] text-[46px] leading-none text-ink-2">an architect and a bot, spinning ideas together…</div>
 
-      {/* 01 · The brief */}
-      <Rv step={step} at={0} delay={300} className="absolute left-[88px] top-[430px] w-[480px]">
-        <Node n="01" label="A brief" />
-        <div className="ml-[56px] mt-3 flex gap-4 border-2 border-ink bg-sheet p-4 shadow-[6px_6px_0_#1c1d24]">
-          <div className="flex-1">
-            <div className="mono text-[13px] uppercase tracking-wider text-ink-3">LKCSB · 50 Stamford Road</div>
-            <div className="serif mt-1 text-[23px] leading-[1.15] text-ink">Reimagine an educational landmark as an urban residential community.</div>
-          </div>
-          <img src={IMG.lkSite} alt="LKCSB site map" className="h-[92px] w-[92px] shrink-0 border border-line object-cover" style={{ objectPosition: "62% 70%" }} />
+      {/* The scene */}
+      <svg viewBox="0 0 1920 1080" className="absolute inset-0 h-full w-full" aria-hidden="true">
+        <g filter="url(#crayon)" stroke={INK} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
+          {/* ground */}
+          <path d="M240 982 C 500 974, 800 990, 1160 978" fill="none" strokeWidth="6" />
+          {/* drafting table */}
+          <path d="M560 716 L842 668 L858 732 L574 782 Z" fill={SHEET} />
+          <path d="M610 760 L652 728 M640 754 L700 712 M690 748 L760 700 M760 735 L800 706" stroke={COBALT} strokeWidth="4" fill="none" />
+          <path d="M604 778 L584 980 M820 738 L846 980 M594 880 L834 860" fill="none" />
+
+          <Architect />
+          <Bot />
+
+          {/* the idea swirl, from the board up to the building */}
+          <path
+            className="bp-fade"
+            d="M716 690 C 640 590, 760 520, 820 572 C 880 624, 780 690, 740 610 C 690 500, 880 420, 960 480 C 1030 532, 960 600, 930 540 C 890 460, 1030 380, 1110 410 C 1170 432, 1190 440, 1236 420"
+            fill="none"
+            stroke={COBALT}
+            strokeWidth="7"
+            style={{ animationDelay: "400ms" }}
+          />
+
+          {/* doodles riding the swirl */}
+          <g className="bp-fade" style={{ animationDelay: "700ms" }}>
+            <circle cx="620" cy="520" r="30" fill={SIGNAL} />
+            <path d="M606 552 L634 552 M608 564 L632 564" fill="none" />
+            <path d="M620 470 L620 452 M576 488 L562 476 M664 488 L678 476" fill="none" stroke={SIGNAL} strokeWidth="6" />
+          </g>
+          <g className="bp-fade" style={{ animationDelay: "1000ms" }}>
+            <path d="M860 370 L871 398 L901 399 L878 418 L886 447 L860 431 L834 447 L842 418 L819 399 L849 398 Z" fill={ROUTE} />
+          </g>
+          <g className="bp-fade" style={{ animationDelay: "1300ms" }}>
+            <path d="M1010 600 L1010 552 Q1036 518 1062 552 L1062 600" fill="none" stroke={ROUTE} strokeWidth="6" />
+            <path d="M996 600 L1076 600" fill="none" />
+          </g>
+          <g className="bp-fade" style={{ animationDelay: "1600ms" }}>
+            <path d="M1050 330 Q1090 280 1130 320 Q1090 368 1050 330 Z" fill="#7cc27a" />
+            <path d="M1052 330 L1124 322" fill="none" strokeWidth="3" />
+          </g>
+          <g className="bp-fade" stroke={SIGNAL} strokeWidth="6" fill="none" style={{ animationDelay: "1900ms" }}>
+            <path d="M740 420 l0 30 M725 435 l30 0" />
+            <path d="M1180 520 l0 26 M1167 533 l26 0" />
+            <path d="M960 300 l0 24 M948 312 l24 0" />
+          </g>
+        </g>
+      </svg>
+
+      {/* …and it becomes a building */}
+      <Rv step={step} at={0} delay={1600} from="scale" className="absolute left-[1250px] top-[96px] w-[600px]">
+        <div className="relative rotate-[2deg]">
+          <img src={IMG.lkDay} alt="BOT's render of the LKCSB residential transformation" className="block aspect-[3/2] w-full object-cover" />
+          <svg viewBox="0 0 600 400" preserveAspectRatio="none" className="pointer-events-none absolute -inset-[10px] h-[calc(100%+20px)] w-[calc(100%+20px)]" aria-hidden="true">
+            <rect x="6" y="6" width="588" height="388" fill="none" stroke={COBALT} strokeWidth="10" filter="url(#crayon)" />
+          </svg>
+          <span className="absolute -top-[16px] left-1/2 block h-[30px] w-[120px] -translate-x-1/2 -rotate-3 bg-signal/85" />
         </div>
+        <div className="hand mt-4 text-[38px] leading-none text-ink">…and ideas become a building!</div>
+        <div className="mono mt-2 text-[13px] text-ink-3">LKCSB · rendered in BOT the Builder · illustrative concept, not a verified design</div>
       </Rv>
 
-      {/* 02 · The ideas */}
-      <Rv step={step} at={0} delay={800} className="absolute left-[88px] top-[640px] w-[620px]">
-        <Node n="02" label="Unexpected ideas" />
-        <div className="ml-[56px] mt-3 flex flex-wrap gap-[10px]">
-          {IDEAS.map((x, i) => (
-            <span
-              key={x.name}
-              className="flex items-center gap-2 border-2 border-ink bg-sheet py-[5px] pl-3 pr-2 text-[18px] font-semibold"
-              style={{ transform: `rotate(${[-1.5, 1, -0.5][i]}deg)` }}
-            >
-              <span className="block h-[12px] w-[12px] rounded-full" style={{ background: x.c }} />
-              {x.name}
-              <span className="mono bg-paper-2 px-[5px] text-[11px] uppercase text-ink-3">{x.d}</span>
-            </span>
-          ))}
-        </div>
-      </Rv>
-
-      {/* 03 · Together */}
-      <Rv step={step} at={0} delay={1300} className="absolute left-[88px] top-[830px]">
-        <Node n="03" label="Shaped together" />
-        <div className="hand ml-[56px] mt-1 text-[34px] leading-none text-cobalt">the architect decides, BOT develops</div>
-      </Rv>
-
-      {/* The architect and BOT */}
-      <Rv step={step} at={0} delay={1500} from="fade" className="absolute bottom-[22px] left-[628px] flex items-end">
-        <Architect className="h-[300px] w-auto" />
-        <BotMascot tools className="bob -ml-[18px] mb-[2px] h-[176px] w-auto" />
-      </Rv>
-
-      {/* Their exchange */}
-      <Rv step={step} at={0} delay={1900} className="absolute left-[596px] top-[512px] w-[290px]">
-        <div className="relative border-2 border-ink bg-sheet px-4 py-3 shadow-[5px_5px_0_#1c1d24]">
-          <div className="mono text-[12px] uppercase tracking-wider text-ink-3">Architect</div>
-          <div className="mt-1 text-[21px] font-semibold leading-snug">Fuse it: Cloister Spine + Verandah Weave.</div>
-          <span className="absolute -bottom-[16px] left-[92px] block h-[28px] w-[28px] rotate-45 border-b-2 border-r-2 border-ink bg-sheet" />
-        </div>
-      </Rv>
-      <Rv step={step} at={0} delay={2500} className="absolute left-[880px] top-[664px] w-[350px]">
-        <div className="relative bg-cobalt px-5 py-4 text-white shadow-[5px_5px_0_#1c1d24]">
-          <div className="mono text-[12px] uppercase tracking-wider text-signal">BOT</div>
-          <div className="display mt-1 text-[36px] leading-none">Verandah Cloister</div>
-          <div className="mt-2 text-[19px] leading-snug text-white/90">Homes gather around shaded courts wrapped by breezy social verandahs.</div>
-          <span className="absolute -bottom-[12px] left-[22px] block h-[24px] w-[24px] rotate-45 bg-cobalt" />
-        </div>
-      </Rv>
-
-      {/* 04 · Reality */}
-      <Rv step={step} at={0} delay={3600} from="fade" className="absolute left-[1290px] top-[64px]">
-        <div className="flex items-center gap-3">
-          <span className="mono grid h-[38px] w-[38px] place-items-center rounded-full border-[3px] border-signal bg-ink text-[15px] font-semibold text-signal">04</span>
-          <span className="mono bg-ink/80 px-3 py-1 text-[18px] font-semibold uppercase tracking-[0.14em] text-white">To reality</span>
-        </div>
-        <div className="mono mt-2 bg-ink/55 px-2 py-1 text-[13px] leading-snug text-white/85">
-          LKCSB — Residential Transformation · rendered in BOT the Builder
-          <br />
-          Illustrative AI concept, not a verified design
-        </div>
-      </Rv>
-
-      {/* Today: the two parts */}
-      <Rv step={step} at={1} from="right" className="absolute bottom-[56px] right-[64px] w-[620px]">
-        <div className="bg-ink/90 px-9 pb-8 pt-7 text-white shadow-[0_30px_60px_-20px_rgb(0_0_0/0.6)] backdrop-blur-md">
-          <div className="mono text-[17px] uppercase tracking-[0.2em] text-signal">Today, in two parts</div>
-          <div className="mt-5 flex items-start gap-5 border-t border-white/20 pt-5">
-            <span className="display w-[44px] shrink-0 text-[72px] leading-[0.8] text-signal">1</span>
-            <div className="flex-1">
-              <div className="flex items-baseline justify-between gap-4">
-                <span className="display whitespace-nowrap text-[44px] leading-none">The process</span>
-                <span className="mono shrink-0 text-[16px] text-white/60">5 min</span>
-              </div>
-              <div className="serif mt-2 text-[25px] leading-snug text-white/85">What got us to design and build this tool?</div>
+      {/* Today, in two parts */}
+      <Rv step={step} at={1} from="up" className="absolute left-[1236px] top-[668px] w-[620px]">
+        <div className="hand text-[44px] leading-none text-ink">Today, in two parts:</div>
+        <div className="mt-4 flex gap-6">
+          <div className="w-[296px] -rotate-2 bg-signal px-6 pb-6 pt-5 shadow-[0_14px_24px_-12px_rgb(0_0_0/0.45)]">
+            <div className="flex items-baseline justify-between">
+              <span className="hand text-[64px] leading-none text-ink">1</span>
+              <span className="mono text-[15px] text-ink-2">5 min</span>
             </div>
+            <div className="display mt-1 text-[42px] leading-none">The process</div>
+            <div className="mt-2 text-[21px] leading-snug text-ink-2">What got us to design and build this tool?</div>
           </div>
-          <div className="mt-5 flex items-start gap-5 border-t border-white/20 pt-5">
-            <span className="display w-[44px] shrink-0 text-[72px] leading-[0.8] text-signal">2</span>
-            <div className="flex-1">
-              <div className="flex items-baseline justify-between gap-4">
-                <span className="display whitespace-nowrap text-[44px] leading-none">Platform walkthrough</span>
-                <span className="mono shrink-0 text-[16px] text-white/60">7 min</span>
-              </div>
-              <div className="serif mt-2 text-[25px] leading-snug text-white/85">BOT the Builder, live.</div>
+          <div className="w-[296px] rotate-[1.5deg] bg-cobalt px-6 pb-6 pt-5 text-white shadow-[0_14px_24px_-12px_rgb(0_0_0/0.45)]">
+            <div className="flex items-baseline justify-between">
+              <span className="hand text-[64px] leading-none text-signal">2</span>
+              <span className="mono text-[15px] text-white/75">7 min</span>
             </div>
+            <div className="display mt-1 text-[42px] leading-none">Platform walkthrough</div>
+            <div className="mt-2 text-[21px] leading-snug text-white/85">BOT the Builder, live.</div>
           </div>
         </div>
       </Rv>
