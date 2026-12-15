@@ -123,7 +123,7 @@ Journeys A and B were run by an automated test operator, and the app records thi
 
 ### 6:30–7:00 · Closing reflection (30 s)
 
-> "Building BOT taught us that structure matters more than the model. The creativity techniques, the architect's own ideas and an honest evaluation are what moved the concepts beyond the first image. The real opportunity isn't getting AI to design for us. It's designing better ways for humans and AI to create together."
+Switch back to the deck tab and press **8** for the conclusion slide. Its speaker notes are the closing reflection: what we covered, our key learning (AI can spark creativity in architecture, but the process design and human interjection points matter most), humans stay in control, and every concept becomes information for better future designs.
 
 ---
 

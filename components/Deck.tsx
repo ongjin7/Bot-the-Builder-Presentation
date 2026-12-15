@@ -168,7 +168,7 @@ export default function Deck() {
       else if (k === "p" || k === "P") window.open("/presenter", "bot-presenter", "width=1280,height=800");
       else if (k === "?" || k === "h" || k === "H") setHelp((v) => !v);
       else if (k === "Escape") setHelp(false);
-      else if (/^[1-7]$/.test(k)) jump(Number(k) - 1);
+      else if (/^[1-8]$/.test(k)) jump(Number(k) - 1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -202,7 +202,7 @@ export default function Deck() {
     >
       <Stage state={state} scale={scale} dirClass={dir === 1 ? "slide-enter" : "slide-enter-back"} />
 
-      {/* Progress: seven levels along the bottom edge. */}
+      {/* Progress: one segment per slide along the bottom edge. */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex h-[5px] gap-[3px] px-[3px] pb-[2px]" aria-hidden="true">
         {SLIDES.map((s, i) => (
           <div key={s.id} className="h-full flex-1 overflow-hidden rounded-full bg-white/10">
@@ -264,7 +264,7 @@ export default function Deck() {
               {[
                 ["→  Space  Enter", "Next build step / slide"],
                 ["←  Backspace", "Previous"],
-                ["1 – 7", "Jump to slide"],
+                ["1 – 8", "Jump to slide"],
                 ["F", "Full screen"],
                 ["N", "Speaker notes"],
                 ["P", "Presenter window (notes, next slide, timer)"],

@@ -1,6 +1,6 @@
 # BOT the Builder: how we built BOT
 
-A seven-slide, browser-based presentation for **MGMT6114 Creative Idea Generation with AI** (Group 5, Singapore Management University).
+An eight-slide, browser-based presentation for **MGMT6114 Creative Idea Generation with AI** (Group 5, Singapore Management University).
 
 **Five minutes to understand how we built BOT. Seven minutes to experience what BOT can build.**
 
@@ -13,6 +13,7 @@ A seven-slide, browser-based presentation for **MGMT6114 Creative Idea Generatio
 | 5 | What we learnt from our experiments | 80 s |
 | 6 | From experiments to experience | 80 s |
 | 7 | Enough talking. Let's build. | 20 s |
+| 8 | Conclusion (after the walkthrough) | 30 s |
 
 The live app is **BOT the Builder** at https://mgmt-6114-bot-the-builder.vercel.app/ (a separate repository and deployment).
 
@@ -24,7 +25,7 @@ The deck makes **no AI or API calls**. All images are pre-sized WebP files in `p
 |---|---|
 | → · Space · Enter · Page Down | Next slide |
 | ← · Backspace · Page Up | Previous |
-| 1–7 | Jump to a slide |
+| 1–8 | Jump to a slide |
 | F | Full screen |
 | N | Speaker-notes overlay |
 | P | Presenter window: notes, next slide, slide and total timers. It controls the main deck. |
@@ -98,4 +99,4 @@ The design system is adapted from the BOT the Builder app and the group report:
 
 - **Colours:** cream paper `#f4f1e7`, cobalt `#293fd5`, navy `#17258f`, ink `#1c1d24`, signal yellow `#f1cf54`, and the red "route" line `#e2402a`.
 - **Type:** Barlow Condensed for display, IBM Plex Mono for labels, Newsreader italic for the editorial voice, IBM Plex Sans for body.
-- **Motifs:** the report's blueprint grid, the seven-level "game" progress marker, the BOT mascot, and the isometric city.
+- **Motifs:** the report's blueprint grid, the BOT mascot, and the isometric city.

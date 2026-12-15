@@ -1,4 +1,4 @@
-# Speaker notes (five minutes)
+# Speaker notes
 
 The same notes appear in the deck: press **N** for an overlay or **P** for the presenter window, which has a timer and next-slide preview.
 
@@ -11,7 +11,8 @@ The same notes appear in the deck: press **N** for an overlay or **P** for the p
 | 5 | What we learnt from our experiments | 80 s | 138 |
 | 6 | From experiments to experience | 80 s | 186 |
 | 7 | Enough talking. Let's build. | 20 s | 38 |
-| | **Total** | **5:00** | **653** (≈ 131 words a minute) |
+| 8 | Conclusion (after the walkthrough) | 30 s | 73 |
+| | **Slides 1–7 (before the demo)** | **5:00** | **653** (≈ 131 words a minute) |
 
 ## 01 · BOT the Builder (10 s)
 
@@ -52,6 +53,13 @@ And because our experiment showed people mostly picked AI options, we added My O
 Everything you've just heard comes together in four steps: SPARK, REMIX, BUILD and the Concept Gallery. We won't explain them; we'll show you.
 
 Enough talking. Let's build. (Click LET'S BUILD to open the app in a new tab.)
+
+
+## 08 · Conclusion (30 s, after the walkthrough)
+
+Press **8** when you return from the app.
+
+Today we took you through our ideation, design, prototype, experiments and iterations, which led to BOT the Builder as it is today. Our key learning: AI can indeed spark creativity in architecture. But how we design the process to push creative boundaries, and where we build in human interjection points, still matter most. Humans always remain in control, and every concept becomes information that helps spark better designs in the future. Thank you.
 
 ## Delivery tips
 

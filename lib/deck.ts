@@ -84,6 +84,14 @@ export const SLIDES: SlideMeta[] = [
     notes:
       "Everything you've just heard comes together in four steps: SPARK, REMIX, BUILD and the Concept Gallery. We won't explain them; we'll show you. Enough talking. Let's build. (Click LET'S BUILD to open the app in a new tab.)",
   },
+  {
+    id: "conclusion",
+    title: "Conclusion: AI can spark creativity in architecture",
+    seconds: 30,
+    steps: 1,
+    notes:
+      "Today we took you through our ideation, design, prototype, experiments and iterations, which led to BOT the Builder as it is today. Our key learning: AI can indeed spark creativity in architecture. But how we design the process to push creative boundaries, and where we build in human interjection points, still matter most. Humans always remain in control, and every concept becomes information that helps spark better designs in the future. Thank you.",
+  },
 ];
 
 export const TOTAL_SECONDS = SLIDES.reduce((s, x) => s + x.seconds, 0);
