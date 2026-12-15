@@ -70,7 +70,7 @@ function Head({
   delay: number;
 }) {
   return (
-    <div className="rise flex items-end gap-4" style={at(delay)}>
+    <div className="flex items-end gap-4" style={at(delay)}>
       <span className="display text-[176px] leading-[0.74] text-cobalt">
         {n}
       </span>
@@ -161,7 +161,7 @@ export default function S3Eleven() {
           delay={250}
         />
         {/* The four lenses: the method between five and one, set as an evaluation sheet rather than a stage number */}
-        <div className="rise flex items-end" style={at(500)}>
+        <div className="flex items-end" style={at(500)}>
           <div className="w-full border-2 border-ink bg-sheet px-5 pb-3 pt-2 shadow-[6px_6px_0_#1c1d24]">
             <div className="flex items-center justify-between">
               <span className="mono text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-3">
@@ -179,7 +179,7 @@ export default function S3Eleven() {
 
         {/* Column 4: the reveal, spanning every row */}
         <div
-          className="rise relative row-span-3 flex flex-col bg-cobalt px-8 pb-7 pt-6 text-white shadow-[12px_12px_0_#1c1d24]"
+          className="relative row-span-3 flex flex-col bg-cobalt px-8 pb-7 pt-6 text-white shadow-[12px_12px_0_#1c1d24]"
           style={{ ...at(800), gridColumn: 4, gridRow: "1 / span 3" }}
         >
           <div className="grid-cobalt pointer-events-none absolute inset-0 opacity-70" />
@@ -251,7 +251,7 @@ export default function S3Eleven() {
         </div>
 
         {/* Row 3, col 1: the playground */}
-        <div className="rise" style={at(100)}>
+        <div style={at(100)}>
           <div className="flex flex-wrap gap-x-[10px] gap-y-[12px]">
             {ELEVEN.map((x) => (
               <span
@@ -283,7 +283,7 @@ export default function S3Eleven() {
         </div>
 
         {/* Row 3, col 2: the shortlist, set as type */}
-        <div className="rise relative" style={at(350)}>
+        <div className="relative" style={at(350)}>
           {FIVE.map((f) => (
             <div
               key={f.d}
@@ -304,7 +304,7 @@ export default function S3Eleven() {
         </div>
 
         {/* Row 3, col 3: the lenses */}
-        <div className="rise" style={at(600)}>
+        <div style={at(600)}>
           <table
             className="w-full border-separate"
             style={{ borderSpacing: "6px 6px", margin: "0 -6px" }}
@@ -375,7 +375,7 @@ export default function S3Eleven() {
 
       {/* The decision, written in by hand */}
       <div
-        className="rise absolute bottom-[40px] left-[88px] flex items-end gap-4"
+        className="absolute bottom-[40px] left-[88px] flex items-end gap-4"
         style={at(1200)}
       >
         <BotMascot tools className="h-[92px] w-auto" />
