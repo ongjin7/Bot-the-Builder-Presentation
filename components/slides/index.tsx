@@ -3,11 +3,11 @@ import S2Agenda from "./S2Agenda";
 import S3Eleven from "./S3Eleven";
 import S4Architects from "./S4Architects";
 import S5Experiments from "./S5Experiments";
-import S6Iterations from "./S6Iterations";
+import S5Prototypes from "./S5Prototypes";
 import S7Reveal from "./S7Reveal";
 import S8Conclusion from "./S8Conclusion";
 
-const VIEWS = [S1Cover, S2Agenda, S3Eleven, S4Architects, S5Experiments, S6Iterations, S7Reveal, S8Conclusion] as const;
+const VIEWS = [S1Cover, S2Agenda, S3Eleven, S4Architects, S5Prototypes, S5Experiments, S7Reveal, S8Conclusion] as const;
 
 /** No click-through builds: every slide opens with all of its content showing. */
 export const ALL = 99;

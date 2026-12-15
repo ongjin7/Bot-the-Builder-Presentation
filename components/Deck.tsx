@@ -62,6 +62,13 @@ export function Stage({ state, dirClass, scale }: { state: DeckState; dirClass?:
       <div key={state.index} className={`absolute inset-0 ${dirClass ?? ""}`}>
         <SlideView index={state.index} step={state.step} />
       </div>
+      {/* Slide number, bottom right */}
+      <div
+        className={`mono pointer-events-none absolute bottom-[22px] right-[34px] z-50 text-[17px] font-semibold tracking-[0.12em] ${SLIDES[state.index].dark ? "text-white/75" : "text-ink-3"}`}
+      >
+        {String(state.index + 1).padStart(2, "0")}
+        <span className="opacity-50"> / {String(SLIDES.length).padStart(2, "0")}</span>
+      </div>
     </div>
   );
 }

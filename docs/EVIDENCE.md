@@ -34,3 +34,8 @@ Where every claim and image in the deck comes from. The rule throughout: no inve
 - Neither report version (13 Dec, draft) contains Experiment 02, so the slide labels the figures only as "mean participant self-rating (/5)". **Please confirm what participants rated** (e.g. their own contribution, or overall creativity) and add the raw records to the report appendix.
 - "Already in BOT: My Own Idea · My Twist" is from the app history (My Twist since V2; My Own Idea present by 13 Dec), i.e. before Experiment 02. Open-ended prompts and iterative refinement are shown as *proposed next*.
 - The Framed Grove (Analogical, 4.10) vs Sky Commons (ordinary AI, 2.95) comparison was removed from the slide; it remains in report Appendix G1 and can be mentioned verbally.
+
+## Deck order change (16 Dec)
+
+The old slide 6, *From experiments to experience* (ARCHITECT prompt, testing cycles), was removed. A placeholder slide 5, *Our early prototypes*, now sits before the experiments slide (now slide 6) for a teammate's design. References above to "slide 5" (experiments) and "slide 6" (iterations) describe the earlier order.
+
