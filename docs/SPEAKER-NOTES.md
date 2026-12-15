@@ -8,12 +8,12 @@ The same notes appear in the deck: press **N** for an overlay or **P** for the p
 | 2 | Today, we build something different | 20 s | 41 |
 | 3 | It started with eleven ideas | 40 s | 115 |
 | 4 | Understanding how architects create | 50 s | 128 |
-| 5 | Our early prototypes (placeholder) | 80 s | — |
+| 5 | Our early prototypes | 80 s | 145 |
 | 6 | How our experiments shaped BOT | 80 s | 138 |
 | 7 | The architecture behind BOT | 40 s | 122 |
 | 8 | Product walkthrough | 20 s | 40 |
 | 9 | Conclusion (after the walkthrough) | 30 s | 73 |
-| | **Slides 1–8 (before the demo)** | **5:40** | **602** + slide 5 |
+| | **Slides 1–8 (before the demo)** | **5:40** | **749** (≈ 132 words a minute) |
 
 ## 01 · BOT the Builder (10 s)
 
@@ -35,7 +35,7 @@ Jin interviewed Mr Ong Eng Woon, founder and director of Mode Architects, face t
 
 ## 05 · Our early prototypes (80 s)
 
-*Placeholder: the slide design and notes are coming from our teammate.*
+Before our experiments, we prototyped. Prototypes one and two were a guided path: BOT suggests, the architect chooses. It looked finished, but felt like a phone app and led nowhere. Too rigid. So we went back to the whiteboard and drew the whole journey as four screens. That taught us to start with the project: building type, site and brief. Prototype three, ARC1, put that context on one page, but it was still a form to fill in. Prototype four was a working studio, with a board for ideas, live AI, and the day, night and rain views the architect valued. Yet our test architect never used the creative tools. What was missing was a creative engine. Better screens did not give us better ideas. Our prototypes showed us how architects should meet the tool; what the AI should actually do, we had to test.
 
 ## 06 · How our experiments shaped BOT (80 s)
 

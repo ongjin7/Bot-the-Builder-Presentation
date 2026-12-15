@@ -10,7 +10,7 @@ A nine-slide, browser-based presentation for **MGMT6114 Creative Idea Generation
 | 2 | Today, we build something different | 20 s |
 | 3 | It started with eleven ideas | 40 s |
 | 4 | Understanding how architects create | 50 s |
-| 5 | Our early prototypes (placeholder for a teammate's design) | 80 s |
+| 5 | Our early prototypes | 80 s |
 | 6 | How our experiments shaped BOT | 80 s |
 | 7 | The architecture behind BOT | 40 s |
 | 8 | Product walkthrough | 20 s |

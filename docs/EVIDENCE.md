@@ -47,3 +47,8 @@ The old slide 6, *From experiments to experience* (ARCHITECT prompt, testing cyc
 - Exploded-section version (16 Dec): "web search for precedents" is `lib/server/ai/openai-provider.ts`; "project context & earlier decisions" is the design history and previous review sent with each request (`lib/server/ai/studio.ts`); "project & image storage" is Neon Postgres + Vercel Blob (`lib/server/projects/store.ts`); AI runs in server routes (`app/api/*`).
 - With this slide added, the deck now has nine slides and "Let's build" is slide 8.
 
+## Slide 5 · Our early prototypes (added 16 Dec)
+
+- Content and layout: our teammate's slide design (shared as an image on 16 Dec). Prototype names, "what we built / learnt" and the "creative engine" conclusion are theirs.
+- The four screenshots (`public/img/proto-1..4.webp`) are cropped and upscaled from that 1024 × 576 image, so they are soft. **Replace them with the original full-resolution screenshots** (same file names) when available.
+
