@@ -64,17 +64,7 @@ function Draw({
   );
 }
 
-function Tag04({
-  y,
-  n,
-  label,
-  at,
-}: {
-  y: number;
-  n: string;
-  label: string;
-  at: number;
-}) {
+function Tag04({ y, label, at }: { y: number; label: string; at: number }) {
   return (
     <g className="bp-fade" style={t(at)}>
       <line
@@ -85,11 +75,8 @@ function Tag04({
         stroke={SIGNAL}
         strokeWidth="3"
       />
-      <text x={BX1 + 50} y={y + 6} className="mono" fill={SOFT} fontSize="17">
-        L{n}
-      </text>
       <text
-        x={BX1 + 88}
+        x={BX1 + 52}
         y={y + 11}
         className="display"
         fill={W}
@@ -171,41 +158,6 @@ function Elevation() {
       <Draw at={150} step={6} dur={0.3} stroke={FAINT} width={1.4}>
         {hatch}
       </Draw>
-
-      {/* Structural grid: dashed lines with grid bubbles */}
-      <g className="bp-fade" style={t(2700)}>
-        {GRID.map((x, i) => (
-          <g key={x}>
-            <line
-              x1={x}
-              y1={300}
-              x2={x}
-              y2={L4 - 8}
-              stroke={FAINT}
-              strokeWidth="1.4"
-              strokeDasharray="6 7"
-            />
-            <circle
-              cx={x}
-              cy={282}
-              r="17"
-              fill="none"
-              stroke={SOFT}
-              strokeWidth="1.6"
-            />
-            <text
-              x={x}
-              y={288}
-              textAnchor="middle"
-              className="mono"
-              fill={SOFT}
-              fontSize="16"
-            >
-              {"ABCD"[i]}
-            </text>
-          </g>
-        ))}
-      </g>
 
       {/* Crane: tower, jib, ties, cab, counterweights */}
       <g
@@ -313,7 +265,7 @@ function Elevation() {
           </g>
         ))}
       </g>
-      <Tag04 y={(GROUND + L1) / 2} n="01" label="BORROW" at={1150} />
+      <Tag04 y={(GROUND + L1) / 2} label="BORROW" at={1150} />
 
       {/* L02 · Blend */}
       <Rise at={1300}>
@@ -345,7 +297,7 @@ function Elevation() {
         ))}
         <path d={`M${BX0} ${L1 - 10} H${BX1}`} stroke={W} strokeWidth="2" />
       </g>
-      <Tag04 y={(L1 + L2) / 2} n="02" label="BLEND" at={1700} />
+      <Tag04 y={(L1 + L2) / 2} label="BLEND" at={1700} />
 
       {/* L03 · Build */}
       <Rise at={1900}>
@@ -367,7 +319,7 @@ function Elevation() {
       <Draw at={2080} step={45} dur={0.4} stroke={W} width={2}>
         {bracing}
       </Draw>
-      <Tag04 y={(L2 + L3) / 2} n="03" label="BUILD" at={2250} />
+      <Tag04 y={(L2 + L3) / 2} label="BUILD" at={2250} />
 
       {/* Level datums */}
       <g className="bp-fade" style={t(2600)} fill={SIGNAL}>
@@ -421,11 +373,11 @@ function Elevation() {
           textAnchor="middle"
           className="mono"
           fill={INK}
-          fontSize="17"
+          fontSize="21"
           fontWeight="700"
-          letterSpacing="2.5"
+          letterSpacing="3"
         >
-          L04 · YOUR CREATION
+          YOUR CREATION
         </text>
       </g>
 

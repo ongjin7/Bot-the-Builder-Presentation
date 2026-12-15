@@ -7,11 +7,11 @@ The same notes appear in the deck: press **N** for an overlay or **P** for the p
 | 1 | BOT the Builder | 10 s | 20 |
 | 2 | Today, we build something different | 20 s | 41 |
 | 3 | It started with eleven ideas | 40 s | 115 |
-| 4 | If AI can already draw, can it help us create? | 50 s | 116 |
+| 4 | Understanding how architects create | 50 s | 115 |
 | 5 | Before building BOT, we tested how it should think | 80 s | 185 |
 | 6 | From experiments to experience | 80 s | 186 |
 | 7 | Enough talking. Let's build. | 20 s | 38 |
-| | **Total** | **5:00** | **701** (≈ 140 words a minute) |
+| | **Total** | **5:00** | **700** (≈ 140 words a minute) |
 
 ## 01 · BOT the Builder (10 s)
 
@@ -27,9 +27,9 @@ Today, two parts: first, the process that got us to design and build BOT; then a
 
 We didn't start with architecture. We began with divergent thinking and deferred judgement: following March's Technology of Foolishness, we treated goals as hypotheses and let our direction emerge, which gave us eleven domains. We then converged on a shortlist of five. To assess them, we used IDEO's three lenses and added our own, creative opportunity: the scope for unconventional ideation and human–AI creative exploration. Gaming was the familiar choice. We had the expertise, but generative AI was already established in game ideation and prototyping. Architecture was the exploratory choice. We chose it for its creative potential, not simply our existing expertise. But we went one step further, and engaged a practising architect to validate it.
 
-## 04 · If AI can already draw, can it help us create? (50 s)
+## 04 · Understanding how architects create (50 s)
 
-Jin interviewed Mr Ong Eng Woon, founder and director of Mode Architects, face to face. His most striking point: ordinary ChatGPT can already draw. For a Katong competition, a location plan plus a Peranakan concept prompt gave him a useful first cut. So if AI can already draw, can it help us create? That became our core opportunity: a structured human–AI creative exploration process that goes beyond ordinary prompting. Three supporting needs came from the same interview, in our interpretation: broader inspiration from unfamiliar domains, designing with the site and brief, and seeing the design by day, by night and in rain. Together they became our design mission, and next we tested how BOT should think.
+Jin interviewed Mr Ong Eng Woon, founder and director of Mode Architects, face to face. We heard three things. First, inspiration comes from experience, books, online references and brainstorming, so BOT should broaden it with ideas from other cultures, environments and disciplines. Second, context matters: good architecture responds to its site, surroundings and client, so BOT builds in briefs, site plans and context. Third, and most important, ordinary ChatGPT already produced a useful proposal for a Katong competition. So BOT has to go beyond image generation, pushing creativity through structured human–AI co-creation. He also valued seeing a building in different conditions, which became our day, night and rain views. That gave us our design brief.
 
 ## 05 · Before building BOT, we tested how it should think (80 s)
 

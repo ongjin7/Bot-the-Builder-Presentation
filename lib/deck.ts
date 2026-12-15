@@ -54,11 +54,11 @@ export const SLIDES: SlideMeta[] = [
   },
   {
     id: "architects",
-    title: "If AI can already draw, can it help us create?",
+    title: "Understanding how architects create",
     seconds: 50,
     steps: 1,
     notes:
-      "Jin interviewed Mr Ong Eng Woon, founder and director of Mode Architects, face to face. His most striking point: ordinary ChatGPT can already draw. For a Katong competition, a location plan plus a Peranakan concept prompt gave him a useful first cut. So if AI can already draw, can it help us create? That became our core opportunity: a structured human–AI creative exploration process that goes beyond ordinary prompting. Three supporting needs came from the same interview, in our interpretation: broader inspiration from unfamiliar domains, designing with the site and brief, and seeing the design by day, by night and in rain. Together they became our design mission, and next we tested how BOT should think.",
+      "Jin interviewed Mr Ong Eng Woon, founder and director of Mode Architects, face to face. We heard three things. First, inspiration comes from experience, books, online references and brainstorming, so BOT should broaden it with ideas from other cultures, environments and disciplines. Second, context matters: good architecture responds to its site, surroundings and client, so BOT builds in briefs, site plans and context. Third, and most important, ordinary ChatGPT already produced a useful proposal for a Katong competition. So BOT has to go beyond image generation, pushing creativity through structured human–AI co-creation. He also valued seeing a building in different conditions, which became our day, night and rain views. That gave us our design brief.",
   },
   {
     id: "experiments",

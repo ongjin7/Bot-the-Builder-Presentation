@@ -1,283 +1,334 @@
 import type { CSSProperties, ReactNode } from "react";
 import { IMG } from "@/lib/assets";
-import { BotMascot } from "../ui";
 
 /*
- * 04 — A drawing board, not a matrix.
- * Field notes from the interview (left) → the core challenge, shown with the Katong evidence (centre)
- * → three supporting requirements as blueprint callouts (right) → the design mission (bottom).
- * Each requirement reads: the need (title), what we heard (italic), what we would build (bold, our interpretation).
- * The board assembles itself in under 2.5 s on arrival; nothing waits for a click.
+ * 04 — Understanding how architects create.
+ * Pinned interview card (left) and three findings. Every finding reads the same way:
+ * WHAT WE HEARD (the interview, report Appendix C) → WHAT IT MEANS FOR BOT (our interpretation).
+ * One grid, so the headings, findings, evidence and implications line up across the three columns.
+ * Finding 03, the core opportunity, is wider and carries the solid blue implication.
  */
 const at = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
 
-const SUPPORT = [
-  {
-    n: "01",
-    need: "Broader inspiration",
-    heard: "Architects draw on existing references and experience.",
-    build: "Introduce inspirations from unfamiliar domains.",
-  },
-  {
-    n: "02",
-    need: "Design with context",
-    heard: "Architecture must respond to the site and client requirements.",
-    build:
-      "Incorporate project briefs, site plans and surrounding environments.",
-  },
-  {
-    n: "04",
-    need: "Experience the design",
-    heard:
-      "Architects value seeing buildings under different environmental conditions.",
-    build: "Generate consistent day, night and rain perspectives.",
-  },
-];
+const Heard = ({ children }: { children: ReactNode }) => (
+  <div>
+    <div className="mono text-[13px] font-semibold uppercase tracking-[0.16em] text-ink-3">
+      What we heard
+    </div>
+    <p className="serif mt-1 text-[22px] italic leading-[1.25] text-ink">
+      {children}
+    </p>
+  </div>
+);
 
-function Bubble({
+const Means = ({
+  children,
+  core = false,
+}: {
+  children: ReactNode;
+  core?: boolean;
+}) => (
+  <div
+    className={`h-full px-5 py-4 ${core ? "bg-cobalt text-white shadow-[8px_8px_0_#1c1d24]" : "border-t-[4px] border-cobalt bg-cobalt-50 text-navy"}`}
+  >
+    <div
+      className={`mono text-[13px] font-semibold uppercase tracking-[0.16em] ${core ? "text-signal" : "text-cobalt"}`}
+    >
+      {core
+        ? "★ What it means for BOT · our core opportunity"
+        : "What it means for BOT"}
+    </div>
+    <p
+      className={`mt-1 font-semibold leading-[1.28] ${core ? "text-[24px]" : "text-[21px]"}`}
+    >
+      {children}
+    </p>
+  </div>
+);
+
+function Title({
   n,
-  size = 44,
-  solid = false,
+  children,
+  core = false,
 }: {
   n: string;
-  size?: number;
-  solid?: boolean;
+  children: ReactNode;
+  core?: boolean;
 }) {
   return (
-    <span
-      className={`mono grid shrink-0 place-items-center rounded-full border-[3px] font-semibold ${solid ? "border-signal bg-signal text-ink" : "border-cobalt bg-paper text-cobalt"}`}
-      style={{ width: size, height: size, fontSize: size * 0.36 }}
-    >
-      {n}
-    </span>
+    <div className="flex items-end gap-3 border-b-[4px] border-ink pb-3">
+      <span
+        className={`display text-[84px] leading-[0.78] ${core ? "text-cobalt" : "text-cobalt/80"}`}
+      >
+        {n}
+      </span>
+      <span className="display text-[34px] leading-[0.95] text-ink">
+        {children}
+      </span>
+    </div>
   );
 }
 
-function Hi({ children }: { children: ReactNode }) {
+/** A loose site sketch: boundary, neighbours, trees, north point. */
+function SiteSketch() {
   return (
-    <span className="bg-signal px-[6px] text-ink [box-decoration-break:clone]">
-      {children}
-    </span>
+    <svg
+      viewBox="0 0 360 160"
+      className="block h-full w-full"
+      aria-hidden="true"
+    >
+      <g
+        fill="none"
+        stroke="#1c1d24"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path
+          d="M14 128 C 90 122, 210 132, 346 124"
+          stroke="#7b7c86"
+          strokeDasharray="6 6"
+        />
+        <path
+          d="M14 30 C 120 36, 230 26, 346 32"
+          stroke="#7b7c86"
+          strokeDasharray="6 6"
+        />
+        <rect x="24" y="52" width="64" height="58" stroke="#7b7c86" />
+        <rect x="270" y="48" width="66" height="64" stroke="#7b7c86" />
+        <path
+          d="M110 46 L240 44 L250 116 L104 118 Z"
+          stroke="#e2402a"
+          strokeWidth="3"
+          strokeDasharray="10 6"
+        />
+        <circle cx="132" cy="70" r="11" fill="#cdebc8" />
+        <circle cx="222" cy="96" r="13" fill="#cdebc8" />
+        <path
+          d="M150 104 C 170 80, 200 76, 226 58"
+          stroke="#293fd5"
+          strokeWidth="3"
+        />
+      </g>
+      <g transform="translate(318 140)">
+        <path d="M0 -14 L6 6 L0 2 L-6 6 Z" fill="#1c1d24" />
+      </g>
+      <text
+        x="176"
+        y="148"
+        textAnchor="middle"
+        className="hand"
+        fontSize="20"
+        fill="#e2402a"
+      >
+        site, surroundings, client
+      </text>
+    </svg>
   );
 }
 
 export default function S4Architects() {
   return (
-    <div className="grid-paper absolute inset-0 overflow-hidden">
-      {/* ── Headline ── */}
-      <div className="absolute left-[88px] top-[56px]">
-        <div className="mono text-[16px] font-semibold uppercase tracking-[0.18em] text-ink-3">
-          Practitioner research · what we heard, what we’ll build
-        </div>
-        <h2 className="display mt-3 text-[92px] leading-[0.9] text-ink">
-          If AI can already draw,
-          <br />
-          <span className="text-cobalt">can it help us </span>
-          <span className="relative inline-block text-cobalt">
-            create?
-            <svg
-              viewBox="0 0 300 24"
-              preserveAspectRatio="none"
-              className="absolute -bottom-[10px] left-0 h-[18px] w-full"
-              aria-hidden="true"
-            >
-              <path
-                d="M4 16 C 80 6, 180 20, 296 8"
-                fill="none"
-                stroke="#f1cf54"
-                strokeWidth="9"
-                strokeLinecap="round"
-              />
-            </svg>
-          </span>
-        </h2>
-      </div>
+    <div className="grid-paper absolute inset-0 overflow-hidden px-[88px] pt-[60px]">
+      <h2 className="display text-[92px] leading-none text-ink">
+        Understanding how{" "}
+        <span className="text-cobalt">architects create.</span>
+      </h2>
 
-      {/* Legend, as on a drawing sheet */}
       <div
-        className="rise absolute right-[88px] top-[70px] w-[470px] border-2 border-ink bg-sheet px-5 py-4"
-        style={at(1500)}
+        className="mt-[44px] grid gap-x-[40px]"
+        style={{
+          gridTemplateColumns: "300px 350px 350px 1fr",
+          gridTemplateRows: "auto auto 232px auto",
+          rowGap: 18,
+        }}
       >
-        <div className="mono text-[13px] font-semibold uppercase tracking-[0.16em] text-ink-3">
-          How to read the callouts
-        </div>
-        <div className="mt-2 flex items-center gap-3 text-[17px] leading-snug">
-          <span className="display text-[22px] text-ink">Need</span>
-          <span className="text-ink-3">·</span>
-          <span className="serif italic text-ink-2">what we heard</span>
-          <span className="font-bold text-route">→</span>
-          <span className="font-semibold text-cobalt">what we’ll build</span>
-        </div>
-        <div className="hand mt-1 text-[24px] leading-none text-ink-2">
-          capabilities are our team’s interpretation, not the architect’s spec
-        </div>
-      </div>
-
-      {/* ── Field notes: the interview, pinned to the board ── */}
-      <div
-        className="rise absolute left-[88px] top-[318px] w-[360px]"
-        style={at(0)}
-      >
-        <div className="relative rotate-[-2.5deg] bg-white px-4 pb-5 pt-6 shadow-[0_18px_34px_-16px_rgb(0_0_0/0.5)]">
-          <span className="absolute left-1/2 top-[-12px] block h-[26px] w-[26px] -translate-x-1/2 rounded-full bg-route shadow-[0_4px_6px_rgb(0_0_0/0.35)]" />
-          <div className="mono mb-2 text-[12px] font-semibold uppercase tracking-[0.2em] text-route">
-            Field notes · interview
+        {/* ── The interview, pinned ── */}
+        <div
+          className="rise relative row-span-4"
+          style={{ ...at(0), gridRow: "1 / span 4" }}
+        >
+          <div className="relative rotate-[-2.5deg] bg-white px-4 pb-5 pt-6 shadow-[0_18px_34px_-16px_rgb(0_0_0/0.5)]">
+            <span className="absolute left-1/2 top-[-12px] block h-[26px] w-[26px] -translate-x-1/2 rounded-full bg-route shadow-[0_4px_6px_rgb(0_0_0/0.35)]" />
+            <div className="mono mb-2 text-[12px] font-semibold uppercase tracking-[0.2em] text-route">
+              Practitioner interview
+            </div>
+            <img
+              src={IMG.modeCard}
+              alt="Business card: Ong Eng Woon, Director, Mode Architects Pte Ltd"
+              className="block w-full border border-line"
+            />
+            <div className="mt-4 text-[25px] font-semibold leading-tight text-ink">
+              Ong Eng Woon
+            </div>
+            <div className="text-[18px] leading-snug text-ink-2">
+              Founder &amp; Director
+              <br />
+              Mode Architects Pte Ltd
+            </div>
+            <div className="hand mt-3 text-[27px] leading-[1.05] text-cobalt">
+              Interviewed by Jin,
+              <br />
+              face to face
+            </div>
+            <div className="mono mt-2 text-[12px] text-ink-3">
+              Report Appendix C
+            </div>
           </div>
+
+          {/* Also noted: a sticky note */}
+          <div className="relative mt-8 rotate-[1.5deg] bg-signal-50 px-4 pb-4 pt-3 shadow-[0_10px_20px_-12px_rgb(0_0_0/0.45)]">
+            <div className="hand text-[24px] leading-[1.1] text-ink">
+              Also noted: seeing one building in different conditions matters
+            </div>
+            <div className="mt-2 flex items-center gap-2">
+              {[IMG.lkDay, IMG.lkNight, IMG.lkRain].map((src, i) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt={["Day view", "Night view", "Rain view"][i]}
+                  className="h-[52px] w-[80px] object-cover"
+                />
+              ))}
+            </div>
+            <div className="hand mt-1 text-[22px] leading-none text-cobalt">
+              → BOT’s day, night &amp; rain views
+            </div>
+          </div>
+        </div>
+
+        {/* ── Row 1: titles ── */}
+        <div className="rise" style={at(250)}>
+          <Title n="01">Where architects find inspiration</Title>
+        </div>
+        <div className="rise" style={at(450)}>
+          <Title n="02">Context matters</Title>
+        </div>
+        <div className="rise" style={at(650)}>
+          <Title n="03" core>
+            ChatGPT can already generate visuals
+          </Title>
+        </div>
+
+        {/* ── Row 2: what we heard ── */}
+        <div className="rise" style={at(300)}>
+          <Heard>
+            Experience, architectural books, online references and
+            brainstorming.
+          </Heard>
+        </div>
+        <div className="rise" style={at(500)}>
+          <Heard>
+            Good architecture responds to site conditions, surroundings and
+            client requirements.
+          </Heard>
+        </div>
+        <div className="rise" style={at(700)}>
+          <Heard>
+            Ordinary ChatGPT prompting produced a useful proposal for a Katong
+            design competition.
+          </Heard>
+        </div>
+
+        {/* ── Row 3: evidence ── */}
+        <div className="rise flex gap-3" style={at(350)}>
           <img
-            src={IMG.modeCard}
-            alt="Business card: Ong Eng Woon, Director, Mode Architects Pte Ltd"
-            className="block w-full border border-line"
+            src={IMG.srcBooks}
+            alt="Architecture books"
+            className="h-full w-1/2 rotate-[-1.5deg] border-[5px] border-white object-cover shadow-[0_8px_16px_-8px_rgb(0_0_0/0.45)]"
           />
-          <div className="mt-4 text-[26px] font-semibold leading-tight text-ink">
-            Ong Eng Woon
-          </div>
-          <div className="text-[18px] leading-snug text-ink-2">
-            Founder &amp; Director
-            <br />
-            Mode Architects Pte Ltd
-          </div>
-          <div className="hand mt-3 text-[28px] leading-[1.05] text-cobalt">
-            Interviewed by Jin,
-            <br />
-            face to face
-          </div>
-          <div className="mono mt-2 text-[12px] text-ink-3">
-            Report Appendix C
-          </div>
+          <img
+            src={IMG.srcWeb}
+            alt="An online search for architectural references"
+            className="h-full w-1/2 rotate-[1.5deg] border-[5px] border-white object-cover object-left-top shadow-[0_8px_16px_-8px_rgb(0_0_0/0.45)]"
+          />
         </div>
-      </div>
-
-      {/* ── The core challenge, with the Katong evidence ── */}
-      <div className="absolute left-[500px] top-[292px] w-[740px]">
-        <div className="rise flex items-end gap-4" style={at(450)}>
-          <figure className="w-[268px] shrink-0 rotate-[-1deg] bg-white p-[6px] shadow-[0_10px_22px_-12px_rgb(0_0_0/0.45)]">
+        <div
+          className="rise border-2 border-dashed border-ink-3/60 bg-sheet/70"
+          style={at(550)}
+        >
+          <SiteSketch />
+        </div>
+        <div className="rise flex items-center gap-2" style={at(750)}>
+          <figure className="h-full w-[38%] shrink-0 rotate-[-1.5deg] bg-white p-[5px] shadow-[0_8px_16px_-8px_rgb(0_0_0/0.45)]">
             <img
               src={IMG.katongPlan}
-              alt="Katong competition location plan"
-              className="block h-[118px] w-full object-cover"
+              alt="Katong competition site plan"
+              className="h-full w-full object-cover"
             />
-            <figcaption className="hand mt-1 text-[22px] leading-none text-ink-2">
-              a location plan…
-            </figcaption>
           </figure>
-          <div className="mb-[54px] flex flex-col items-center">
-            <span className="hand text-[22px] leading-none text-route">
-              + “Peranakan”
+          <div className="flex shrink-0 flex-col items-center">
+            <span className="hand text-[20px] leading-none text-route">
+              + prompt
             </span>
             <svg
-              viewBox="0 0 60 24"
-              className="mt-1 h-[22px] w-[56px]"
+              viewBox="0 0 44 20"
+              className="h-[18px] w-[40px]"
               aria-hidden="true"
             >
               <path
-                d="M3 14 C 20 4, 36 22, 52 11 M44 5 L53 11 L45 18"
+                d="M2 10 H36 M28 3 L37 10 L28 17"
                 fill="none"
                 stroke="#e2402a"
-                strokeWidth="3.4"
+                strokeWidth="3.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
             </svg>
           </div>
-          <figure className="w-[352px] shrink-0 rotate-[1.2deg] bg-white p-[6px] shadow-[0_14px_28px_-12px_rgb(0_0_0/0.5)]">
+          <figure className="h-full flex-1 rotate-[1.2deg] bg-white p-[5px] shadow-[0_12px_22px_-10px_rgb(0_0_0/0.5)]">
             <img
               src={IMG.katongConcept}
-              alt="ChatGPT's Peranakan concept for the Katong site"
-              className="block h-[190px] w-full object-cover"
+              alt="ChatGPT's architectural proposal for the Katong site"
+              className="h-full w-full object-cover"
             />
-            <figcaption className="hand mt-1 text-[22px] leading-none text-ink-2">
-              …and ChatGPT gave a good first cut
-            </figcaption>
           </figure>
         </div>
 
-        {/* The core opportunity */}
-        <div
-          className="rise relative mt-6 bg-cobalt px-8 pb-7 pt-6 text-white shadow-[10px_10px_0_#1c1d24]"
-          style={at(900)}
-        >
-          <div className="absolute -top-[18px] left-8 flex items-center gap-3">
-            <Bubble n="03" size={40} solid />
-            <span className="mono bg-ink px-3 py-1 text-[14px] font-semibold uppercase tracking-[0.16em] text-signal">
-              ★ Our core opportunity
-            </span>
-          </div>
-          <div className="display mt-2 text-[50px] leading-none">
-            Push creative boundaries
-          </div>
-          <p className="serif mt-3 text-[23px] italic leading-snug text-white/85">
-            ChatGPT already produces useful architectural visualisations.
-          </p>
-          <p className="mt-2 flex gap-3 text-[25px] font-semibold leading-snug">
-            <span className="text-signal">→</span>
-            <span>
-              Develop a structured human–AI creative exploration process that
-              goes beyond ordinary prompting.
-            </span>
-          </p>
+        {/* ── Row 4: what it means for BOT ── */}
+        <div className="rise" style={at(400)}>
+          <Means>
+            Broaden inspiration with ideas from different cultures, environments
+            and disciplines.
+          </Means>
+        </div>
+        <div className="rise" style={at(600)}>
+          <Means>
+            Build project briefs, site plans and environmental context into the
+            creative process.
+          </Means>
+        </div>
+        <div className="rise" style={at(800)}>
+          <Means core>
+            Go beyond image generation: push architectural creativity through
+            structured human–AI co-creation.
+          </Means>
         </div>
       </div>
 
-      {/* ── Supporting requirements: blueprint callouts hung on one dashed spine, tied to the core opportunity ── */}
+      {/* ── Our design brief ── */}
       <div
-        className="rise absolute left-[1240px] top-[700px] h-0 w-[40px] border-t-2 border-dashed border-cobalt"
-        style={at(1250)}
-      />
-      <div className="absolute left-[1280px] top-[318px] w-[552px] border-l-2 border-dashed border-cobalt pb-2 pt-1">
-        {SUPPORT.map((s, i) => (
-          <div
-            key={s.n}
-            className={`rise flex gap-4 ${i ? "mt-[30px]" : ""}`}
-            style={at(1250 + i * 180)}
-          >
-            <span className="-ml-[23px]">
-              <Bubble n={s.n} />
-            </span>
-            <div className="min-w-0 flex-1">
-              <div className="display text-[30px] leading-none text-ink">
-                {s.need}
-              </div>
-              <p className="serif mt-1 text-[18px] italic leading-snug text-ink-2">
-                {s.heard}
-              </p>
-              <p className="mt-1 text-[19px] font-semibold leading-snug text-cobalt">
-                → {s.build}
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* ── The design mission ── */}
-      <div
-        className="rise absolute bottom-[44px] left-[88px] right-[88px] flex items-stretch"
-        style={at(1900)}
+        className="rise absolute bottom-[44px] left-[88px] right-[88px] flex items-center gap-8 border-y-2 border-ink py-5"
+        style={at(1000)}
       >
-        <div className="flex w-[300px] shrink-0 flex-col justify-center bg-ink px-7 py-5">
-          <div className="mono text-[13px] font-semibold uppercase tracking-[0.2em] text-white/60">
-            Brief no. 001
+        <div className="shrink-0">
+          <div className="mono text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-3">
+            Brief No. 001
           </div>
-          <div className="display mt-1 text-[46px] leading-[0.92] text-signal">
-            Our design
-            <br />
-            mission
+          <div className="display text-[40px] leading-none text-cobalt">
+            Our design brief
           </div>
         </div>
-        <div className="grid-cobalt relative flex-1 py-5 pl-9 pr-[250px]">
-          <p className="text-[29px] font-medium leading-[1.4] text-white">
-            How might we help architects explore a wider range of{" "}
-            <Hi>unconventional yet practical</Hi> design concepts,{" "}
-            <span className="underline decoration-signal decoration-[4px] underline-offset-[6px]">
-              grounded in the context
-            </span>{" "}
-            of each project, while preserving their <Hi>creative freedom</Hi>{" "}
-            and professional judgement?
-          </p>
-          <BotMascot
-            tools
-            className="absolute bottom-[10px] right-[34px] h-[168px] w-auto drop-shadow-[0_10px_18px_rgba(0,0,0,0.35)]"
-          />
-        </div>
+        <span className="block h-[70px] w-[2px] shrink-0 bg-ink/20" />
+        <p className="serif text-[29px] leading-[1.3] text-ink">
+          How might we help architects explore a wider range of{" "}
+          <span className="bg-signal px-1">unconventional yet practical</span>{" "}
+          design concepts,{" "}
+          <span className="bg-signal px-1">grounded in the context</span> of
+          each project, while preserving their{" "}
+          <span className="bg-signal px-1">creative freedom</span> and
+          professional judgement?
+        </p>
       </div>
     </div>
   );
