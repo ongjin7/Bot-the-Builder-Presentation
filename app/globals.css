@@ -203,6 +203,32 @@ body {
   mask-image: linear-gradient(90deg, transparent 0, #000 16%);
 }
 .hand { font-family: var(--font-hand); }
+.anim-arm, .anim-head, .anim-wave, .anim-bob, .anim-float { transform-box: fill-box; }
+.anim-arm { transform-origin: 0% 0%; animation: arm-draw 1.4s ease-in-out infinite; }
+@keyframes arm-draw {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(9deg); }
+}
+.anim-head { transform-origin: 50% 100%; animation: nod 2.8s ease-in-out infinite; }
+@keyframes nod {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(4deg); }
+}
+.anim-wave { transform-origin: 0% 100%; animation: wave 1.1s ease-in-out infinite; }
+@keyframes wave {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(14deg); }
+}
+.anim-bob { animation: bob-y 1.8s ease-in-out infinite; }
+@keyframes bob-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.anim-float { transform-origin: 50% 50%; animation: float 3.6s ease-in-out infinite; }
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-12px) rotate(4deg); }
+}
 
 /* Tape on pinned photos */
 .tape::before {
@@ -218,7 +244,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kenburns, .bob, .blink, .pulse-ring, .route-draw, .grow-x, .slide-enter, .slide-enter-back, .bp-fade, .sway, .lower, .reality {
+  .kenburns, .bob, .blink, .pulse-ring, .route-draw, .grow-x, .slide-enter, .slide-enter-back, .bp-fade, .sway, .lower, .reality, .anim-arm, .anim-head, .anim-wave, .anim-bob, .anim-float {
     animation: none !important;
   }
   .bp-draw * { animation: none !important; stroke-dashoffset: 0; }
