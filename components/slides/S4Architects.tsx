@@ -15,7 +15,7 @@ const Heard = ({ children }: { children: ReactNode }) => (
     <div className="mono text-[13px] font-semibold uppercase tracking-[0.16em] text-ink-3">
       What we heard
     </div>
-    <p className="serif mt-1 text-[23px] italic leading-[1.25] text-ink">
+    <p className="serif mt-1 text-[24px] italic leading-[1.25] text-ink">
       {children}
     </p>
   </div>
@@ -27,24 +27,24 @@ const Means = ({
 }: {
   children: ReactNode;
   core?: boolean;
-}) => (
-  <div
-    className={`h-full px-5 py-4 ${core ? "bg-cobalt text-white shadow-[8px_8px_0_#1c1d24]" : "border-t-[4px] border-cobalt bg-cobalt-50 text-navy"}`}
-  >
-    <div
-      className={`mono text-[13px] font-semibold uppercase tracking-[0.16em] ${core ? "text-signal" : "text-cobalt"}`}
-    >
-      {core
-        ? "★ What it means for BOT · our core opportunity"
-        : "What it means for BOT"}
+}) =>
+  core ? (
+    <div className="h-full bg-cobalt px-6 py-5 text-white shadow-[8px_8px_0_#1c1d24]">
+      <div className="mono text-[13px] font-semibold uppercase tracking-[0.16em] text-signal">
+        ★ What it means for BOT · our core opportunity
+      </div>
+      <p className="mt-2 text-[28px] font-bold leading-[1.2]">{children}</p>
     </div>
-    <p
-      className={`mt-1 font-semibold leading-[1.28] ${core ? "text-[24px]" : "text-[21px]"}`}
-    >
-      {children}
-    </p>
-  </div>
-);
+  ) : (
+    <div className="pt-1">
+      <div className="mono text-[13px] font-semibold uppercase tracking-[0.16em] text-cobalt">
+        What it means for BOT
+      </div>
+      <p className="mt-2 text-[25px] font-bold leading-[1.2] text-cobalt">
+        {children}
+      </p>
+    </div>
+  );
 
 /** Fixed-height header: number and heading share a top line, the divider sits at the same y in every column. */
 function Title({
@@ -57,7 +57,7 @@ function Title({
   core?: boolean;
 }) {
   return (
-    <div className="grid h-[90px] grid-cols-[auto_1fr] items-start gap-x-3 border-b-[4px] border-ink">
+    <div className="grid h-[90px] grid-cols-[auto_1fr] items-start gap-x-3 border-b-[3px] border-ink">
       <span
         className={`display text-[84px] leading-[0.8] ${core ? "text-cobalt" : "text-cobalt/80"}`}
       >
@@ -75,9 +75,9 @@ function Title({
  * Terraces step down towards the lake, the tower sits back beside the taller neighbours,
  * and a pedestrian through-link joins the park to the waterfront.
  */
-const S = 15.5; // px per grid unit
-const OX = 172;
-const OY = 92;
+const S = 18; // px per grid unit
+const OX = 178;
+const OY = 98;
 const C30 = Math.cos(Math.PI / 6);
 const iso = (x: number, y: number, z = 0): [number, number] => [
   OX + (x - y) * C30 * S,
@@ -331,17 +331,20 @@ function ContextSketch() {
       />
       {/* annotations */}
       <g className="hand" fontSize="19">
-        <text x="238" y="54" fill="#293fd5">
+        <text x="238" y="50" fill="#293fd5">
           views to the lake
         </text>
         <text x="14" y="40" fill="#7b7c86">
           taller neighbours
         </text>
-        <text x="226" y="234" fill="#1c1d24">
-          terraces step down
+        <text x="254" y="80" fill="#1c1d24" fontSize="17">
+          terraces step
         </text>
-        <text x="226" y="252" fill="#1c1d24">
-          to water &amp; park
+        <text x="254" y="97" fill="#1c1d24" fontSize="17">
+          down to water
+        </text>
+        <text x="254" y="114" fill="#1c1d24" fontSize="17">
+          &amp; park
         </text>
         <text x="12" y="252" fill="#e2402a">
           park → waterfront link
@@ -362,9 +365,9 @@ export default function S4Architects() {
       <div
         className="mt-[44px] grid gap-x-[40px]"
         style={{
-          gridTemplateColumns: "300px 350px 350px 1fr",
-          gridTemplateRows: "auto auto 262px auto",
-          rowGap: 18,
+          gridTemplateColumns: "300px 340px 380px 1fr",
+          gridTemplateRows: "auto auto 284px auto",
+          rowGap: 22,
         }}
       >
         {/* ── The interview, pinned ── */}
@@ -437,26 +440,26 @@ export default function S4Architects() {
         {/* ── Row 2: what we heard ── */}
         <div className="rise" style={at(300)}>
           <Heard>
-            Architects draw inspiration from experience, architectural books,
-            online references and brainstorming.
+            Architects draw inspiration from experience, books, online
+            references and brainstorming.
           </Heard>
         </div>
         <div className="rise" style={at(500)}>
           <Heard>
-            Good architecture responds to site conditions, surroundings and
-            client requirements.
+            Architecture responds to site conditions, surroundings and client
+            requirements.
           </Heard>
         </div>
         <div className="rise" style={at(700)}>
           <Heard>
-            Ordinary ChatGPT prompting already produced a useful proposal for a
+            ChatGPT already produced a useful architectural proposal for a
             Katong design competition.
           </Heard>
         </div>
 
         {/* ── Row 3: evidence ── */}
         <div className="rise flex flex-col" style={at(350)}>
-          <div className="flex h-[112px] shrink-0 gap-3">
+          <div className="flex h-[110px] shrink-0 gap-3">
             <img
               src={IMG.srcBooks}
               alt="Architecture books"
@@ -468,23 +471,15 @@ export default function S4Architects() {
               className="h-full w-1/2 rotate-[1.5deg] border-[5px] border-white object-cover object-left-top shadow-[0_8px_16px_-8px_rgb(0_0_0/0.45)]"
             />
           </div>
-          <div className="mt-5 border-l-[3px] border-dashed border-route pl-3">
-            <div className="mono text-[13px] font-semibold uppercase tracking-[0.16em] text-route">
-              Our observation
-            </div>
-            <p className="mt-1 text-[18px] leading-[1.3] text-ink-2">
-              In a compact city like Singapore, our everyday exposure to
-              different cultures, landscapes and architecture is geographically
-              limited.
-            </p>
-          </div>
+          <p className="hand mt-5 text-[25px] leading-[1.12] text-ink-2">
+            <span className="text-route">Our observation:</span> living in a
+            compact city like Singapore limits our everyday exposure to diverse
+            architectural environments.
+          </p>
         </div>
-        <div
-          className="rise relative border border-line bg-white/80 shadow-[0_10px_20px_-14px_rgb(0_0_0/0.4)]"
-          style={at(550)}
-        >
+        <div className="rise relative" style={at(550)}>
           <ContextSketch />
-          <span className="mono absolute right-2 top-2 text-[11px] uppercase tracking-[0.14em] text-ink-3">
+          <span className="mono absolute bottom-[-18px] right-0 text-[11px] uppercase tracking-[0.14em] text-ink-3">
             Illustrative example
           </span>
         </div>
@@ -527,36 +522,35 @@ export default function S4Architects() {
         {/* ── Row 4: what it means for BOT ── */}
         <div className="rise" style={at(400)}>
           <Means>
-            Expand architects’ sources of inspiration through ideas from
-            unfamiliar cultures, environments and disciplines.
+            Expand inspiration beyond familiar cultures, environments and
+            disciplines.
           </Means>
         </div>
         <div className="rise" style={at(600)}>
           <Means>
-            Ground creative exploration in the project brief, site plan and
+            Ground creative exploration in the project brief, site and
             surroundings.
           </Means>
         </div>
         <div className="rise" style={at(800)}>
           <Means core>
-            Go beyond image generation to push the boundaries of architectural
-            creativity through structured human–AI co-creation.
+            Push the boundaries of architectural creativity beyond ordinary AI
+            prompting.
           </Means>
         </div>
       </div>
 
       {/* ── Problem statement ── */}
       <div
-        className="rise absolute bottom-[44px] left-[88px] right-[88px] flex items-center gap-8 border-y-2 border-ink py-5"
+        className="rise absolute bottom-[46px] left-[88px] right-[88px] flex items-start gap-10 border-t border-ink/30 pt-6"
         style={at(1000)}
       >
         <div className="shrink-0">
-          <div className="display text-[40px] leading-none text-cobalt">
+          <div className="display text-[36px] leading-none text-cobalt">
             Problem statement
           </div>
         </div>
-        <span className="block h-[70px] w-[2px] shrink-0 bg-ink/20" />
-        <p className="serif text-[29px] leading-[1.3] text-ink">
+        <p className="text-[27px] leading-[1.38] text-ink">
           How might we help architects explore a wider range of{" "}
           <span className="bg-signal px-1">unconventional yet practical</span>{" "}
           design concepts,{" "}
