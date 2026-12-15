@@ -1,5 +1,5 @@
 import { IMG } from "@/lib/assets";
-import { Arrow, Level } from "../ui";
+import { Arrow } from "../ui";
 
 // Read from the whiteboard (report Appendix A1).
 const ELEVEN = [
@@ -76,9 +76,8 @@ function Join() {
 /** 03 — Divergence to convergence: 11 → 5 → 4 lenses → 1. */
 export default function S3Eleven() {
   return (
-    <div className="grid-paper absolute inset-0 px-[88px] pt-[60px]">
-      <Level n={2} label="Preliminary exploration" />
-      <h2 className="display mt-[22px] text-[100px] text-ink">
+    <div className="grid-paper absolute inset-0 px-[88px] pt-[96px]">
+      <h2 className="display mt-[18px] text-[100px] text-ink">
         It started with <span className="text-cobalt">eleven ideas.</span>
       </h2>
 

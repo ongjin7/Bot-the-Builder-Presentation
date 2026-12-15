@@ -1,6 +1,6 @@
 import { IMG } from "@/lib/assets";
 import { APP_URL, DEMO_URL } from "@/lib/deck";
-import { Level, Rv } from "../ui";
+import { Rv } from "../ui";
 
 // Round names and taglines as they appear in the app (docs/WORKFLOW.md).
 const FLOW = [
@@ -17,10 +17,6 @@ export default function S7Reveal({ step }: { step: number }) {
       <img src={IMG.lkNight} alt="" className="kenburns absolute inset-0 h-full w-full object-cover" style={{ objectPosition: "60% 55%" }} />
       <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgb(13 14 20 / 0.94) 0%, rgb(13 14 20 / 0.78) 38%, rgb(13 14 20 / 0.12) 70%, rgb(13 14 20 / 0.05) 100%)" }} />
       <div className="absolute inset-x-0 bottom-0 h-[420px]" style={{ background: "linear-gradient(0deg, rgb(13 14 20 / 0.92), transparent)" }} />
-
-      <div className="absolute left-[88px] top-[64px]">
-        <Level n={7} label="Final level · Player ready" tone="light" />
-      </div>
 
       <h2 className="display absolute left-[88px] top-[170px] text-[176px] leading-[0.86]">
         Enough talking.

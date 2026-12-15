@@ -1,5 +1,5 @@
 import { IMG } from "@/lib/assets";
-import { Arrow, Fig, Level, Rv } from "../ui";
+import { Arrow, Fig, Rv } from "../ui";
 
 const REQUIREMENTS = [
   "Broader sources of inspiration",
@@ -30,8 +30,7 @@ function Insight({ n, title, children, so }: { n: string; title: string; childre
 export default function S4Architects({ step }: { step: number }) {
   return (
     <div className="grid-paper absolute inset-0 px-[88px] pt-[64px]">
-      <Level n={3} label="Empathise · Define" />
-      <h2 className="display mt-[26px] text-[96px] text-ink">
+      <h2 className="display mt-[18px] text-[96px] text-ink">
         Understanding how <span className="text-cobalt">architects create.</span>
       </h2>
 

@@ -1,5 +1,5 @@
 import { IMG } from "@/lib/assets";
-import { Level, Rv } from "../ui";
+import { Rv } from "../ui";
 
 /** ARCHITECT master prompt (report draft Appendix E1.2), drawn as a nine-storey building, top floor first. */
 const FLOORS = [
@@ -73,8 +73,7 @@ const HEADS = ["Observed", "Learnt", "Decided", "Improved"];
 export default function S6Iterations({ step }: { step: number }) {
   return (
     <div className="grid-paper absolute inset-0 px-[88px] pt-[60px]">
-      <Level n={5} label="Prototype · Test · Iterate" />
-      <h2 className="display mt-[20px] text-[80px] text-ink">
+      <h2 className="display mt-[18px] text-[80px] text-ink">
         From experiments <span className="text-cobalt">to experience.</span>
       </h2>
 

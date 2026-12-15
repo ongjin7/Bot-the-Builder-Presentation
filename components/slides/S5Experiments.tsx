@@ -1,5 +1,5 @@
 import { IMG } from "@/lib/assets";
-import { Arrow, Fig, Level, Rv } from "../ui";
+import { Arrow, Fig, Rv } from "../ui";
 
 /** Experiment 01, report draft Appendix G1.4 (dashboard review, 12 Dec). Scale 1–5, participant self-assessment. */
 const RESULTS = [
@@ -30,8 +30,7 @@ function Band({ k, title }: { k: string; title: string }) {
 export default function S5Experiments({ step }: { step: number }) {
   return (
     <div className="grid-paper absolute inset-0 px-[88px] pt-[58px]">
-      <Level n={4} label="Ideate · Experiment" />
-      <h2 className="display mt-[20px] text-[76px] text-ink">
+      <h2 className="display mt-[18px] text-[76px] text-ink">
         Before building BOT, <span className="text-cobalt">we tested how it should think.</span>
       </h2>
 
