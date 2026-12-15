@@ -13,7 +13,7 @@ A nine-slide, browser-based presentation for **MGMT6114 Creative Idea Generation
 | 5 | Our early prototypes (placeholder for a teammate's design) | 80 s |
 | 6 | How our experiments shaped BOT | 80 s |
 | 7 | The architecture behind BOT | 40 s |
-| 8 | Enough talking. Let's build. | 20 s |
+| 8 | Product walkthrough | 20 s |
 | 9 | Conclusion (after the walkthrough) | 30 s |
 
 The live app is **BOT the Builder** at https://mgmt-6114-bot-the-builder.vercel.app/ (a separate repository and deployment).
@@ -37,7 +37,7 @@ The deck makes **no AI or API calls**. All images are pre-sized WebP files in `p
 - The slide is a fixed 1920 × 1080 canvas, scaled to any screen and letterboxed. Nothing scrolls.
 - On-screen controls appear when the mouse moves and hide after about 3 seconds.
 - On slide 8:
-  - **LET'S BUILD →** opens the live app in a new tab.
+  - **LAUNCH BOT THE BUILDER →** opens the live app in a new tab.
   - **View prepared demo** opens `/backup` in a new tab: the saved outputs of the app's three demo journeys, with links that replay each journey in the app's Demo Mode.
 
 Speaker notes are in `docs/SPEAKER-NOTES.md`, the demo script is in `docs/WALKTHROUGH.md`, and the sources are in `docs/EVIDENCE.md`. Read EVIDENCE.md's *Please confirm* list before presenting.

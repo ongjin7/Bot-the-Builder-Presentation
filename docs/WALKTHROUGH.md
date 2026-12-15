@@ -42,7 +42,7 @@ Journeys A and B were run by an automated test operator, and the app records thi
 
 ### 0:00–0:45 · The brief and the site (45 s)
 
-**Click:** *Let's build →* on slide 8 → app → **Start creating** → **Garden Oasis — Mixed-Use Development** (or use the direct link above).
+**Click:** *Launch BOT the Builder →* on slide 8 → app → **Start creating** → **Garden Oasis — Mixed-Use Development** (or use the direct link above).
 
 **Show:** Project Setup.
 - **Building type:** mixed-use development.

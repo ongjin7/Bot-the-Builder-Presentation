@@ -90,11 +90,11 @@ export const SLIDES: SlideMeta[] = [
   {
     id: "reveal",
     dark: true,
-    title: "Enough talking. Let's build.",
+    title: "Product walkthrough",
     seconds: 20,
     steps: 1,
     notes:
-      "Everything you've just heard comes together in four steps: SPARK, REMIX, BUILD and the Concept Gallery. We won't explain them; we'll show you. Enough talking. Let's build. (Click LET'S BUILD to open the app in a new tab.)",
+      "Everything you have just seen comes together in the product. Let's walk through it, from project brief to architectural concept: Spark, Remix, Build and the Concept Gallery. (Click LAUNCH BOT THE BUILDER to open the app in a new tab.)",
   },
   {
     id: "conclusion",

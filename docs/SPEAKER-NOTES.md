@@ -11,7 +11,7 @@ The same notes appear in the deck: press **N** for an overlay or **P** for the p
 | 5 | Our early prototypes (placeholder) | 80 s | — |
 | 6 | How our experiments shaped BOT | 80 s | 138 |
 | 7 | The architecture behind BOT | 40 s | 122 |
-| 8 | Enough talking. Let's build. | 20 s | 38 |
+| 8 | Product walkthrough | 20 s | 40 |
 | 9 | Conclusion (after the walkthrough) | 30 s | 73 |
 | | **Slides 1–8 (before the demo)** | **5:40** | **602** + slide 5 |
 
@@ -45,12 +45,9 @@ We ran two small experiments. Experiment one compared three creativity technique
 
 On the left is our ARCHITECT master prompt. Its heuristics carry Analogical Thinking and Creative Blending, the techniques our experiments pointed to, and it governs every AI request. On the right is the product, drawn as a building. At its core is BOT's Creative Engine: the master prompt, the two creativity mechanisms, the project context and earlier decisions, and a record of who contributed what. It powers the workspace above it, which covers both required functions: Spark and Remix for idea generation and development, Build for evaluation and refinement. The architect adds, selects, challenges and refines at every step. The results are crowned in the Concept Gallery. Underneath, OpenAI and our web app do the work. We built it with Claude Code.
 
-## 08 · Enough talking. Let's build. (20 s)
+## 08 · Product walkthrough (20 s)
 
-Everything you've just heard comes together in four steps: SPARK, REMIX, BUILD and the Concept Gallery. We won't explain them; we'll show you.
-
-Enough talking. Let's build. (Click LET'S BUILD to open the app in a new tab.)
-
+Everything you have just seen comes together in the product. Let's walk through it, from project brief to architectural concept: Spark, Remix, Build and the Concept Gallery. (Click LAUNCH BOT THE BUILDER to open the app in a new tab.)
 
 ## 09 · Conclusion (30 s, after the walkthrough)
 
@@ -62,4 +59,4 @@ Today we took you through our ideation, design, prototype, experiments and itera
 
 - Five minutes is tight. Rehearse with the presenter window's timer. Slides 5 and 6 (prototypes and experiments) get 80 s each; if you're behind, shorten slides 3 and 4.
 - Each slide opens with everything showing: one press, one slide.
-- On slide 8, click **LET'S BUILD →**. It opens the app in a new tab, so the deck stays open behind it.
+- On slide 8, click **LAUNCH BOT THE BUILDER →**. It opens the app in a new tab, so the deck stays open behind it.
