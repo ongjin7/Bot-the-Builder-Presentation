@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { BotMascot } from "../ui";
 
 /*
- * 05 — What we learnt from our experiments.
+ * 06 — How our experiments shaped BOT.
  * Two experiments, equal columns, read row by row: what we tested → what we learnt → how it informed BOT.
  * Sources: Experiment 01, report draft Appendix G1.4 (weighted means, participant self-assessment).
  *          Experiment 02, team summary of 14 Dec (mean participant self-ratings; six tests, one matched pair).
@@ -151,13 +151,27 @@ function DeepSketch() {
   );
 }
 
-function RowLabel({ children, row }: { children: ReactNode; row: number }) {
+function RowLabel({
+  children,
+  row,
+  strong = false,
+}: {
+  children: ReactNode;
+  row: number;
+  strong?: boolean;
+}) {
   return (
     <div
-      className="border-t-2 border-ink pt-4"
+      className={
+        strong
+          ? "border-t-[4px] border-cobalt bg-cobalt-50/70 pl-3 pt-5"
+          : "border-t-2 border-ink pt-4"
+      }
       style={{ gridColumn: 1, gridRow: row }}
     >
-      <div className="mono text-[15px] font-semibold uppercase leading-snug tracking-[0.14em] text-ink-2">
+      <div
+        className={`mono font-semibold uppercase leading-snug tracking-[0.14em] ${strong ? "text-[17px] text-cobalt" : "text-[15px] text-ink-2"}`}
+      >
         {children}
       </div>
     </div>
@@ -169,16 +183,18 @@ function Cell({
   col,
   row,
   delay,
+  strong = false,
 }: {
   children: ReactNode;
   col: number;
   row: number;
   delay: number;
   relative?: boolean;
+  strong?: boolean;
 }) {
   return (
     <div
-      className="rise relative border-t-2 border-ink pb-4 pt-3"
+      className={`rise relative ${strong ? "border-t-[4px] border-cobalt bg-cobalt-50/70 px-5 pb-6 pt-5" : "border-t-2 border-ink pb-6 pt-4"}`}
       style={{ gridColumn: col, gridRow: row, ...at(delay) }}
     >
       {children}
@@ -199,8 +215,7 @@ export default function S5Experiments() {
   return (
     <div className="grid-paper absolute inset-0 overflow-hidden px-[88px] pt-[60px]">
       <h2 className="display text-[92px] leading-none text-ink">
-        What we learnt from{" "}
-        <span className="text-cobalt">our experiments.</span>
+        How our experiments <span className="text-cobalt">shaped BOT.</span>
       </h2>
 
       <div
@@ -366,11 +381,13 @@ export default function S5Experiments() {
         </Cell>
 
         {/* ── How it informed BOT ── */}
-        <RowLabel row={4}>How it informed BOT</RowLabel>
-        <Cell col={2} row={4} delay={500}>
+        <RowLabel row={4} strong>
+          How it informed BOT
+        </RowLabel>
+        <Cell col={2} row={4} delay={500} strong>
           <div className="flex items-center gap-6">
-            <div className="relative h-[150px] w-[272px] shrink-0">
-              <div className="absolute left-0 top-0 grid h-[150px] w-[150px] place-items-center rounded-full bg-cobalt text-center text-white mix-blend-multiply">
+            <div className="relative h-[164px] w-[296px] shrink-0">
+              <div className="absolute left-0 top-0 grid h-[164px] w-[164px] place-items-center rounded-full bg-cobalt text-center text-white mix-blend-multiply">
                 <div className="-ml-5">
                   <div className="display text-[38px] leading-none">Borrow</div>
                   <div className="mt-1 text-[15px] leading-tight text-white/85">
@@ -380,7 +397,7 @@ export default function S5Experiments() {
                   </div>
                 </div>
               </div>
-              <div className="absolute right-0 top-0 grid h-[150px] w-[150px] place-items-center rounded-full bg-signal text-center text-ink mix-blend-multiply">
+              <div className="absolute right-0 top-0 grid h-[164px] w-[164px] place-items-center rounded-full bg-signal text-center text-ink mix-blend-multiply">
                 <div className="ml-5">
                   <div className="display text-[38px] leading-none">Blend</div>
                   <div className="mt-1 text-[15px] leading-tight text-ink-2">
@@ -395,19 +412,19 @@ export default function S5Experiments() {
               <div className="hand text-[30px] leading-none text-route">
                 two ingredients, one method
               </div>
-              <p className="mt-2 text-[22px] font-semibold leading-snug text-ink">
+              <p className="mt-2 text-[25px] font-bold leading-snug text-ink">
                 We combined their complementary strengths into BOT’s creative
                 method.
               </p>
             </div>
           </div>
         </Cell>
-        <Cell col={3} row={4} delay={750}>
-          <p className="text-[22px] font-semibold leading-snug text-ink">
+        <Cell col={3} row={4} delay={750} strong>
+          <p className="text-[25px] font-bold leading-snug text-ink">
             More room for architects’ own inspirations, edits and
             co-development.
           </p>
-          <div className="mt-3 space-y-[6px] text-[18px] leading-snug">
+          <div className="mt-4 space-y-[10px] text-[20px] leading-snug">
             <div>
               <span className="mono mr-2 bg-ink px-2 py-[2px] text-[12px] font-semibold uppercase tracking-wider text-white">
                 Already in BOT
@@ -425,7 +442,7 @@ export default function S5Experiments() {
       </div>
 
       {/* ── Close ── */}
-      <div className="absolute inset-x-[88px] bottom-[34px]">
+      <div className="absolute inset-x-[88px] bottom-[46px]">
         <div className="flex items-baseline gap-4">
           <span className="mono shrink-0 -rotate-2 bg-route px-2 py-[2px] text-[13px] font-bold uppercase tracking-[0.16em] text-white">
             Lab note
@@ -440,11 +457,6 @@ export default function S5Experiments() {
             in the creative process.
           </p>
         </div>
-        <p className="mono mt-2 text-[13px] leading-snug text-ink-3">
-          Exploratory: small samples and participant self-assessments, so
-          directional, not proof · E01 weighted means (report App. G1) · E02 14
-          Dec, six tests, one matched pair
-        </p>
       </div>
     </div>
   );

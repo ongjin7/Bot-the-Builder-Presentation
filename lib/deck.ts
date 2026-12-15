@@ -73,7 +73,7 @@ export const SLIDES: SlideMeta[] = [
   },
   {
     id: "experiments",
-    title: "What we learnt from our experiments",
+    title: "How our experiments shaped BOT",
     seconds: 80,
     steps: 1,
     notes:

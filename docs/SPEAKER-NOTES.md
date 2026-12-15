@@ -9,7 +9,7 @@ The same notes appear in the deck: press **N** for an overlay or **P** for the p
 | 3 | It started with eleven ideas | 40 s | 115 |
 | 4 | Understanding how architects create | 50 s | 128 |
 | 5 | Our early prototypes (placeholder) | 80 s | — |
-| 6 | What we learnt from our experiments | 80 s | 138 |
+| 6 | How our experiments shaped BOT | 80 s | 138 |
 | 7 | Enough talking. Let's build. | 20 s | 38 |
 | 8 | Conclusion (after the walkthrough) | 30 s | 73 |
 | | **Slides 1–7 (before the demo)** | **5:00** | **480** + slide 5 |
@@ -36,7 +36,7 @@ Jin interviewed Mr Ong Eng Woon, founder and director of Mode Architects, face t
 
 *Placeholder: the slide design and notes are coming from our teammate.*
 
-## 06 · What we learnt from our experiments (80 s)
+## 06 · How our experiments shaped BOT (80 s)
 
 We ran two small experiments. Experiment one compared three creativity techniques against ordinary AI prompting. Creative Blending scored highest overall, Analogical Thinking was useful for adapting principles from other domains, and TRIZ produced interesting ideas, though some were less practical. Ordinary AI scored lowest. So we combined Analogical Thinking and Creative Blending: the Borrow and the Blend in BOT. We also noticed that in two recorded sessions, all sixteen responses simply picked AI options. So experiment two compared Fast Ideation, selecting from AI options, with Deep Co-creation, starting from open-ended questions. Deep Co-creation was rated 4.82 against 4.03, and open questions drew out more of participants' own ideas. BOT already had My Own Idea and My Twist; next, we would add more open-ended prompts and iterative refinement. The samples were small and self-assessed, so these results are directional.
 
