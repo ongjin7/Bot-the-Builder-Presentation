@@ -9,7 +9,7 @@ A seven-slide, browser-based presentation for **MGMT6114 Creative Idea Generatio
 | 1 | BOT the Builder (cover) | 10 s |
 | 2 | Today, we build something different | 20 s |
 | 3 | It started with eleven ideas | 40 s |
-| 4 | From practitioner insights to product requirements | 50 s |
+| 4 | If AI can already draw, can it help us create? | 50 s |
 | 5 | Before building BOT, we tested how it should think | 80 s |
 | 6 | From experiments to experience | 80 s |
 | 7 | Enough talking. Let's build. | 20 s |
