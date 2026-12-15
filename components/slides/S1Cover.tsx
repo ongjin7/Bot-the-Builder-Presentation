@@ -1,4 +1,3 @@
-import { IMG } from "@/lib/assets";
 import { MODULE, TEAM } from "@/lib/deck";
 import { BotMascot, Tag } from "../ui";
 
@@ -147,15 +146,8 @@ export default function S1Cover() {
     <div className="absolute inset-0 flex">
       {/* Left: wordmark */}
       <div className="grid-paper relative z-10 flex h-full w-[860px] shrink-0 flex-col px-[88px] pb-[64px] pt-[72px]">
-        <div className="flex items-center justify-between">
-          <div className="mono flex items-center gap-3 text-[17px] font-medium text-ink-2">
-            <span className="block h-[14px] w-[14px] bg-cobalt" />
-            {MODULE.code} · {MODULE.name}
-          </div>
-          <img src={IMG.smu} alt="Singapore Management University" className="h-[54px] w-auto" />
-        </div>
 
-        <h1 className="display mt-[64px] text-cobalt" style={{ fontSize: 340, lineHeight: 0.8 }}>
+        <h1 className="display mt-[56px] text-cobalt" style={{ fontSize: 340, lineHeight: 0.8 }}>
           BOT
         </h1>
         <div className="display mt-[10px] whitespace-nowrap text-ink" style={{ fontSize: 122, lineHeight: 0.92 }}>
