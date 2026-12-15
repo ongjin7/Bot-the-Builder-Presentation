@@ -50,5 +50,5 @@ The old slide 6, *From experiments to experience* (ARCHITECT prompt, testing cyc
 ## Slide 5 · Our early prototypes (added 16 Dec)
 
 - Content and layout: our teammate's slide design (shared as an image on 16 Dec). Prototype names, "what we built / learnt" and the "creative engine" conclusion are theirs.
-- The four screenshots (`public/img/proto-1..4.webp`) are cropped and upscaled from that 1024 × 576 image, so they are soft. **Replace them with the original full-resolution screenshots** (same file names) when available.
+- The four screenshots (`public/img/proto-1..4.webp`) are cropped from the teammate's 2000 × 1125 export, close to 1:1 at display size. Original screenshots (same file names) would still be marginally sharper.
 
