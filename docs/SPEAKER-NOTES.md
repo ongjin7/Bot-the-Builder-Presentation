@@ -10,10 +10,10 @@ The same notes appear in the deck: press **N** for an overlay or **P** for the p
 | 4 | Understanding how architects create | 50 s | 128 |
 | 5 | Our early prototypes (placeholder) | 80 s | — |
 | 6 | How our experiments shaped BOT | 80 s | 138 |
-| 7 | The architecture behind BOT | 40 s | 101 |
+| 7 | The architecture behind BOT | 40 s | 122 |
 | 8 | Enough talking. Let's build. | 20 s | 38 |
 | 9 | Conclusion (after the walkthrough) | 30 s | 73 |
-| | **Slides 1–8 (before the demo)** | **5:40** | **581** + slide 5 |
+| | **Slides 1–8 (before the demo)** | **5:40** | **602** + slide 5 |
 
 ## 01 · BOT the Builder (10 s)
 
@@ -43,7 +43,7 @@ We ran two small experiments. Experiment one compared three creativity technique
 
 ## 07 · The architecture behind BOT (40 s)
 
-Here is what we built. On the left is our ARCHITECT master prompt: role, requirements, context, heuristics, intent, testing assumptions, exploring alternatives, constraints and target output. The heuristics carry Analogical Thinking and Creative Blending, and the prompt is sent with every AI request. On the right, the product. You bring a brief, a site plan, a location map and your own ideas. BOT runs three rounds, SPARK, REMIX and BUILD, then reveals the result in the Concept Gallery. Throughout, it records what came from you and what came from AI. We built it with Claude Code; OpenAI provides the creative intelligence.
+On the left is our ARCHITECT master prompt. Its heuristics carry Analogical Thinking and Creative Blending, the techniques our experiments pointed to, and it governs every AI request. On the right is the product, drawn as a building. At its core is BOT's Creative Engine: the master prompt, the two creativity mechanisms, the project context and earlier decisions, and a record of who contributed what. It powers the workspace above it, which covers both required functions: Spark and Remix for idea generation and development, Build for evaluation and refinement. The architect adds, selects, challenges and refines at every step. The results are crowned in the Concept Gallery. Underneath, OpenAI and our web app do the work. We built it with Claude Code.
 
 ## 08 · Enough talking. Let's build. (20 s)
 

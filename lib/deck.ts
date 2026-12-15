@@ -85,7 +85,7 @@ export const SLIDES: SlideMeta[] = [
     seconds: 40,
     steps: 1,
     notes:
-      "Here is what we built. On the left is our ARCHITECT master prompt: role, requirements, context, heuristics, intent, testing assumptions, exploring alternatives, constraints and target output. The heuristics carry Analogical Thinking and Creative Blending, and the prompt is sent with every AI request. On the right, the product. You bring a brief, a site plan, a location map and your own ideas. BOT runs three rounds, SPARK, REMIX and BUILD, then reveals the result in the Concept Gallery. Throughout, it records what came from you and what came from AI. We built it with Claude Code; OpenAI provides the creative intelligence.",
+      "On the left is our ARCHITECT master prompt. Its heuristics carry Analogical Thinking and Creative Blending, the techniques our experiments pointed to, and it governs every AI request. On the right is the product, drawn as a building. At its core is BOT's Creative Engine: the master prompt, the two creativity mechanisms, the project context and earlier decisions, and a record of who contributed what. It powers the workspace above it, which covers both required functions: Spark and Remix for idea generation and development, Build for evaluation and refinement. The architect adds, selects, challenges and refines at every step. The results are crowned in the Concept Gallery. Underneath, OpenAI and our web app do the work. We built it with Claude Code.",
   },
   {
     id: "reveal",

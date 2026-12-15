@@ -1,9 +1,13 @@
 import type { CSSProperties, ReactNode } from "react";
 
 /*
- * 07 — The architecture behind BOT: the ARCHITECT master prompt (left) and the product at a glance (right).
- * Sources: the app repo's prompts/bot-the-builder.md (ARCHITECT), docs/WORKFLOW.md (rounds, power-ups,
- * contribution record, AI calls), package.json and .env.example (stack and model tiers).
+ * 07 — The architecture behind BOT.
+ * Left: the ARCHITECT master prompt. Right: the product as an exploded architectural section —
+ * the Creative Engine is the structural core, the interactive workspace (Functions 1 and 2) sits on it,
+ * the Concept Gallery crowns it, infrastructure is the foundation and project inputs enter from the side.
+ * Verified against the app repo: prompts/bot-the-builder.md; docs/WORKFLOW.md; lib/server/ai/studio.ts
+ * (design history and previous review sent with each request); lib/server/ai/openai-provider.ts (web search
+ * for precedents); lib/server/projects/store.ts (Neon Postgres + Vercel Blob); app/api/* (server-side AI).
  */
 const at = (ms: number): CSSProperties => ({ animationDelay: `${ms}ms` });
 
@@ -24,42 +28,148 @@ const FLOORS = [
   { l: "T", t: "Target output", s: "Rationale + concept sheet" },
 ];
 
-const ROUNDS = [
-  {
-    n: "01",
-    t: "Spark",
-    you: "Add your own idea, blend ingredients, Surprise me",
-    bot: "Six contextual inspirations, near to far; reads the site",
-    tag: "Borrow + Blend",
-  },
-  {
-    n: "02",
-    t: "Remix",
-    you: "Pick, combine or overrule; power-ups incl. My Twist",
-    bot: "Three concept directions; remix and scale up, with a before → after sketch",
-    tag: "Borrow + Blend",
-  },
-  {
-    n: "03",
-    t: "Build",
-    you: "Refine or rewind, then confirm: “Hard hats on”",
-    bot: "Scorecard, key challenge, refinements, web-checked precedents",
-    tag: "Evaluate + refine",
-  },
-  {
-    n: "04",
-    t: "Gallery",
-    you: "Save, revisit, request more views",
-    bot: "Concept sheet; day, night and rain views; the creative journey",
-    tag: "Reveal",
-  },
-];
+/* ── Exploded section geometry (right container, px) ── */
+const X0 = 236; // front-left x of every slab
+const SW = 440; // slab width
+const DX = 78; // oblique depth
+const DY = -44;
+type Slab = {
+  key: string;
+  y: number;
+  h: number;
+  face: string;
+  top: string;
+  side: string;
+  stroke: string;
+};
+const GALLERY: Slab = {
+  key: "gallery",
+  y: 58,
+  h: 56,
+  face: "#f1cf54",
+  top: "#f7dc7a",
+  side: "#d9b73f",
+  stroke: "#1c1d24",
+};
+const WORK: Slab = {
+  key: "work",
+  y: 196,
+  h: 128,
+  face: "#ffffff",
+  top: "#fbfaf6",
+  side: "#e6e9fb",
+  stroke: "#1c1d24",
+};
+const ENGINE: Slab = {
+  key: "engine",
+  y: 410,
+  h: 126,
+  face: "#293fd5",
+  top: "#5266e4",
+  side: "#17258f",
+  stroke: "#17258f",
+};
+const INFRA: Slab = {
+  key: "infra",
+  y: 622,
+  h: 64,
+  face: "#ece8de",
+  top: "#f4f1e7",
+  side: "#d6d2c4",
+  stroke: "#4a4b55",
+};
+const SLABS = [GALLERY, WORK, ENGINE, INFRA];
 
-function Chip({ children }: { children: ReactNode }) {
+function SlabShape({ s }: { s: Slab }) {
+  const { y, h } = s;
+  const front = `${X0},${y} ${X0 + SW},${y} ${X0 + SW},${y + h} ${X0},${y + h}`;
+  const top = `${X0},${y} ${X0 + DX},${y + DY} ${X0 + SW + DX},${y + DY} ${X0 + SW},${y}`;
+  const side = `${X0 + SW},${y} ${X0 + SW + DX},${y + DY} ${X0 + SW + DX},${y + h + DY} ${X0 + SW},${y + h}`;
   return (
-    <span className="border-2 border-ink bg-sheet px-3 py-[5px] text-[18px] font-semibold text-ink">
-      {children}
-    </span>
+    <g strokeLinejoin="round">
+      <polygon points={top} fill={s.top} stroke={s.stroke} strokeWidth="2.2" />
+      <polygon
+        points={side}
+        fill={s.side}
+        stroke={s.stroke}
+        strokeWidth="2.2"
+      />
+      <polygon
+        points={front}
+        fill={s.face}
+        stroke={s.stroke}
+        strokeWidth="2.6"
+      />
+    </g>
+  );
+}
+
+/** Dashed "exploded" guides between two slabs, at the visible corners. */
+function Guides({ a, b }: { a: Slab; b: Slab }) {
+  const y1 = a.y + a.h;
+  const y2 = b.y;
+  return (
+    <g stroke="#7b7c86" strokeWidth="1.4" strokeDasharray="5 5" fill="none">
+      <line x1={X0} y1={y1} x2={X0} y2={y2} />
+      <line x1={X0 + SW} y1={y1} x2={X0 + SW} y2={y2} />
+      <line x1={X0 + SW + DX} y1={y1 + DY} x2={X0 + SW + DX} y2={y2 + DY} />
+    </g>
+  );
+}
+
+function Note({
+  n,
+  title,
+  children,
+  y,
+  strong = false,
+}: {
+  n: string;
+  title: string;
+  children: ReactNode;
+  y: number;
+  strong?: boolean;
+}) {
+  return (
+    <div
+      className="absolute"
+      style={{
+        left: X0 + SW + DX + 34,
+        top: y,
+        width: 1218 - (X0 + SW + DX + 34),
+      }}
+    >
+      <div className="flex items-baseline gap-2">
+        <span
+          className={`mono text-[13px] font-bold ${strong ? "text-cobalt" : "text-ink-3"}`}
+        >
+          L{n}
+        </span>
+        <span
+          className={`display leading-none ${strong ? "text-[32px] text-cobalt" : "text-[26px] text-ink"}`}
+        >
+          {title}
+        </span>
+      </div>
+      <div
+        className={`mt-1 leading-snug ${strong ? "text-[18px] font-semibold text-navy" : "text-[17px] text-ink-2"}`}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function Leader({ y }: { y: number }) {
+  return (
+    <line
+      x1={X0 + SW + DX + 6}
+      y1={y}
+      x2={X0 + SW + DX + 28}
+      y2={y}
+      stroke="#1c1d24"
+      strokeWidth="1.6"
+    />
   );
 }
 
@@ -70,8 +180,35 @@ export default function S7Architecture() {
         The architecture <span className="text-cobalt">behind BOT.</span>
       </h2>
 
+      {/* ARCHITECT → Creative Engine: one connector, drawn at slide scale */}
+      <svg
+        viewBox="0 0 1920 1080"
+        className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+        aria-hidden="true"
+      >
+        <path
+          d="M562 548 H594 V668 H830"
+          fill="none"
+          stroke="#f1cf54"
+          strokeWidth="6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M818 658 L832 668 L818 678"
+          fill="none"
+          stroke="#f1cf54"
+          strokeWidth="6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <text x="604" y="656" className="hand" fontSize="22" fill="#1c1d24">
+          governs
+        </text>
+      </svg>
+
       <div className="mt-[44px] flex gap-[56px]">
-        {/* ── Left: the ARCHITECT master prompt, drawn as a nine-storey building ── */}
+        {/* ── Left: the ARCHITECT master prompt ── */}
         <div className="rise w-[470px] shrink-0" style={at(0)}>
           <div className="mono text-[14px] font-semibold uppercase tracking-[0.18em] text-ink-3">
             The method · our master prompt
@@ -111,112 +248,177 @@ export default function S7Architecture() {
           </div>
         </div>
 
-        {/* ── Right: the product at a glance ── */}
-        <div className="min-w-0 flex-1">
-          <div className="rise" style={at(250)}>
-            <div className="mono text-[14px] font-semibold uppercase tracking-[0.18em] text-ink-3">
-              The product · at a glance
-            </div>
-            {/* Inputs */}
-            <div className="mt-3 flex flex-wrap items-center gap-3">
-              <span className="display mr-1 text-[28px] leading-none text-ink">
-                You bring
-              </span>
-              <Chip>Project brief</Chip>
-              <Chip>Site plan</Chip>
-              <Chip>Location map</Chip>
-              <Chip>Your own ideas</Chip>
-            </div>
+        {/* ── Right: the product, as an exploded section ── */}
+        <div className="rise relative h-[800px] min-w-0 flex-1" style={at(200)}>
+          <div className="mono absolute left-0 top-0 text-[14px] font-semibold uppercase tracking-[0.18em] text-ink-3">
+            The product · exploded section
           </div>
 
-          {/* The four stations on one line */}
-          <div className="rise relative mt-10" style={at(450)}>
-            <div
-              className="absolute left-[22px] top-[22px] h-0 border-t-2 border-dashed border-route"
-              style={{ right: "calc((100% - 72px) / 4 - 22px)" }}
+          <svg
+            viewBox="0 0 1218 800"
+            className="absolute inset-0 h-full w-full overflow-visible"
+            aria-hidden="true"
+          >
+            {/* structural core: the engine powers every level above it */}
+            <rect
+              x={X0 + SW / 2 - 7 + DX / 2}
+              y={GALLERY.y + GALLERY.h + DY / 2}
+              width="14"
+              height={ENGINE.y - GALLERY.y - GALLERY.h}
+              fill="#f1cf54"
+              stroke="#1c1d24"
+              strokeWidth="1.5"
             />
-            <div className="grid grid-cols-4 gap-6">
-              {ROUNDS.map((r, i) => (
-                <div key={r.n} className="relative">
-                  <span
-                    className={`mono relative z-10 grid h-[44px] w-[44px] place-items-center rounded-full border-[3px] text-[15px] font-bold ${i === 3 ? "border-signal bg-signal text-ink" : "border-cobalt bg-paper text-cobalt"}`}
-                  >
-                    {r.n}
-                  </span>
-                  <div className="display mt-3 text-[44px] leading-none text-ink">
-                    {r.t}
-                  </div>
-                  <span className="mono mt-2 inline-block bg-cobalt-50 px-2 py-[2px] text-[12px] font-semibold uppercase tracking-wider text-navy">
-                    {r.tag}
-                  </span>
-                  <div className="mt-4 text-[19px] leading-snug">
-                    <div className="mono text-[12px] font-semibold uppercase tracking-[0.14em] text-ink-3">
-                      You
-                    </div>
-                    <div className="text-ink">{r.you}</div>
-                    <div className="mono mt-2 text-[12px] font-semibold uppercase tracking-[0.14em] text-cobalt">
-                      BOT
-                    </div>
-                    <div className="font-semibold text-navy">{r.bot}</div>
-                  </div>
-                </div>
-              ))}
+            <Guides a={GALLERY} b={WORK} />
+            <Guides a={WORK} b={ENGINE} />
+            <Guides a={ENGINE} b={INFRA} />
+            {SLABS.map((s) => (
+              <SlabShape key={s.key} s={s} />
+            ))}
+            {/* the crown, as on the cover */}
+            <path
+              d={`M${X0 + 40} ${GALLERY.y} L${X0 + 70} ${GALLERY.y - 30} L${X0 + 150} ${GALLERY.y - 30} L${X0 + 180} ${GALLERY.y} M${X0 + 230} ${GALLERY.y} L${X0 + 260} ${GALLERY.y - 30} L${X0 + 340} ${GALLERY.y - 30} L${X0 + 370} ${GALLERY.y}`}
+              fill="#f7dc7a"
+              stroke="#1c1d24"
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
+            {/* workspace divider between the two functions */}
+            <line
+              x1={X0 + 280}
+              y1={WORK.y + 10}
+              x2={X0 + 280}
+              y2={WORK.y + WORK.h - 10}
+              stroke="#1c1d24"
+              strokeWidth="1.5"
+              strokeDasharray="4 5"
+            />
+            {/* inputs enter from the side */}
+            <path
+              d={`M196 ${WORK.y + 64} H${X0 - 6}`}
+              fill="none"
+              stroke="#e2402a"
+              strokeWidth="3"
+              strokeLinecap="round"
+            />
+            <path
+              d={`M${X0 - 18} ${WORK.y + 55} L${X0 - 6} ${WORK.y + 64} L${X0 - 18} ${WORK.y + 73}`}
+              fill="none"
+              stroke="#e2402a"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {/* leaders to the notes */}
+            <Leader y={GALLERY.y + 18} />
+            <Leader y={WORK.y + 10} />
+            <Leader y={ENGINE.y + 10} />
+            <Leader y={INFRA.y + 6} />
+          </svg>
+
+          {/* text on the slab faces */}
+          <div
+            className="absolute flex items-center justify-between px-4"
+            style={{ left: X0, top: GALLERY.y, width: SW, height: GALLERY.h }}
+          >
+            <span className="display text-[30px] leading-none text-ink">
+              Concept Gallery
+            </span>
+            <span className="mono text-[12px] font-bold text-ink">L05</span>
+          </div>
+          <div
+            className="absolute flex"
+            style={{ left: X0, top: WORK.y, width: SW, height: WORK.h }}
+          >
+            <div className="w-[280px] px-4 py-3">
+              <div className="mono text-[11px] font-bold uppercase tracking-[0.12em] text-cobalt">
+                Function 1 · Generate &amp; develop
+              </div>
+              <div className="display mt-2 text-[34px] leading-[0.95] text-ink">
+                Spark · Remix
+              </div>
+            </div>
+            <div className="flex-1 px-4 py-3">
+              <div className="mono text-[11px] font-bold uppercase tracking-[0.12em] text-route">
+                Function 2 · Evaluate &amp; refine
+              </div>
+              <div className="display mt-2 text-[34px] leading-[0.95] text-ink">
+                Build
+              </div>
             </div>
           </div>
-
-          {/* Running throughout */}
           <div
-            className="rise mt-10 border-l-[5px] border-signal bg-signal-50 px-5 py-4"
-            style={at(650)}
+            className="absolute flex flex-col justify-center px-5"
+            style={{ left: X0, top: ENGINE.y, width: SW, height: ENGINE.h }}
           >
-            <span className="mono mr-3 text-[13px] font-semibold uppercase tracking-[0.14em] text-ink-2">
-              Throughout
+            <div className="mono text-[12px] font-bold uppercase tracking-[0.16em] text-signal">
+              L03 · the structural core
+            </div>
+            <div className="display mt-1 text-[44px] leading-none text-white">
+              BOT’s Creative Engine
+            </div>
+          </div>
+          <div
+            className="absolute flex items-center justify-between px-4"
+            style={{ left: X0, top: INFRA.y, width: SW, height: INFRA.h }}
+          >
+            <span className="display text-[26px] leading-none text-ink-2">
+              AI &amp; app infrastructure
             </span>
-            <span className="text-[21px] text-ink">
-              A contribution record separates <b>your original ideas</b>,{" "}
-              <b>AI suggestions</b>, <b>ideas developed together</b> and{" "}
-              <b>your decisions</b>.
-            </span>
+            <span className="mono text-[12px] font-bold text-ink-3">L04</span>
           </div>
 
-          {/* The engine */}
+          {/* L01: inputs, entering from the side */}
           <div
-            className="rise mt-10 grid grid-cols-4 gap-0 border-t-[3px] border-ink"
-            style={at(850)}
+            className="absolute left-0 w-[192px]"
+            style={{ top: WORK.y - 4 }}
           >
-            {[
-              { k: "Built with", v: "Claude Code", d: "Next.js web app" },
-              {
-                k: "Creative intelligence",
-                v: "OpenAI",
-                d: "Text models, web search, image model",
-              },
-              {
-                k: "Per default build",
-                v: "4 text calls + 1 image",
-                d: "More views only on request",
-              },
-              {
-                k: "Two modes",
-                v: "Demo · Live AI",
-                d: "Saved journeys, or live generation",
-              },
-            ].map((e, i) => (
-              <div
-                key={e.k}
-                className={`pt-3 ${i ? "border-l border-ink/20 pl-5" : ""}`}
-              >
-                <div className="mono text-[12px] font-semibold uppercase tracking-[0.14em] text-ink-3">
-                  {e.k}
-                </div>
-                <div className="display mt-1 text-[32px] leading-none text-cobalt">
-                  {e.v}
-                </div>
-                <div className="mt-1 text-[18px] leading-snug text-ink-2">
-                  {e.d}
-                </div>
-              </div>
-            ))}
+            <div className="mono text-[13px] font-bold text-route">
+              L01 · Project inputs
+            </div>
+            <ul className="mt-1 space-y-[2px] text-[16px] leading-snug text-ink">
+              <li>Brief &amp; requirements</li>
+              <li>Site plan &amp; location map</li>
+              <li>Preferences &amp; constraints</li>
+              <li className="font-semibold">Your own ideas</li>
+            </ul>
+          </div>
+          <div
+            className="hand absolute left-0 w-[220px] text-[22px] leading-[1.1] text-cobalt"
+            style={{ top: WORK.y + WORK.h + 8 }}
+          >
+            the architect adds, selects, challenges &amp; refines at every step
+          </div>
+
+          {/* notes */}
+          <Note n="05" title="Concept Gallery" y={GALLERY.y + 4}>
+            Concept sheet · day, night &amp; rain views · rationale &amp;
+            evaluation · creative journey &amp; contribution record · saved
+            builds
+          </Note>
+          <Note n="02" title="Interactive creative workspace" y={WORK.y - 4}>
+            <b className="text-ink">Spark</b> discovers and combines
+            inspirations; <b className="text-ink">Remix</b> explores and
+            transforms concepts. <b className="text-ink">Build</b> assesses
+            originality, contextual fit and preliminary feasibility, then
+            refines.
+          </Note>
+          <Note n="03" title="BOT’s Creative Engine" y={ENGINE.y - 4} strong>
+            ARCHITECT master prompt · Analogical Thinking (Borrow) · Creative
+            Blending (Blend) · project context &amp; earlier decisions · human /
+            AI contribution tracking
+          </Note>
+          <Note n="04" title="AI & app infrastructure" y={INFRA.y - 8}>
+            OpenAI text &amp; image models · web search for precedents · Next.js
+            on Vercel, AI on the server · project &amp; image storage
+            <span className="mono mt-1 block text-[12px] text-ink-3">
+              Demo Mode · Live AI Mode
+            </span>
+          </Note>
+
+          <div className="absolute bottom-0 left-0 right-0 text-[17px] text-ink-2">
+            Built with <b className="text-ink">Claude Code</b> · creative
+            intelligence by <b className="text-ink">OpenAI</b>
           </div>
         </div>
       </div>

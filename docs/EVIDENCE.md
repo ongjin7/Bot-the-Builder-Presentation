@@ -44,5 +44,6 @@ The old slide 6, *From experiments to experience* (ARCHITECT prompt, testing cyc
 - ARCHITECT letters and meanings: the app repo's `prompts/bot-the-builder.md` and report draft Appendix E1.2. The prompt is the instructions of every AI request (`docs/WORKFLOW.md`).
 - SPARK / REMIX / BUILD / Concept Gallery, "You" and "BOT" lines, power-ups, the contribution record and "4 text calls + 1 image per default build": `docs/WORKFLOW.md`.
 - Stack: Next.js (`package.json`), OpenAI text models, web search and an image model (`.env.example`), Demo Mode vs Live AI Mode (`docs/WORKFLOW.md`).
+- Exploded-section version (16 Dec): "web search for precedents" is `lib/server/ai/openai-provider.ts`; "project context & earlier decisions" is the design history and previous review sent with each request (`lib/server/ai/studio.ts`); "project & image storage" is Neon Postgres + Vercel Blob (`lib/server/projects/store.ts`); AI runs in server routes (`app/api/*`).
 - With this slide added, the deck now has nine slides and "Let's build" is slide 8.
 
