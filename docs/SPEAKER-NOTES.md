@@ -25,13 +25,7 @@ Today, two parts: first, the process that got us to design and build BOT; then a
 
 ## 03 · It started with eleven ideas (40 s)
 
-We didn't start with architecture. We started with an open brainstorm and no fixed goal. Following March's Technology of Foolishness, we treated goals as hypotheses and suspended judgement, which gave us eleven domains.
-
-We shortlisted five, and each of us reflected on them individually before we reconvened.
-
-To converge, we took IDEO's three lenses and added a fourth of our own, creative opportunity, drawing on Creative Problem Solving.
-
-Gaming was the comfortable choice, since one of us is a former game designer. Architecture was the more exploratory one, with more room for AI to augment creativity, so we chose it deliberately.
+We didn't start with architecture. We began with divergent thinking and deferred judgement: following March's Technology of Foolishness, we treated goals as hypotheses and let our direction emerge, which gave us eleven domains. We then converged on a shortlist of five. To assess them, we used IDEO's three lenses and added our own, creative opportunity: the scope for unconventional ideation and human–AI creative exploration. Gaming was the familiar choice. We had the expertise, but generative AI was already established in game ideation and prototyping. Architecture was the exploratory choice. We chose it for its creative potential, not simply our existing expertise.
 
 ## 04 · Understanding how architects create (50 s)
 
