@@ -139,207 +139,236 @@ export default function S2Agenda({ step }: { step: number }) {
         <br />
         <span className="text-cobalt">something different.</span>
       </h2>
-      <div className="hand absolute left-[92px] top-[318px] text-[46px] leading-none text-ink-2">
-        an architect and a bot, spinning ideas together…
+
+      {/* Everything but the agenda steps back once the agenda appears */}
+      <div
+        className={`rv absolute inset-0 ${step >= 1 ? "opacity-55 saturate-50" : ""}`}
+      >
+        <div className="hand absolute left-[92px] top-[318px] text-[46px] leading-none text-ink-2">
+          an architect and a bot, spinning ideas together…
+        </div>
+
+        {/* The scene */}
+        <svg
+          viewBox="0 0 1920 1080"
+          className="absolute inset-0 h-full w-full"
+          aria-hidden="true"
+        >
+          <g
+            filter="url(#crayon)"
+            stroke={INK}
+            strokeWidth="5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <g transform="translate(-190 45) scale(0.85)">
+              {/* ground */}
+              <path
+                d="M330 982 C 560 974, 820 990, 1160 978"
+                fill="none"
+                strokeWidth="6"
+              />
+              {/* drafting table */}
+              <path d="M560 716 L842 668 L858 732 L574 782 Z" fill={SHEET} />
+              <path
+                d="M610 760 L652 728 M640 754 L700 712 M690 748 L760 700 M760 735 L800 706"
+                stroke={COBALT}
+                strokeWidth="4"
+                fill="none"
+              />
+              <path
+                d="M604 778 L584 980 M820 738 L846 980 M594 880 L834 860"
+                fill="none"
+              />
+
+              <Architect />
+              <Bot />
+            </g>
+
+            {/* the idea swirl, from the board up to the building */}
+            <path
+              className="bp-fade"
+              d="M420 626 C 360 520, 480 450, 540 500 C 600 550, 500 610, 470 530 C 430 420, 640 380, 720 430 C 790 476, 720 540, 690 486 C 650 410, 830 360, 910 400 C 990 440, 1010 480, 1090 456 C 1160 436, 1190 430, 1236 420"
+              fill="none"
+              stroke={COBALT}
+              strokeWidth="7"
+              style={{ animationDelay: "400ms" }}
+            />
+
+            {/* doodles riding the swirl */}
+            <g className="bp-fade" style={{ animationDelay: "700ms" }}>
+              <g className="anim-float">
+                <circle cx="250" cy="470" r="28" fill={SIGNAL} />
+                <path d="M237 500 L263 500 M239 511 L261 511" fill="none" />
+                <path
+                  d="M250 424 L250 406 M208 440 L195 428 M292 440 L305 428"
+                  fill="none"
+                  stroke={SIGNAL}
+                  strokeWidth="6"
+                />
+              </g>
+            </g>
+            <g className="bp-fade" style={{ animationDelay: "1000ms" }}>
+              <g className="anim-float" style={{ animationDelay: "-1.2s" }}>
+                <path
+                  d="M640 400 L651 428 L681 429 L658 448 L666 477 L640 461 L614 477 L622 448 L599 429 L629 428 Z"
+                  fill={ROUTE}
+                />
+              </g>
+            </g>
+            <g className="bp-fade" style={{ animationDelay: "1300ms" }}>
+              <g className="anim-float" style={{ animationDelay: "-2.1s" }}>
+                <path
+                  d="M820 600 L820 552 Q846 518 872 552 L872 600"
+                  fill="none"
+                  stroke={ROUTE}
+                  strokeWidth="6"
+                />
+                <path d="M806 600 L886 600" fill="none" />
+              </g>
+            </g>
+            <g className="bp-fade" style={{ animationDelay: "1600ms" }}>
+              <g className="anim-float" style={{ animationDelay: "-0.6s" }}>
+                <path
+                  d="M1010 560 Q1050 510 1090 550 Q1050 598 1010 560 Z"
+                  fill="#7cc27a"
+                />
+                <path d="M1012 560 L1084 552" fill="none" strokeWidth="3" />
+              </g>
+            </g>
+            <g
+              className="bp-fade"
+              stroke={SIGNAL}
+              strokeWidth="6"
+              fill="none"
+              style={{ animationDelay: "1900ms" }}
+            >
+              <path d="M540 380 l0 30 M525 395 l30 0" />
+              <path d="M1160 520 l0 26 M1147 533 l26 0" />
+              <path d="M960 330 l0 24 M948 342 l24 0" />
+            </g>
+          </g>
+        </svg>
+
+        {/* Together, they are BOT the Builder */}
+        <Rv
+          step={step}
+          at={0}
+          delay={900}
+          from="up"
+          className="absolute left-[96px] top-[924px] flex items-center gap-4"
+        >
+          <span className="hand text-[44px] leading-none text-ink">
+            architect
+          </span>
+          <span className="hand text-[48px] leading-none text-route">+</span>
+          <span className="hand text-[44px] leading-none text-ink">bot</span>
+          <span className="hand text-[48px] leading-none text-route">=</span>
+          <span className="display -rotate-2 bg-signal px-4 py-1 text-[46px] leading-none text-ink shadow-[4px_4px_0_#1c1d24]">
+            BOT <span className="text-cobalt">the Builder</span>
+          </span>
+        </Rv>
+
+        {/* …and it becomes a building */}
+        <Rv
+          step={step}
+          at={0}
+          delay={1600}
+          from="scale"
+          className="absolute left-[1250px] top-[96px] w-[600px]"
+        >
+          <div className="relative rotate-[2deg]">
+            <img
+              src={IMG.lkDay}
+              alt="BOT's render of the LKCSB residential transformation"
+              className="block aspect-[3/2] w-full object-cover"
+            />
+            <svg
+              viewBox="0 0 600 400"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute -inset-[10px] h-[calc(100%+20px)] w-[calc(100%+20px)]"
+              aria-hidden="true"
+            >
+              <rect
+                x="6"
+                y="6"
+                width="588"
+                height="388"
+                fill="none"
+                stroke={COBALT}
+                strokeWidth="10"
+                filter="url(#crayon)"
+              />
+            </svg>
+            <span className="absolute -top-[16px] left-1/2 block h-[30px] w-[120px] -translate-x-1/2 -rotate-3 bg-signal/85" />
+          </div>
+          <div className="hand mt-4 text-[38px] leading-none text-ink">
+            …and ideas become a building!
+          </div>
+          <div className="mono mt-2 text-[13px] text-ink-3">
+            LKCSB · rendered in BOT the Builder · illustrative concept, not a
+            verified design
+          </div>
+        </Rv>
       </div>
 
-      {/* The scene */}
-      <svg
-        viewBox="0 0 1920 1080"
-        className="absolute inset-0 h-full w-full"
-        aria-hidden="true"
-      >
-        <g
-          filter="url(#crayon)"
-          stroke={INK}
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <g transform="translate(-190 45) scale(0.85)">
-            {/* ground */}
-            <path
-              d="M330 982 C 560 974, 820 990, 1160 978"
-              fill="none"
-              strokeWidth="6"
-            />
-            {/* drafting table */}
-            <path d="M560 716 L842 668 L858 732 L574 782 Z" fill={SHEET} />
-            <path
-              d="M610 760 L652 728 M640 754 L700 712 M690 748 L760 700 M760 735 L800 706"
-              stroke={COBALT}
-              strokeWidth="4"
-              fill="none"
-            />
-            <path
-              d="M604 778 L584 980 M820 738 L846 980 M594 880 L834 860"
-              fill="none"
-            />
-
-            <Architect />
-            <Bot />
-          </g>
-
-          {/* the idea swirl, from the board up to the building */}
-          <path
-            className="bp-fade"
-            d="M420 626 C 360 520, 480 450, 540 500 C 600 550, 500 610, 470 530 C 430 420, 640 380, 720 430 C 790 476, 720 540, 690 486 C 650 410, 830 360, 910 400 C 990 440, 1010 480, 1090 456 C 1160 436, 1190 430, 1236 420"
-            fill="none"
-            stroke={COBALT}
-            strokeWidth="7"
-            style={{ animationDelay: "400ms" }}
-          />
-
-          {/* doodles riding the swirl */}
-          <g className="bp-fade" style={{ animationDelay: "700ms" }}>
-            <g className="anim-float">
-              <circle cx="250" cy="470" r="28" fill={SIGNAL} />
-              <path d="M237 500 L263 500 M239 511 L261 511" fill="none" />
-              <path
-                d="M250 424 L250 406 M208 440 L195 428 M292 440 L305 428"
-                fill="none"
-                stroke={SIGNAL}
-                strokeWidth="6"
-              />
-            </g>
-          </g>
-          <g className="bp-fade" style={{ animationDelay: "1000ms" }}>
-            <g className="anim-float" style={{ animationDelay: "-1.2s" }}>
-              <path
-                d="M640 400 L651 428 L681 429 L658 448 L666 477 L640 461 L614 477 L622 448 L599 429 L629 428 Z"
-                fill={ROUTE}
-              />
-            </g>
-          </g>
-          <g className="bp-fade" style={{ animationDelay: "1300ms" }}>
-            <g className="anim-float" style={{ animationDelay: "-2.1s" }}>
-              <path
-                d="M820 600 L820 552 Q846 518 872 552 L872 600"
-                fill="none"
-                stroke={ROUTE}
-                strokeWidth="6"
-              />
-              <path d="M806 600 L886 600" fill="none" />
-            </g>
-          </g>
-          <g className="bp-fade" style={{ animationDelay: "1600ms" }}>
-            <g className="anim-float" style={{ animationDelay: "-0.6s" }}>
-              <path
-                d="M1010 560 Q1050 510 1090 550 Q1050 598 1010 560 Z"
-                fill="#7cc27a"
-              />
-              <path d="M1012 560 L1084 552" fill="none" strokeWidth="3" />
-            </g>
-          </g>
-          <g
-            className="bp-fade"
-            stroke={SIGNAL}
-            strokeWidth="6"
-            fill="none"
-            style={{ animationDelay: "1900ms" }}
-          >
-            <path d="M540 380 l0 30 M525 395 l30 0" />
-            <path d="M1160 520 l0 26 M1147 533 l26 0" />
-            <path d="M960 330 l0 24 M948 342 l24 0" />
-          </g>
-        </g>
-      </svg>
-
-      {/* Together, they are BOT the Builder */}
-      <Rv
-        step={step}
-        at={0}
-        delay={900}
-        from="up"
-        className="absolute left-[96px] top-[924px] flex items-center gap-4"
-      >
-        <span className="hand text-[44px] leading-none text-ink">
-          architect
-        </span>
-        <span className="hand text-[48px] leading-none text-route">+</span>
-        <span className="hand text-[44px] leading-none text-ink">bot</span>
-        <span className="hand text-[48px] leading-none text-route">=</span>
-        <span className="display -rotate-2 bg-signal px-4 py-1 text-[46px] leading-none text-ink shadow-[4px_4px_0_#1c1d24]">
-          BOT <span className="text-cobalt">the Builder</span>
-        </span>
-      </Rv>
-
-      {/* …and it becomes a building */}
-      <Rv
-        step={step}
-        at={0}
-        delay={1600}
-        from="scale"
-        className="absolute left-[1250px] top-[96px] w-[600px]"
-      >
-        <div className="relative rotate-[2deg]">
-          <img
-            src={IMG.lkDay}
-            alt="BOT's render of the LKCSB residential transformation"
-            className="block aspect-[3/2] w-full object-cover"
-          />
-          <svg
-            viewBox="0 0 600 400"
-            preserveAspectRatio="none"
-            className="pointer-events-none absolute -inset-[10px] h-[calc(100%+20px)] w-[calc(100%+20px)]"
-            aria-hidden="true"
-          >
-            <rect
-              x="6"
-              y="6"
-              width="588"
-              height="388"
-              fill="none"
-              stroke={COBALT}
-              strokeWidth="10"
-              filter="url(#crayon)"
-            />
-          </svg>
-          <span className="absolute -top-[16px] left-1/2 block h-[30px] w-[120px] -translate-x-1/2 -rotate-3 bg-signal/85" />
-        </div>
-        <div className="hand mt-4 text-[38px] leading-none text-ink">
-          …and ideas become a building!
-        </div>
-        <div className="mono mt-2 text-[13px] text-ink-3">
-          LKCSB · rendered in BOT the Builder · illustrative concept, not a
-          verified design
-        </div>
-      </Rv>
-
-      {/* Today, in two parts */}
+      {/* Today, in two parts: the focus of the session */}
       <Rv
         step={step}
         at={1}
-        from="up"
-        className="absolute left-[1236px] top-[668px] w-[620px]"
+        from="scale"
+        className="absolute left-[1120px] top-[628px] w-[760px]"
       >
-        <div className="hand text-[44px] leading-none text-ink">
-          Today, in two parts:
+        <div className="flex items-end gap-4">
+          <span className="mono bg-route px-3 py-1 text-[18px] font-semibold uppercase tracking-[0.16em] text-white">
+            Today’s focus
+          </span>
+          <span className="hand text-[56px] leading-[0.8] text-ink">
+            in two parts
+          </span>
         </div>
-        <div className="mt-4 flex gap-6">
-          <div className="w-[296px] -rotate-2 bg-signal px-6 pb-6 pt-5 shadow-[0_14px_24px_-12px_rgb(0_0_0/0.45)]">
+        <svg
+          viewBox="0 0 420 16"
+          className="mt-1 h-[16px] w-[420px]"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 10 C 120 2, 260 14, 416 6"
+            fill="none"
+            stroke={ROUTE}
+            strokeWidth="6"
+            strokeLinecap="round"
+            filter="url(#crayon)"
+          />
+        </svg>
+        <div className="mt-5 flex gap-7">
+          <div className="w-[360px] -rotate-2 bg-signal px-7 pb-7 pt-5 shadow-[0_22px_34px_-14px_rgb(0_0_0/0.5)]">
             <div className="flex items-baseline justify-between">
-              <span className="hand text-[64px] leading-none text-ink">1</span>
-              <span className="mono text-[15px] text-ink-2">5 min</span>
+              <span className="hand text-[84px] leading-none text-ink">1</span>
+              <span className="mono text-[18px] font-semibold text-ink-2">
+                5 min
+              </span>
             </div>
-            <div className="display mt-1 text-[42px] leading-none">
+            <div className="display mt-1 text-[56px] leading-none">
               The process
             </div>
-            <div className="mt-2 text-[21px] leading-snug text-ink-2">
+            <div className="mt-3 text-[25px] leading-snug text-ink-2">
               What got us to design and build this tool?
             </div>
           </div>
-          <div className="w-[296px] rotate-[1.5deg] bg-cobalt px-6 pb-6 pt-5 text-white shadow-[0_14px_24px_-12px_rgb(0_0_0/0.45)]">
+          <div className="w-[360px] rotate-[1.5deg] bg-cobalt px-7 pb-7 pt-5 text-white shadow-[0_22px_34px_-14px_rgb(0_0_0/0.5)]">
             <div className="flex items-baseline justify-between">
-              <span className="hand text-[64px] leading-none text-signal">
+              <span className="hand text-[84px] leading-none text-signal">
                 2
               </span>
-              <span className="mono text-[15px] text-white/75">7 min</span>
+              <span className="mono text-[18px] font-semibold text-white/80">
+                7 min
+              </span>
             </div>
-            <div className="display mt-1 text-[42px] leading-none">
+            <div className="display mt-1 text-[56px] leading-none">
               Platform walkthrough
             </div>
-            <div className="mt-2 text-[21px] leading-snug text-white/85">
+            <div className="mt-3 text-[25px] leading-snug text-white/85">
               BOT the Builder, live.
             </div>
           </div>
