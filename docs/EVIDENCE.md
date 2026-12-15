@@ -39,3 +39,10 @@ Where every claim and image in the deck comes from. The rule throughout: no inve
 
 The old slide 6, *From experiments to experience* (ARCHITECT prompt, testing cycles), was removed. A placeholder slide 5, *Our early prototypes*, now sits before the experiments slide (now slide 6) for a teammate's design. References above to "slide 5" (experiments) and "slide 6" (iterations) describe the earlier order.
 
+## Slide 7 · The architecture behind BOT (added 16 Dec)
+
+- ARCHITECT letters and meanings: the app repo's `prompts/bot-the-builder.md` and report draft Appendix E1.2. The prompt is the instructions of every AI request (`docs/WORKFLOW.md`).
+- SPARK / REMIX / BUILD / Concept Gallery, "You" and "BOT" lines, power-ups, the contribution record and "4 text calls + 1 image per default build": `docs/WORKFLOW.md`.
+- Stack: Next.js (`package.json`), OpenAI text models, web search and an image model (`.env.example`), Demo Mode vs Live AI Mode (`docs/WORKFLOW.md`).
+- With this slide added, the deck now has nine slides and "Let's build" is slide 8.
+

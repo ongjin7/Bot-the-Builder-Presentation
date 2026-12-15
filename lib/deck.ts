@@ -80,6 +80,14 @@ export const SLIDES: SlideMeta[] = [
       "We ran two small experiments. Experiment one compared three creativity techniques against ordinary AI prompting. Creative Blending scored highest overall, Analogical Thinking was useful for adapting principles from other domains, and TRIZ produced interesting ideas, though some were less practical. Ordinary AI scored lowest. So we combined Analogical Thinking and Creative Blending: the Borrow and the Blend in BOT. We also noticed that in two recorded sessions, all sixteen responses simply picked AI options. So experiment two compared Fast Ideation, selecting from AI options, with Deep Co-creation, starting from open-ended questions. Deep Co-creation was rated 4.82 against 4.03, and open questions drew out more of participants' own ideas. BOT already had My Own Idea and My Twist; next, we would add more open-ended prompts and iterative refinement. The samples were small and self-assessed, so these results are directional.",
   },
   {
+    id: "architecture",
+    title: "The architecture behind BOT",
+    seconds: 40,
+    steps: 1,
+    notes:
+      "Here is what we built. On the left is our ARCHITECT master prompt: role, requirements, context, heuristics, intent, testing assumptions, exploring alternatives, constraints and target output. The heuristics carry Analogical Thinking and Creative Blending, and the prompt is sent with every AI request. On the right, the product. You bring a brief, a site plan, a location map and your own ideas. BOT runs three rounds, SPARK, REMIX and BUILD, then reveals the result in the Concept Gallery. Throughout, it records what came from you and what came from AI. We built it with Claude Code; OpenAI provides the creative intelligence.",
+  },
+  {
     id: "reveal",
     dark: true,
     title: "Enough talking. Let's build.",

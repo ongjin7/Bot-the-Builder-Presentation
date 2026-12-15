@@ -1,6 +1,6 @@
 # Seven-minute walkthrough: what BOT can build
 
-Presenter guide for the demo that follows slide 7. It is not part of the slides.
+Presenter guide for the demo that follows slide 8. It is not part of the slides.
 
 **The aim:** show *how a creative inspiration becomes an architectural concept, how the architect shapes it, and how BOT helps evaluate and refine it*. Cover both required functions:
 
@@ -32,7 +32,7 @@ Journeys A and B were run by an automated test operator, and the app records thi
 
 1. Open the app at https://mgmt-6114-bot-the-builder.vercel.app/ in the presenting browser. If you see the welcome screen, click **Enter my studio** (one click, no password).
 2. Open journey C directly at https://mgmt-6114-bot-the-builder.vercel.app/setup?mode=demo&journey=C and check the brief loads ("Demo build · pre-generated, no AI calls").
-3. Keep the backup tab open at **`<presentation URL>/backup`** (slide 7 → *View prepared demo*). It shows the same saved outputs without the app.
+3. Keep the backup tab open at **`<presentation URL>/backup`** (slide 8 → *View prepared demo*). It shows the same saved outputs without the app.
 4. Set browser zoom to 110–125% so the projector can read the UI.
 5. Close other tabs and turn off notifications.
 
@@ -42,7 +42,7 @@ Journeys A and B were run by an automated test operator, and the app records thi
 
 ### 0:00–0:45 · The brief and the site (45 s)
 
-**Click:** *Let's build →* on slide 7 → app → **Start creating** → **Garden Oasis — Mixed-Use Development** (or use the direct link above).
+**Click:** *Let's build →* on slide 8 → app → **Start creating** → **Garden Oasis — Mixed-Use Development** (or use the direct link above).
 
 **Show:** Project Setup.
 - **Building type:** mixed-use development.
@@ -123,7 +123,7 @@ Journeys A and B were run by an automated test operator, and the app records thi
 
 ### 6:30–7:00 · Closing reflection (30 s)
 
-Switch back to the deck tab and press **8** for the conclusion slide. Its speaker notes are the closing reflection: what we covered, our key learning (AI can spark creativity in architecture, but the process design and human interjection points matter most), humans stay in control, and every concept becomes information for better future designs.
+Switch back to the deck tab and press **9** for the conclusion slide. Its speaker notes are the closing reflection: what we covered, our key learning (AI can spark creativity in architecture, but the process design and human interjection points matter most), humans stay in control, and every concept becomes information for better future designs.
 
 ---
 
@@ -131,7 +131,7 @@ Switch back to the deck tab and press **8** for the conclusion slide. Its speake
 
 | Problem | Do this |
 |---|---|
-| App slow or offline | Slide 7 → **View prepared demo** (`/backup`). Walk journey C top to bottom: setup → SPARK → REMIX → BUILD → gallery. Every image and text there is a saved BOT output. |
+| App slow or offline | Slide 8 → **View prepared demo** (`/backup`). Walk journey C top to bottom: setup → SPARK → REMIX → BUILD → gallery. Every image and text there is a saved BOT output. |
 | A demo step says "isn't in the demo" | You left the captured path. Use the exact cards, concept, power-ups and typed text above, or use the guided step button. |
 | Own idea not accepted in the replay | Check the spelling: `heritage accents on buildings`. Otherwise skip it and point to it in the gallery's *Human–AI contributions*. |
 | Out of time | Skip to **Bring it to life** after showing the scorecard and novelty and fit. Don't skip BUILD. |

@@ -1,6 +1,6 @@
 # BOT the Builder: how we built BOT
 
-An eight-slide, browser-based presentation for **MGMT6114 Creative Idea Generation with AI** (Group 5, Singapore Management University).
+A nine-slide, browser-based presentation for **MGMT6114 Creative Idea Generation with AI** (Group 5, Singapore Management University).
 
 **Five minutes to understand how we built BOT. Seven minutes to experience what BOT can build.**
 
@@ -12,8 +12,9 @@ An eight-slide, browser-based presentation for **MGMT6114 Creative Idea Generati
 | 4 | Understanding how architects create | 50 s |
 | 5 | Our early prototypes (placeholder for a teammate's design) | 80 s |
 | 6 | How our experiments shaped BOT | 80 s |
-| 7 | Enough talking. Let's build. | 20 s |
-| 8 | Conclusion (after the walkthrough) | 30 s |
+| 7 | The architecture behind BOT | 40 s |
+| 8 | Enough talking. Let's build. | 20 s |
+| 9 | Conclusion (after the walkthrough) | 30 s |
 
 The live app is **BOT the Builder** at https://mgmt-6114-bot-the-builder.vercel.app/ (a separate repository and deployment).
 
@@ -25,7 +26,7 @@ The deck makes **no AI or API calls**. All images are pre-sized WebP files in `p
 |---|---|
 | → · Space · Enter · Page Down | Next slide |
 | ← · Backspace · Page Up | Previous |
-| 1–8 | Jump to a slide |
+| 1–9 | Jump to a slide |
 | F | Full screen |
 | N | Speaker-notes overlay |
 | P | Presenter window: notes, next slide, slide and total timers. It controls the main deck. |
@@ -35,7 +36,7 @@ The deck makes **no AI or API calls**. All images are pre-sized WebP files in `p
 - There are no click-through builds: each slide opens with all of its content showing, so one press moves to the next slide.
 - The slide is a fixed 1920 × 1080 canvas, scaled to any screen and letterboxed. Nothing scrolls.
 - On-screen controls appear when the mouse moves and hide after about 3 seconds.
-- On slide 7:
+- On slide 8:
   - **LET'S BUILD →** opens the live app in a new tab.
   - **View prepared demo** opens `/backup` in a new tab: the saved outputs of the app's three demo journeys, with links that replay each journey in the app's Demo Mode.
 
@@ -66,7 +67,7 @@ The deck is a standard Next.js app with no environment variables and no storage.
 
 1. Go to https://vercel.com/new, import `ongjin7/Bot-the-Builder-Presentation`, and keep the detected Next.js settings.
 2. Click **Deploy**. No environment variables are needed.
-3. Open the deployment and check slide 7's two buttons.
+3. Open the deployment and check slide 8's two buttons.
 
 Or use the CLI from this folder:
 

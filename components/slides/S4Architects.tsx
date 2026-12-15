@@ -542,7 +542,7 @@ export default function S4Architects() {
 
       {/* ── Problem statement ── */}
       <div
-        className="rise absolute bottom-[46px] left-[88px] right-[88px] flex items-start gap-10 border-t border-ink/30 pt-6"
+        className="rise absolute bottom-[46px] left-[88px] right-[88px] flex items-baseline gap-10 border-t border-ink/30 pt-6"
         style={at(1000)}
       >
         <div className="shrink-0">

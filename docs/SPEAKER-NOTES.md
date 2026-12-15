@@ -10,9 +10,10 @@ The same notes appear in the deck: press **N** for an overlay or **P** for the p
 | 4 | Understanding how architects create | 50 s | 128 |
 | 5 | Our early prototypes (placeholder) | 80 s | — |
 | 6 | How our experiments shaped BOT | 80 s | 138 |
-| 7 | Enough talking. Let's build. | 20 s | 38 |
-| 8 | Conclusion (after the walkthrough) | 30 s | 73 |
-| | **Slides 1–7 (before the demo)** | **5:00** | **480** + slide 5 |
+| 7 | The architecture behind BOT | 40 s | 101 |
+| 8 | Enough talking. Let's build. | 20 s | 38 |
+| 9 | Conclusion (after the walkthrough) | 30 s | 73 |
+| | **Slides 1–8 (before the demo)** | **5:40** | **581** + slide 5 |
 
 ## 01 · BOT the Builder (10 s)
 
@@ -40,16 +41,20 @@ Jin interviewed Mr Ong Eng Woon, founder and director of Mode Architects, face t
 
 We ran two small experiments. Experiment one compared three creativity techniques against ordinary AI prompting. Creative Blending scored highest overall, Analogical Thinking was useful for adapting principles from other domains, and TRIZ produced interesting ideas, though some were less practical. Ordinary AI scored lowest. So we combined Analogical Thinking and Creative Blending: the Borrow and the Blend in BOT. We also noticed that in two recorded sessions, all sixteen responses simply picked AI options. So experiment two compared Fast Ideation, selecting from AI options, with Deep Co-creation, starting from open-ended questions. Deep Co-creation was rated 4.82 against 4.03, and open questions drew out more of participants' own ideas. BOT already had My Own Idea and My Twist; next, we would add more open-ended prompts and iterative refinement. The samples were small and self-assessed, so these results are directional.
 
-## 07 · Enough talking. Let's build. (20 s)
+## 07 · The architecture behind BOT (40 s)
+
+Here is what we built. On the left is our ARCHITECT master prompt: role, requirements, context, heuristics, intent, testing assumptions, exploring alternatives, constraints and target output. The heuristics carry Analogical Thinking and Creative Blending, and the prompt is sent with every AI request. On the right, the product. You bring a brief, a site plan, a location map and your own ideas. BOT runs three rounds, SPARK, REMIX and BUILD, then reveals the result in the Concept Gallery. Throughout, it records what came from you and what came from AI. We built it with Claude Code; OpenAI provides the creative intelligence.
+
+## 08 · Enough talking. Let's build. (20 s)
 
 Everything you've just heard comes together in four steps: SPARK, REMIX, BUILD and the Concept Gallery. We won't explain them; we'll show you.
 
 Enough talking. Let's build. (Click LET'S BUILD to open the app in a new tab.)
 
 
-## 08 · Conclusion (30 s, after the walkthrough)
+## 09 · Conclusion (30 s, after the walkthrough)
 
-Press **8** when you return from the app.
+Press **9** when you return from the app.
 
 Today we took you through our ideation, design, prototype, experiments and iterations, which led to BOT the Builder as it is today. Our key learning: AI can indeed spark creativity in architecture. But how we design the process to push creative boundaries, and where we build in human interjection points, still matter most. Humans always remain in control, and every concept becomes information that helps spark better designs in the future. Thank you.
 
@@ -57,4 +62,4 @@ Today we took you through our ideation, design, prototype, experiments and itera
 
 - Five minutes is tight. Rehearse with the presenter window's timer. Slides 5 and 6 (prototypes and experiments) get 80 s each; if you're behind, shorten slides 3 and 4.
 - Each slide opens with everything showing: one press, one slide.
-- On slide 7, click **LET'S BUILD →**. It opens the app in a new tab, so the deck stays open behind it.
+- On slide 8, click **LET'S BUILD →**. It opens the app in a new tab, so the deck stays open behind it.
