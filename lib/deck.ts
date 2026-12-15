@@ -42,7 +42,7 @@ export const SLIDES: SlideMeta[] = [
     seconds: 20,
     steps: 1,
     notes:
-      "BOT the Builder is an architect and a bot, spinning ideas together, until those ideas become a building, like this LKCSB concept BOT rendered. Today, two parts: first, the process that got us to design and build BOT; then a live platform walkthrough.",
+      "BOT the Builder is an architect and a bot, spinning ideas together, until those ideas become a building, like this LKCSB concept BOT rendered. Today, two parts: first, the process that got us to design and build BOT; then a demo of the platform.",
   },
   {
     id: "eleven",

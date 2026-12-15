@@ -339,9 +339,6 @@ export default function S2Agenda({ step }: { step: number }) {
           <div className="w-[360px] -rotate-2 bg-signal px-7 pb-7 pt-5 shadow-[0_22px_34px_-14px_rgb(0_0_0/0.5)]">
             <div className="flex items-baseline justify-between">
               <span className="hand text-[84px] leading-none text-ink">1</span>
-              <span className="mono text-[18px] font-semibold text-ink-2">
-                5 min
-              </span>
             </div>
             <div className="display mt-1 text-[56px] leading-none">
               The process
@@ -355,15 +352,12 @@ export default function S2Agenda({ step }: { step: number }) {
               <span className="hand text-[84px] leading-none text-signal">
                 2
               </span>
-              <span className="mono text-[18px] font-semibold text-white/80">
-                7 min
-              </span>
             </div>
             <div className="display mt-1 text-[56px] leading-none">
               Platform walkthrough
             </div>
             <div className="mt-3 text-[25px] leading-snug text-white/85">
-              BOT the Builder, live.
+              BOT the Builder, demo.
             </div>
           </div>
         </div>

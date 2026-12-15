@@ -21,7 +21,7 @@ Good afternoon. We're Group 5, and this is BOT the Builder: an AI creativity par
 
 BOT the Builder is an architect and a bot, spinning ideas together, until those ideas become a building, like this LKCSB concept BOT rendered.
 
-Today, two parts: first, the process that got us to design and build BOT; then a live platform walkthrough.
+Today, two parts: first, the process that got us to design and build BOT; then a demo of the platform.
 
 ## 03 · It started with eleven ideas (40 s)
 
