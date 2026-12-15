@@ -108,16 +108,16 @@ export default function S6Iterations({ step }: { step: number }) {
         <div className="flex-1">
           {/* B — build and test */}
           <Rv step={step} at={1} until={1} className="flex gap-[28px]">
-            <div className="w-[420px] shrink-0">
+            <div className="w-[400px] shrink-0">
               <div className="mono text-[15px] text-ink-3">B · Rapid prototyping</div>
               <div className="mt-2 space-y-2">
                 <div className="flex items-center gap-3 text-[20px]">
-                  <span className="mono w-[130px] shrink-0 bg-ink px-2 py-1 text-center text-[14px] text-white">Claude Code</span>
+                  <span className="mono w-[124px] shrink-0 bg-ink px-2 py-1 text-center text-[14px] text-white">Claude Code</span>
                   builds the web app
                 </div>
                 <div className="flex items-center gap-3 text-[20px]">
-                  <span className="mono w-[130px] shrink-0 bg-cobalt px-2 py-1 text-center text-[14px] text-white">OpenAI</span>
-                  BOT’s text, web search, images
+                  <span className="mono w-[124px] shrink-0 bg-cobalt px-2 py-1 text-center text-[14px] text-white">OpenAI</span>
+                  BOT’s ideas and images
                 </div>
               </div>
             </div>
@@ -126,10 +126,9 @@ export default function S6Iterations({ step }: { step: number }) {
               <div className="mt-2 grid grid-cols-3 gap-3">
                 {TESTERS.map((t) => (
                   <div key={t.who} className="border-l-[4px] border-cobalt pl-3">
-                    <div className="text-[19px] font-semibold leading-tight">
-                      {t.who} {t.why && <span className="font-normal text-ink-3">({t.why})</span>}
-                    </div>
-                    <div className="serif mt-1 text-[19px] leading-tight text-ink-2">{t.q}</div>
+                    <div className="text-[19px] font-semibold leading-tight">{t.who}</div>
+                    {t.why && <div className="text-[16px] leading-tight text-ink-3">{t.why}</div>}
+                    <div className="serif mt-1 text-[19px] leading-tight text-ink">{t.q}</div>
                   </div>
                 ))}
               </div>
@@ -144,19 +143,19 @@ export default function S6Iterations({ step }: { step: number }) {
                   <span className="display text-[34px] leading-none">{c.tag.split(" · ")[0]}</span>
                   <span className="mono text-[14px] text-signal">{c.tag.split(" · ")[1]}</span>
                 </div>
-                <div className="relative h-[206px] overflow-hidden border-x-2 border-b-2 border-ink bg-white">
+                <div className="relative h-[230px] overflow-hidden border-x-2 border-b-2 border-ink bg-white">
                   <img src={c.after.src} alt={c.after.alt} className="h-full w-full object-cover" style={{ objectPosition: c.after.pos }} />
                   <span className="mono absolute right-2 top-2 bg-cobalt px-2 py-[2px] text-[12px] text-white">After</span>
-                  <figure className="absolute bottom-2 left-2 h-[104px] w-[168px] overflow-hidden border-2 border-white bg-white shadow-[0_6px_16px_-6px_rgb(0_0_0/0.5)]">
+                  <figure className="absolute bottom-2 left-2 h-[112px] w-[180px] overflow-hidden border-2 border-white bg-white shadow-[0_6px_16px_-6px_rgb(0_0_0/0.5)]">
                     <img src={c.before.src} alt={c.before.alt} className="h-full w-full object-cover" style={{ objectPosition: c.before.pos }} />
                     <span className="mono absolute left-1 top-1 bg-ink-3 px-1.5 text-[11px] text-white">Before</span>
                   </figure>
                 </div>
-                <ol className="mt-3 space-y-[7px]">
+                <ol className="mt-3 space-y-[6px]">
                   {c.cells.map((t, k) => (
-                    <li key={k} className="grid grid-cols-[92px_1fr] items-baseline gap-2">
+                    <li key={k} className="grid grid-cols-[82px_1fr] items-baseline gap-2">
                       <span className={`mono text-[12px] font-semibold ${k === 3 ? "text-cobalt" : "text-ink-3"}`}>{HEADS[k]}</span>
-                      <span className={`text-[19px] leading-snug ${k >= 2 ? "font-semibold" : ""} ${k === 3 ? "text-navy" : k === 2 ? "text-ink" : "text-ink-2"}`}>{t}</span>
+                      <span className={`text-[19px] leading-[1.3] ${k >= 2 ? "font-semibold" : ""} ${k === 3 ? "text-navy" : k === 2 ? "text-ink" : "text-ink-2"}`}>{t}</span>
                     </li>
                   ))}
                 </ol>

@@ -12,7 +12,7 @@ Where every claim and image in the deck comes from. The rule throughout: no inve
 | App repo `docs/PROTOTYPE-LOG.md`, `docs/WORKFLOW.md`, `README.md` | Slide 6: V1 → V2 → V3/V4 observations and changes; the prompt sent unchanged with every request; ≈ 4 text calls + 1 image |
 | App repo `docs/LIVE-TEST-2026-12-14.md` | Walkthrough: image timings (77–116 s), costs, operator attribution, the Tidal Canopy correction |
 | App repo `docs/evidence/v2/*`, `docs/qa/2026-12-14/*` | Slide 6 "before" (V2) and "after" (current app) screenshots |
-| Live app, `GET /api/demo-journeys` and the three source projects (15 Dec) | Cover and slide 7 renders, `/backup` page, walkthrough text (ingredients, concepts, scores, challenges, refinements, precedents) |
+| Live app, `GET /api/demo-journeys` and the three source projects (15 Dec) | Slide 7 render, `/backup` page, walkthrough text (ingredients, concepts, scores, challenges, refinements, precedents) |
 | *Interview Findings (MGMT6114).pdf* | The Mode Architects card image |
 | *Group Project (finalized…).docx* (course brief) | Function 1 and 2 requirements, the rubric, the 12-minute limit |
 

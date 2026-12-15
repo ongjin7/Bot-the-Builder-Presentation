@@ -3,7 +3,7 @@ import { BotMascot, Level, Rv } from "../ui";
 const VERBS = [
   { n: "01", verb: "Discover", rest: "unconventional inspirations" },
   { n: "02", verb: "Develop", rest: "them into architectural concepts" },
-  { n: "03", verb: "Evaluate & refine", rest: "with the architect in charge" },
+  { n: "03", verb: "Evaluate", rest: "and refine them, with the architect in charge" },
 ];
 
 /** 02 — Orientation: what BOT is (and is not), and the 5 + 7 minute structure. */
@@ -24,8 +24,8 @@ export default function S2Agenda({ step }: { step: number }) {
           {VERBS.map((v) => (
             <div key={v.n} className="border-t-[5px] border-ink pt-5">
               <div className="mono text-[18px] text-cobalt">{v.n}</div>
-              <div className="display mt-2 text-[50px] leading-[0.95]">{v.verb}</div>
-              <div className="mt-2 text-[25px] leading-snug text-ink-2">{v.rest}</div>
+              <div className="display mt-2 text-[56px] leading-[0.95]">{v.verb}</div>
+              <div className="mt-3 text-[25px] leading-snug text-ink-2">{v.rest}</div>
             </div>
           ))}
         </div>

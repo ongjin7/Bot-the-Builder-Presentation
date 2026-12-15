@@ -54,22 +54,22 @@ export default function S3Eleven({ step }: { step: number }) {
         </div>
       </div>
 
-      <div className="mt-[52px] flex items-start">
+      <div className="mt-[60px] flex items-start">
         {/* 11 — diverge */}
-        <Rv step={step} at={0} className="w-[520px] shrink-0">
+        <Rv step={step} at={0} className="w-[468px] shrink-0">
           <StageHead n="11" label="Domains" sub="Diverge · judgement suspended" />
           <div className="mt-5 flex flex-wrap gap-[10px]">
             {ELEVEN.map((d) => (
               <span
                 key={d}
-                className={`border-2 px-3 py-[3px] text-[24px] font-medium transition-colors duration-500 ${d === "Architecture" && step >= 3 ? "border-cobalt bg-cobalt text-white" : "border-ink bg-sheet"}`}
+                className={`border-2 px-3 py-[3px] text-[23px] font-medium transition-colors duration-500 ${d === "Architecture" && step >= 3 ? "border-cobalt bg-cobalt text-white" : "border-ink bg-sheet"}`}
               >
                 {d}
               </span>
             ))}
           </div>
           <div className="mt-7 flex items-start gap-6">
-            <div className="tape relative w-[290px] shrink-0 rotate-[-1.5deg] bg-white p-[8px] shadow-[0_10px_24px_-12px_rgb(0_0_0/0.45)]">
+            <div className="tape relative w-[300px] shrink-0 rotate-[-1.5deg] bg-white p-[8px] shadow-[0_10px_24px_-12px_rgb(0_0_0/0.45)]">
               <img src={IMG.whiteboard} alt="Our brainstorming whiteboard: ideas, shortlist and 'systems thinking to converge'" className="block w-full" />
               <Fig className="mt-1 !text-[12px]">Our whiteboard · report App. A</Fig>
             </div>
@@ -84,7 +84,7 @@ export default function S3Eleven({ step }: { step: number }) {
 
         {/* 5 — shortlist */}
         <Rv step={step} at={1} className="w-[250px] shrink-0">
-          <StageHead n="5" label="Shortlist" sub="Reflect alone, reconvene" />
+          <StageHead n="5" label="Shortlist" sub="Reflect, reconvene" />
           <ul className="mt-5 space-y-[14px]">
             {SHORTLIST.map((d) => (
               <li key={d} className={`display text-[52px] leading-none transition-colors duration-500 ${d === "Architecture" && step >= 3 ? "text-cobalt" : ""}`}>
@@ -97,7 +97,7 @@ export default function S3Eleven({ step }: { step: number }) {
         <Join step={step} at={2} />
 
         {/* 4 lenses — converge */}
-        <Rv step={step} at={2} className="w-[500px] shrink-0">
+        <Rv step={step} at={2} className="w-[580px] shrink-0">
           <StageHead n="4" label="Lenses" sub="IDEO’s three + our fourth" />
           <table className="mt-5 w-full border-separate" style={{ borderSpacing: 5 }}>
             <thead>
@@ -106,7 +106,7 @@ export default function S3Eleven({ step }: { step: number }) {
                 {LENSES.map((l, i) => (
                   <th
                     key={l}
-                    className={`mono h-[64px] w-[84px] align-bottom text-[13px] font-semibold leading-tight ${i === 3 ? "bg-signal px-1 py-1 text-ink" : "text-ink-2"}`}
+                    className={`h-[58px] w-[100px] px-1 align-middle text-[16px] font-semibold leading-[1.1] ${i === 3 ? "bg-signal text-ink" : "bg-[#e7e3d6] text-ink-2"}`}
                   >
                     {l}
                   </th>
@@ -146,10 +146,10 @@ export default function S3Eleven({ step }: { step: number }) {
         <Join step={step} at={3} />
 
         {/* 1 — selected */}
-        <Rv step={step} at={3} from="scale" className="w-[300px] shrink-0">
+        <Rv step={step} at={3} from="scale" className="w-[290px] shrink-0">
           <StageHead n="1" label="Domain" sub="Selected" />
-          <div className="mt-5 bg-cobalt px-5 py-5 text-white shadow-[0_20px_40px_-20px_rgb(23_37_143/0.7)]">
-            <div className="display text-[50px] leading-none">Architecture</div>
+          <div className="mt-5 bg-cobalt px-4 py-5 text-white shadow-[0_20px_40px_-20px_rgb(23_37_143/0.7)]">
+            <div className="display text-[46px] leading-none">Architecture</div>
             <div className="mono mt-2 text-[14px] text-signal">High on all four lenses</div>
           </div>
           <p className="mt-5 text-[22px] leading-snug text-ink-2">

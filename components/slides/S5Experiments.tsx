@@ -41,11 +41,11 @@ export default function S5Experiments({ step }: { step: number }) {
           <Band k="A" title="Make it tangible" />
           <div className="mt-4 grid grid-cols-2 gap-3">
             <figure>
-              <img src={IMG.artefactJourney} alt="Early mock-up of the complete user journey" className="block h-[140px] w-full border border-line bg-white object-cover object-top" />
+              <img src={IMG.artefactJourney} alt="Early mock-up of the complete user journey" className="block h-[190px] w-full border border-line bg-white object-cover object-top" />
               <Fig className="mt-1">Journey mock-up</Fig>
             </figure>
             <figure>
-              <img src={IMG.artefactValley} alt="Early concept board: The Forgotten Valley" className="block h-[140px] w-full border border-line bg-white object-cover object-left-top" />
+              <img src={IMG.artefactValley} alt="Early concept board: The Forgotten Valley" className="block h-[190px] w-full border border-line bg-white object-cover object-left-top" />
               <Fig className="mt-1">Early concept board</Fig>
             </figure>
           </div>
@@ -97,7 +97,8 @@ export default function S5Experiments({ step }: { step: number }) {
                   </div>
                 ))}
               </div>
-              <div className="mono flex gap-6 text-[14px] text-ink-2">
+            </div>
+              <div className="mono mt-4 flex gap-6 text-[14px] text-ink-2">
                 <span className="flex items-center gap-2">
                   <span className="block h-[14px] w-[26px] bg-cobalt" /> Weighted score
                 </span>
@@ -105,22 +106,21 @@ export default function S5Experiments({ step }: { step: number }) {
                   <span className="block h-[13px] w-[13px] rotate-45 border-[2px] border-ink bg-signal" /> Creativity index = (originality + interestingness) / 2
                 </span>
               </div>
-            </div>
           </Rv>
 
           <Rv step={step} at={2} className="mt-5">
             <div className="flex items-end gap-4">
-              <figure className="relative w-[260px] shrink-0">
-                <img src={IMG.expGrove} alt="Framed Grove, developed with Analogical Thinking" className="block h-[128px] w-full border border-line object-cover" />
+              <figure className="relative w-[262px] shrink-0">
+                <img src={IMG.expGrove} alt="Framed Grove, developed with Analogical Thinking" className="block h-[170px] w-full border border-line object-cover" />
                 <span className="mono absolute left-2 top-2 bg-cobalt px-2 py-[2px] text-[14px] text-white">Analogical · 4.10</span>
               </figure>
-              <figure className="relative w-[260px] shrink-0">
-                <img src={IMG.expSky} alt="Sky Commons, developed with ordinary AI prompting" className="block h-[128px] w-full border border-line object-cover" />
+              <figure className="relative w-[262px] shrink-0">
+                <img src={IMG.expSky} alt="Sky Commons, developed with ordinary AI prompting" className="block h-[170px] w-full border border-line object-cover" />
                 <span className="mono absolute left-2 top-2 bg-ink-3 px-2 py-[2px] text-[14px] text-white">Ordinary AI · 2.95</span>
               </figure>
               <div className="pb-1">
                 <div className="mono text-[13px] leading-snug text-ink-3">Same participant, same condominium brief</div>
-                <div className="mt-1 text-[19px] font-semibold leading-tight">Framed Grove vs Sky Commons</div>
+                <div className="mt-1 text-[20px] font-semibold leading-tight">Framed Grove vs Sky Commons</div>
               </div>
             </div>
             <p className="mt-2 text-[20px] leading-snug text-ink-2">
@@ -132,7 +132,7 @@ export default function S5Experiments({ step }: { step: number }) {
         {/* C — What we took forward */}
         <Rv step={step} at={3} from="right" className="flex-1">
           <Band k="C" title="What we took forward" />
-          <ul className="mt-4 space-y-[16px]">
+          <ul className="mt-5 space-y-[22px]">
             {FORWARD.map((f) => (
               <li key={f.learnt}>
                 <div className="text-[21px] font-semibold leading-snug text-ink">{f.learnt}</div>
@@ -146,7 +146,7 @@ export default function S5Experiments({ step }: { step: number }) {
         </Rv>
       </div>
 
-      <Rv step={step} at={1} from="fade" className="absolute bottom-[138px] left-[542px] w-[760px]">
+      <Rv step={step} at={1} from="fade" className="absolute bottom-[132px] left-[542px] w-[760px]">
         <Fig className="!text-[13px]">
           Exploratory: 1–3 rated concepts per condition, self-assessed, uneven baseline coverage, protocol deviations. Directional, not proof of superiority. Source: report App. G1.
         </Fig>

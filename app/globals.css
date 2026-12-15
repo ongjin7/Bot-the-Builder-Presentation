@@ -96,8 +96,8 @@ body {
 .rv-off.rv-fade { transform: none; }
 /* Content already discussed stays visible but steps back. */
 .rv-dim {
-  opacity: 0.5;
-  filter: saturate(0.5);
+  opacity: 0.72;
+  filter: saturate(0.75);
 }
 
 /* ---------- Slide transitions ---------- */
@@ -157,6 +157,32 @@ body {
   animation: grow-x 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+/* Cover blueprint: lines draw themselves in, the slab sways on the hook. */
+@keyframes bp-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.bp-draw * {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: bp-draw 1.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+@keyframes bp-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.bp-fade { animation: bp-fade 0.8s ease-out both; }
+@keyframes sway {
+  0%, 100% { transform: rotate(-0.8deg); }
+  50% { transform: rotate(0.8deg); }
+}
+.sway { animation: sway 5s ease-in-out infinite; }
+@keyframes lower {
+  from { transform: translateY(-70px); }
+  to { transform: translateY(0); }
+}
+.lower { animation: lower 2.4s cubic-bezier(0.3, 0.6, 0.2, 1) 1.4s both; }
+
 /* Tape on pinned photos */
 .tape::before {
   content: "";
@@ -171,8 +197,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kenburns, .bob, .blink, .pulse-ring, .route-draw, .grow-x, .slide-enter, .slide-enter-back {
+  .kenburns, .bob, .blink, .pulse-ring, .route-draw, .grow-x, .slide-enter, .slide-enter-back, .bp-fade, .sway, .lower {
     animation: none !important;
   }
+  .bp-draw * { animation: none !important; stroke-dashoffset: 0; }
   .rv { transition: none; }
 }
