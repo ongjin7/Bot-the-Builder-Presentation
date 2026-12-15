@@ -39,38 +39,71 @@ const CELL: Record<R, { bg: string; fg: string; t: string }> = {
   L: { bg: "#ece8de", fg: "#6b6c76", t: "Low" },
 };
 
-/* Grid: four stages separated by three equal gutters, each holding one arrow. */
+/* Grid: four stages with equal gutters. The headers are interlocking chevrons, so the progression itself is the arrow. */
 const COLS = [372, 262, 528, 402];
 const GUTTER = 60;
-const HEAD_H = 132;
+const HEAD_H = 124;
+const NOTCH = 34;
+const GAP = 10;
+const SHADES = [
+  { bg: "#e4e0d2", num: "#293fd5", label: "#1c1d24" },
+  { bg: "#cbd1f7", num: "#293fd5", label: "#17258f" },
+  { bg: "#a7b1f0", num: "#17258f", label: "#1c1d24" },
+  { bg: "#293fd5", num: "#f1cf54", label: "#ffffff" },
+];
+
+function chevron(i: number) {
+  const tip =
+    i < 3
+      ? `calc(100% - ${NOTCH}px) 0, 100% 50%, calc(100% - ${NOTCH}px) 100%`
+      : "100% 0, 100% 100%";
+  const tail = i > 0 ? `, ${NOTCH}px 50%` : "";
+  return `polygon(0 0, ${tip}, 0 100%${tail})`;
+}
 
 function Stage({
+  i,
   w,
   n,
   label,
   tag,
   children,
 }: {
+  i: number;
   w: number;
   n: string;
   label: string;
   tag: string;
   children: ReactNode;
 }) {
+  const c = SHADES[i];
+  const headW = i < 3 ? w + GUTTER + NOTCH - GAP : w;
   return (
     <div className="shrink-0" style={{ width: w }}>
       <div
-        className="flex items-end gap-4 border-b-[5px] border-ink pb-3"
-        style={{ height: HEAD_H }}
+        className="relative z-10 flex items-center gap-4"
+        style={{
+          width: headW,
+          height: HEAD_H,
+          background: c.bg,
+          clipPath: chevron(i),
+          paddingLeft: i === 0 ? 24 : NOTCH + 18,
+        }}
       >
-        <span className="display text-[150px] leading-[0.74] text-cobalt">
+        <span
+          className="display text-[108px] leading-none"
+          style={{ color: c.num }}
+        >
           {n}
         </span>
-        <span className="display pb-[2px] text-[36px] leading-none text-ink">
+        <span
+          className="display text-[34px] leading-[0.95]"
+          style={{ color: c.label }}
+        >
           {label}
         </span>
       </div>
-      <div className="mono mt-4 inline-block bg-cobalt-50 px-2 py-[3px] text-[14px] font-semibold uppercase tracking-[0.08em] text-navy">
+      <div className="mono mt-5 inline-block bg-cobalt-50 px-2 py-[3px] text-[14px] font-semibold uppercase tracking-[0.08em] text-navy">
         {tag}
       </div>
       <div className="mt-4">{children}</div>
@@ -79,27 +112,7 @@ function Stage({
 }
 
 function Gutter() {
-  return (
-    <div
-      className="relative shrink-0"
-      style={{ width: GUTTER, height: HEAD_H }}
-    >
-      <svg
-        viewBox="0 0 40 20"
-        className="absolute left-1/2 top-[58px] h-[22px] w-[40px] -translate-x-1/2"
-        aria-hidden="true"
-      >
-        <path
-          d="M2 10 H34 M26 3 L35 10 L26 17"
-          fill="none"
-          stroke="#e2402a"
-          strokeWidth="3.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </div>
-  );
+  return <div className="shrink-0" style={{ width: GUTTER }} />;
 }
 
 function Chip({
@@ -128,9 +141,10 @@ export default function S3Eleven() {
         It started with <span className="text-cobalt">eleven ideas.</span>
       </h2>
 
-      <div className="mt-[52px] flex items-start">
+      <div className="mt-[68px] flex items-start">
         {/* 11 */}
         <Stage
+          i={0}
           w={COLS[0]}
           n="11"
           label="Domains"
@@ -163,7 +177,13 @@ export default function S3Eleven() {
         <Gutter />
 
         {/* 5 */}
-        <Stage w={COLS[1]} n="5" label="Shortlisted" tag="Convergent thinking">
+        <Stage
+          i={1}
+          w={COLS[1]}
+          n="5"
+          label="Shortlisted"
+          tag="Convergent thinking"
+        >
           <div className="flex flex-wrap gap-[12px]">
             {SHORTLIST.map((d) => (
               <Chip key={d} big on={d === "Architecture"}>
@@ -177,6 +197,7 @@ export default function S3Eleven() {
 
         {/* 4 */}
         <Stage
+          i={2}
           w={COLS[2]}
           n="4"
           label="Assessment lenses"
@@ -239,6 +260,7 @@ export default function S3Eleven() {
 
         {/* 1 */}
         <Stage
+          i={3}
           w={COLS[3]}
           n="1"
           label="Domain selected"
