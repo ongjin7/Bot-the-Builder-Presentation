@@ -42,7 +42,7 @@ export const SLIDES: SlideMeta[] = [
     seconds: 20,
     steps: 2,
     notes:
-      "BOT helps architects discover unconventional inspirations, develop them into architectural concepts, and then evaluate and refine them. It is not another AI image generator. [click] For five minutes, we'll show how we built BOT. Then, for seven minutes, we'll show you what BOT can build.",
+      "Here's BOT at work. An architect brings a brief, BOT offers unexpected ideas, they shape them together, and the result becomes a concept like this one: LKCSB, reimagined as homes. [click] Today, two parts: first, the process that got us to design and build BOT; then a live platform walkthrough.",
   },
   {
     id: "eleven",

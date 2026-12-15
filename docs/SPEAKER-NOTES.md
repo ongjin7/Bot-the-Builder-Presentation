@@ -5,13 +5,13 @@ The same notes appear in the deck: press **N** for an overlay or **P** for the p
 | # | Slide | Target | Words |
 |---|---|---:|---:|
 | 1 | BOT the Builder | 10 s | 20 |
-| 2 | Today, we build something different | 20 s | 44 |
+| 2 | Today, we build something different | 20 s | 49 |
 | 3 | It started with eleven ideas | 40 s | 101 |
 | 4 | Understanding how architects create | 50 s | 111 |
 | 5 | Before building BOT, we tested how it should think | 80 s | 185 |
 | 6 | From experiments to experience | 80 s | 186 |
 | 7 | Enough talking. Let's build. | 20 s | 38 |
-| | **Total** | **5:00** | **685** (≈ 137 words a minute) |
+| | **Total** | **5:00** | **690** (≈ 138 words a minute) |
 
 ## 01 · BOT the Builder (10 s, 1 build step)
 
@@ -19,9 +19,9 @@ Good afternoon. We're Group 5, and this is BOT the Builder: an AI creativity par
 
 ## 02 · Today, we build something different (20 s, 2 build steps)
 
-BOT helps architects discover unconventional inspirations, develop them into architectural concepts, and then evaluate and refine them. It is not another AI image generator.
+Here's BOT at work. An architect brings a brief, BOT offers unexpected ideas, they shape them together, and the result becomes a concept like this one: LKCSB, reimagined as homes.
 
-**[click]** For five minutes, we'll show how we built BOT. Then, for seven minutes, we'll show you what BOT can build.
+**[click]** Today, two parts: first, the process that got us to design and build BOT; then a live platform walkthrough.
 
 ## 03 · It started with eleven ideas (40 s, 4 build steps)
 
