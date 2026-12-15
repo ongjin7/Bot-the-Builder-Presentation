@@ -18,7 +18,7 @@ const ELEVEN: { d: string; c: string; r: number }[] = [
   { d: "Robot", c: "#fbf1c9", r: 3 },
   { d: "Marketing", c: "#ffffff", r: -2 },
   { d: "Story writing", c: "#cbd1f7", r: 1.5 },
-  { d: "Architecture", c: "#293fd5", r: -2.5 },
+  { d: "Architecture", c: "#ffffff", r: -2.5 },
   { d: "Drones", c: "#ffffff", r: 2 },
   { d: "Weapons", c: "#fbf1c9", r: -1.5 },
   { d: "Travel planning", c: "#ffffff", r: 1 },
@@ -29,7 +29,7 @@ const ELEVEN: { d: string; c: string; r: number }[] = [
 const FIVE = [
   { d: "Weapons", size: 46, x: 14, r: -3 },
   { d: "Gaming", size: 52, x: 70, r: 2 },
-  { d: "Architecture", size: 42, x: 0, r: -1.5, hero: true },
+  { d: "Architecture", size: 46, x: 0, r: -1.5 },
   { d: "Recipes", size: 46, x: 48, r: 2.5 },
   { d: "Clothing", size: 48, x: 16, r: -2 },
 ];
@@ -256,7 +256,7 @@ export default function S3Eleven() {
             {ELEVEN.map((x) => (
               <span
                 key={x.d}
-                className={`px-3 py-[7px] text-[19px] font-semibold shadow-[0_6px_12px_-8px_rgb(0_0_0/0.5)] ${x.d === "Architecture" ? "text-white" : "text-ink"}`}
+                className={`px-3 py-[7px] text-[19px] font-semibold shadow-[0_6px_12px_-8px_rgb(0_0_0/0.5)] text-ink`}
                 style={{ background: x.c, transform: `rotate(${x.r}deg)` }}
               >
                 {x.d}
@@ -287,7 +287,7 @@ export default function S3Eleven() {
           {FIVE.map((f) => (
             <div
               key={f.d}
-              className={`display mb-[10px] whitespace-nowrap leading-[1.05] ${f.hero ? "text-cobalt" : "text-ink"}`}
+              className={`display mb-[10px] whitespace-nowrap leading-[1.05] text-ink`}
               style={{
                 fontSize: f.size,
                 marginLeft: f.x,
@@ -295,7 +295,7 @@ export default function S3Eleven() {
                 transformOrigin: "left center",
               }}
             >
-              {f.hero ? <span className="bg-signal px-2">{f.d}</span> : f.d}
+              {f.d}
             </div>
           ))}
           <div className="hand mt-4 text-[26px] leading-tight text-ink-3">
@@ -338,7 +338,7 @@ export default function S3Eleven() {
               {MATRIX.map((row) => (
                 <tr key={row.d}>
                   <td
-                    className={`pr-1 text-right text-[21px] font-semibold ${row.d === "Architecture" ? "text-cobalt" : "text-ink"}`}
+                    className={`pr-1 text-right text-[21px] font-semibold text-ink`}
                   >
                     {row.d}
                   </td>
