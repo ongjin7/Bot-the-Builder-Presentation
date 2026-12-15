@@ -1,4 +1,4 @@
-import { BotMascot, Level, Rv } from "../ui";
+import { BotMascot, Rv } from "../ui";
 
 const VERBS = [
   { n: "01", verb: "Discover", rest: "unconventional inspirations" },
@@ -11,8 +11,7 @@ export default function S2Agenda({ step }: { step: number }) {
   return (
     <div className="absolute inset-0 flex">
       <div className="grid-paper relative flex h-full w-[1080px] shrink-0 flex-col px-[88px] pt-[72px]">
-        <Level n={1} label="Orientation" />
-        <h2 className="display mt-[54px] text-[124px] text-ink">
+        <h2 className="display mt-[72px] text-[124px] text-ink">
           Today, we build
           <br />
           <span className="text-cobalt">something different.</span>
@@ -42,9 +41,8 @@ export default function S2Agenda({ step }: { step: number }) {
 
       {/* Agenda: a play on the name */}
       <div className="grid-cobalt relative flex h-full flex-1 flex-col px-[72px] pt-[72px] text-white">
-        <div className="mono text-[20px] text-white/80">Agenda · 12 minutes</div>
 
-        <Rv step={step} at={1} from="right" className="mt-[44px]">
+        <Rv step={step} at={1} from="right" className="mt-[96px]">
           <div className="mono text-[22px] text-signal">01 · 5 minutes</div>
           <div className="display mt-3 text-[104px] leading-[0.9]">
             How we
