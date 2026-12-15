@@ -70,60 +70,283 @@ function Title({
   );
 }
 
-/** A loose site sketch: boundary, neighbours, trees, north point. */
-function SiteSketch() {
+/*
+ * Illustrative isometric sketch (not a project from the interview): a building shaped by its setting.
+ * Terraces step down towards the lake, the tower sits back beside the taller neighbours,
+ * and a pedestrian through-link joins the park to the waterfront.
+ */
+const S = 15.5; // px per grid unit
+const OX = 172;
+const OY = 92;
+const C30 = Math.cos(Math.PI / 6);
+const iso = (x: number, y: number, z = 0): [number, number] => [
+  OX + (x - y) * C30 * S,
+  OY + (x + y) * 0.5 * S - z * S,
+];
+const pts = (p: [number, number][]) =>
+  p.map(([a, b]) => `${a.toFixed(1)},${b.toFixed(1)}`).join(" ");
+
+type Box = {
+  x0: number;
+  x1: number;
+  y0: number;
+  y1: number;
+  z0?: number;
+  z1: number;
+  kind: "neigh" | "ours";
+  terrace?: boolean;
+};
+
+function Block({ b }: { b: Box }) {
+  const z0 = b.z0 ?? 0;
+  const top = pts([
+    iso(b.x0, b.y0, b.z1),
+    iso(b.x1, b.y0, b.z1),
+    iso(b.x1, b.y1, b.z1),
+    iso(b.x0, b.y1, b.z1),
+  ]);
+  const left = pts([
+    iso(b.x0, b.y1, b.z1),
+    iso(b.x1, b.y1, b.z1),
+    iso(b.x1, b.y1, z0),
+    iso(b.x0, b.y1, z0),
+  ]);
+  const right = pts([
+    iso(b.x1, b.y0, b.z1),
+    iso(b.x1, b.y1, b.z1),
+    iso(b.x1, b.y1, z0),
+    iso(b.x1, b.y0, z0),
+  ]);
+  const ours = b.kind === "ours";
+  const stroke = ours ? "#17258f" : "#7b7c86";
+  // floor lines on the two visible faces
+  const floors: string[] = [];
+  for (let z = z0 + 0.6; z < b.z1 - 0.2; z += 0.6) {
+    floors.push(
+      `M${iso(b.x0, b.y1, z).join(" ")} L${iso(b.x1, b.y1, z).join(" ")} L${iso(b.x1, b.y0, z).join(" ")}`,
+    );
+  }
+  return (
+    <g strokeLinejoin="round">
+      <polygon
+        points={left}
+        fill={ours ? "#ffffff" : "#ece8de"}
+        stroke={stroke}
+        strokeWidth={ours ? 1.8 : 1.2}
+      />
+      <polygon
+        points={right}
+        fill={ours ? "#e6e9fb" : "#e2ded2"}
+        stroke={stroke}
+        strokeWidth={ours ? 1.8 : 1.2}
+      />
+      {floors.map((d) => (
+        <path
+          key={d}
+          d={d}
+          fill="none"
+          stroke={ours ? "rgb(23 37 143 / 0.35)" : "rgb(123 124 134 / 0.35)"}
+          strokeWidth="0.9"
+        />
+      ))}
+      <polygon
+        points={top}
+        fill={b.terrace ? "#f1cf54" : ours ? "#ffffff" : "#f4f1e7"}
+        stroke={stroke}
+        strokeWidth={ours ? 1.8 : 1.2}
+      />
+      {b.terrace &&
+        [0.3, 0.6].map((f) => {
+          const [cx, cy] = iso(b.x0 + (b.x1 - b.x0) * f, b.y1 - 0.45, b.z1);
+          return (
+            <circle
+              key={f}
+              cx={cx}
+              cy={cy - 2}
+              r="3.2"
+              fill="#7cc27a"
+              stroke="#3d7a3b"
+              strokeWidth="0.8"
+            />
+          );
+        })}
+    </g>
+  );
+}
+
+function Tree({ x, y, r = 0.55 }: { x: number; y: number; r?: number }) {
+  const [cx, cy] = iso(x, y, 0);
+  return (
+    <g>
+      <line
+        x1={cx}
+        y1={cy}
+        x2={cx}
+        y2={cy - 9}
+        stroke="#3d7a3b"
+        strokeWidth="1.2"
+      />
+      <circle
+        cx={cx}
+        cy={cy - 12}
+        r={r * S * 0.62}
+        fill="#cdebc8"
+        stroke="#3d7a3b"
+        strokeWidth="1"
+      />
+    </g>
+  );
+}
+
+function ContextSketch() {
+  // painter's order: back (small x+y) to front
+  const boxes: Box[] = [
+    { x0: 0, x1: 2, y0: 0, y1: 2, z1: 5.2, kind: "neigh" },
+    { x0: 0, x1: 2.2, y0: 2.8, y1: 4.8, z1: 3.2, kind: "neigh" },
+    { x0: 3, x1: 5.2, y0: 0, y1: 1.5, z1: 2.2, kind: "neigh" },
+    // ours: one podium, a terraced middle tier, and a tower set back towards the taller neighbours
+    { x0: 3, x1: 7.2, y0: 2.4, y1: 6.6, z1: 1, kind: "ours", terrace: true },
+    {
+      x0: 3,
+      x1: 5.8,
+      y0: 2.4,
+      y1: 5.2,
+      z0: 1,
+      z1: 2.4,
+      kind: "ours",
+      terrace: true,
+    },
+    { x0: 3, x1: 4.4, y0: 2.4, y1: 3.8, z0: 2.4, z1: 4.6, kind: "ours" },
+  ];
+  const lakePts: [number, number][] = [
+    iso(8, 1.2),
+    iso(10.2, 0.6),
+    iso(11, 3.6),
+    iso(10.4, 7.2),
+    iso(8.6, 8),
+    iso(7.9, 4.8),
+  ];
+  const mid = (a: [number, number], b: [number, number]) => [
+    (a[0] + b[0]) / 2,
+    (a[1] + b[1]) / 2,
+  ];
+  const lakeD =
+    `M${mid(lakePts[5], lakePts[0]).join(" ")} ` +
+    lakePts
+      .map(
+        (q, k) =>
+          `Q${q.join(" ")} ${mid(q, lakePts[(k + 1) % lakePts.length]).join(" ")}`,
+      )
+      .join(" ") +
+    " Z";
+  const park = pts([iso(0.2, 6.6), iso(6.6, 7.4), iso(7.2, 10), iso(0.2, 10)]);
+  const site = pts([
+    iso(2.7, 2.1),
+    iso(7.5, 2.1),
+    iso(7.5, 6.9),
+    iso(2.7, 6.9),
+  ]);
+  const link = [
+    iso(1.4, 8.8),
+    iso(3.4, 7.4),
+    iso(6, 7.3),
+    iso(7.6, 6.6),
+    iso(8.4, 6),
+  ];
+  const linkD = `M${link.map((p) => p.join(" ")).join(" L")}`;
+  const views = [iso(5.4, 3.0, 3.2), iso(8.8, 3.6, 1.0)];
+  const ang = Math.atan2(views[1][1] - views[0][1], views[1][0] - views[0][0]);
+  const head = (d: number) =>
+    [views[1][0] - 10 * Math.cos(ang + d), views[1][1] - 10 * Math.sin(ang + d)]
+      .map((v) => v.toFixed(1))
+      .join(" ");
   return (
     <svg
-      viewBox="0 0 360 160"
+      viewBox="0 0 350 262"
       className="block h-full w-full"
       aria-hidden="true"
     >
-      <g
+      <polygon
+        points={park}
+        fill="rgb(205 235 200 / 0.55)"
+        stroke="#9ccf98"
+        strokeWidth="1"
+      />
+      <path d={lakeD} fill="#cbd1f7" stroke="#293fd5" strokeWidth="1.2" />
+      {[2.2, 3.8, 5.4].map((y) => (
+        <path
+          key={y}
+          d={`M${iso(8.8, y).join(" ")} q6 -3 12 0 t12 0`}
+          fill="none"
+          stroke="#293fd5"
+          strokeWidth="1"
+          opacity="0.6"
+        />
+      ))}
+      <polygon
+        points={site}
         fill="none"
-        stroke="#1c1d24"
-        strokeWidth="2"
+        stroke="#e2402a"
+        strokeWidth="1.2"
+        strokeDasharray="5 4"
+      />
+      {[
+        [1.2, 7.4],
+        [2.4, 8.6],
+        [0.8, 9.2],
+        [4.2, 9],
+        [5.6, 8.4],
+        [3.2, 9.8],
+        [6.4, 9.6],
+      ].map(([x, y]) => (
+        <Tree key={`${x}-${y}`} x={x} y={y} />
+      ))}
+      {boxes.map((b, i) => (
+        <Block key={i} b={b} />
+      ))}
+      {/* pedestrian through-link: park → under the building → waterfront */}
+      <path
+        d={linkD}
+        fill="none"
+        stroke="#e2402a"
+        strokeWidth="2.2"
+        strokeDasharray="1 5"
+        strokeLinecap="round"
+      />
+      {/* orientation: terraces and views open to the lake */}
+      <path
+        d={`M${views[0].join(" ")} L${views[1].join(" ")}`}
+        fill="none"
+        stroke="#293fd5"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+      <path
+        d={`M${head(0.5)} L${views[1].join(" ")} L${head(-0.5)}`}
+        fill="none"
+        stroke="#293fd5"
+        strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
-      >
-        <path
-          d="M14 128 C 90 122, 210 132, 346 124"
-          stroke="#7b7c86"
-          strokeDasharray="6 6"
-        />
-        <path
-          d="M14 30 C 120 36, 230 26, 346 32"
-          stroke="#7b7c86"
-          strokeDasharray="6 6"
-        />
-        <rect x="24" y="52" width="64" height="58" stroke="#7b7c86" />
-        <rect x="270" y="48" width="66" height="64" stroke="#7b7c86" />
-        <path
-          d="M110 46 L240 44 L250 116 L104 118 Z"
-          stroke="#e2402a"
-          strokeWidth="3"
-          strokeDasharray="10 6"
-        />
-        <circle cx="132" cy="70" r="11" fill="#cdebc8" />
-        <circle cx="222" cy="96" r="13" fill="#cdebc8" />
-        <path
-          d="M150 104 C 170 80, 200 76, 226 58"
-          stroke="#293fd5"
-          strokeWidth="3"
-        />
+      />
+      {/* annotations */}
+      <g className="hand" fontSize="19">
+        <text x="238" y="54" fill="#293fd5">
+          views to the lake
+        </text>
+        <text x="14" y="40" fill="#7b7c86">
+          taller neighbours
+        </text>
+        <text x="226" y="234" fill="#1c1d24">
+          terraces step down
+        </text>
+        <text x="226" y="252" fill="#1c1d24">
+          to water &amp; park
+        </text>
+        <text x="12" y="252" fill="#e2402a">
+          park → waterfront link
+        </text>
       </g>
-      <g transform="translate(318 140)">
-        <path d="M0 -14 L6 6 L0 2 L-6 6 Z" fill="#1c1d24" />
-      </g>
-      <text
-        x="176"
-        y="148"
-        textAnchor="middle"
-        className="hand"
-        fontSize="20"
-        fill="#e2402a"
-      >
-        site, surroundings, client
-      </text>
     </svg>
   );
 }
@@ -257,10 +480,13 @@ export default function S4Architects() {
           </div>
         </div>
         <div
-          className="rise border-2 border-dashed border-ink-3/60 bg-sheet/70"
+          className="rise relative border border-line bg-white/80 shadow-[0_10px_20px_-14px_rgb(0_0_0/0.4)]"
           style={at(550)}
         >
-          <SiteSketch />
+          <ContextSketch />
+          <span className="mono absolute right-2 top-2 text-[11px] uppercase tracking-[0.14em] text-ink-3">
+            Illustrative example
+          </span>
         </div>
         <div className="rise flex items-center gap-2" style={at(750)}>
           <figure className="h-full w-[38%] shrink-0 rotate-[-1.5deg] bg-white p-[5px] shadow-[0_8px_16px_-8px_rgb(0_0_0/0.45)]">
@@ -319,17 +545,14 @@ export default function S4Architects() {
         </div>
       </div>
 
-      {/* ── Our design brief ── */}
+      {/* ── Problem statement ── */}
       <div
         className="rise absolute bottom-[44px] left-[88px] right-[88px] flex items-center gap-8 border-y-2 border-ink py-5"
         style={at(1000)}
       >
         <div className="shrink-0">
-          <div className="mono text-[12px] font-semibold uppercase tracking-[0.2em] text-ink-3">
-            Brief No. 001
-          </div>
           <div className="display text-[40px] leading-none text-cobalt">
-            Our design brief
+            Problem statement
           </div>
         </div>
         <span className="block h-[70px] w-[2px] shrink-0 bg-ink/20" />
