@@ -165,8 +165,26 @@ body {
 .bp-draw * {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: bp-draw 1.6s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: bp-draw var(--dur, 1.6s) cubic-bezier(0.4, 0, 0.2, 1) both;
 }
+/* Cover: each level rises into place, then the crane sets the final piece. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes drop {
+  0% { opacity: 0; transform: translateY(-250px); }
+  12% { opacity: 1; }
+  82% { transform: translateY(4px); }
+  100% { opacity: 1; transform: none; }
+}
+.drop { animation: drop 1s cubic-bezier(0.3, 0.6, 0.25, 1) both; }
+@keyframes signal {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+.signal { animation: signal 0.7s ease-in-out 3 both; }
 @keyframes bp-fade {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -244,7 +262,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kenburns, .bob, .blink, .pulse-ring, .route-draw, .grow-x, .slide-enter, .slide-enter-back, .bp-fade, .sway, .lower, .reality, .anim-arm, .anim-head, .anim-wave, .anim-bob, .anim-float {
+  .kenburns, .bob, .blink, .pulse-ring, .route-draw, .grow-x, .slide-enter, .slide-enter-back, .bp-fade, .sway, .lower, .reality, .rise, .drop, .signal, .anim-arm, .anim-head, .anim-wave, .anim-bob, .anim-float {
     animation: none !important;
   }
   .bp-draw * { animation: none !important; stroke-dashoffset: 0; }
