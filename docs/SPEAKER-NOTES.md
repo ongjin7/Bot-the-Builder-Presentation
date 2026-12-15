@@ -7,12 +7,12 @@ The same notes appear in the deck: press **N** for an overlay or **P** for the p
 | 1 | BOT the Builder | 10 s | 20 |
 | 2 | Today, we build something different | 20 s | 41 |
 | 3 | It started with eleven ideas | 40 s | 115 |
-| 4 | Understanding how architects create | 50 s | 115 |
+| 4 | Understanding how architects create | 50 s | 128 |
 | 5 | What we learnt from our experiments | 80 s | 138 |
 | 6 | From experiments to experience | 80 s | 186 |
 | 7 | Enough talking. Let's build. | 20 s | 38 |
 | 8 | Conclusion (after the walkthrough) | 30 s | 73 |
-| | **Slides 1–7 (before the demo)** | **5:00** | **653** (≈ 131 words a minute) |
+| | **Slides 1–7 (before the demo)** | **5:00** | **666** (≈ 133 words a minute) |
 
 ## 01 · BOT the Builder (10 s)
 
@@ -30,7 +30,7 @@ We didn't start with architecture. We began with divergent thinking and deferred
 
 ## 04 · Understanding how architects create (50 s)
 
-Jin interviewed Mr Ong Eng Woon, founder and director of Mode Architects, face to face. We heard three things. First, inspiration comes from experience, books, online references and brainstorming, so BOT should broaden it with ideas from other cultures, environments and disciplines. Second, context matters: good architecture responds to its site, surroundings and client, so BOT builds in briefs, site plans and context. Third, and most important, ordinary ChatGPT already produced a useful proposal for a Katong competition. So BOT has to go beyond image generation, pushing creativity through structured human–AI co-creation. He also valued seeing a building in different conditions, which became our day, night and rain views. That gave us our design brief.
+Jin interviewed Mr Ong Eng Woon, founder and director of Mode Architects, face to face. First, architects draw inspiration from experience, books, online references and brainstorming. Our own observation: in a compact city like Singapore, our everyday exposure to other cultures and landscapes is limited, so BOT should bring in ideas from unfamiliar cultures, environments and disciplines. Second, good architecture responds to its site, surroundings and client, so BOT grounds exploration in the brief, site plan and surroundings. Third, and most important, ordinary ChatGPT already produced a useful proposal for a Katong competition. So BOT has to go beyond image generation, through structured human–AI co-creation. He also valued seeing a building in different conditions, which became our day, night and rain views. That gave us our design brief.
 
 ## 05 · What we learnt from our experiments (80 s)
 

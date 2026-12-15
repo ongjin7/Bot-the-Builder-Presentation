@@ -4,7 +4,7 @@ import { IMG } from "@/lib/assets";
 /*
  * 04 — Understanding how architects create.
  * Pinned interview card (left) and three findings. Every finding reads the same way:
- * WHAT WE HEARD (the interview, report Appendix C) → WHAT IT MEANS FOR BOT (our interpretation).
+ * WHAT WE HEARD (the interview, report Appendix C) → [OUR OBSERVATION, finding 01 only] → WHAT IT MEANS FOR BOT (our interpretation).
  * One grid, so the headings, findings, evidence and implications line up across the three columns.
  * Finding 03, the core opportunity, is wider and carries the solid blue implication.
  */
@@ -15,7 +15,7 @@ const Heard = ({ children }: { children: ReactNode }) => (
     <div className="mono text-[13px] font-semibold uppercase tracking-[0.16em] text-ink-3">
       What we heard
     </div>
-    <p className="serif mt-1 text-[22px] italic leading-[1.25] text-ink">
+    <p className="serif mt-1 text-[23px] italic leading-[1.25] text-ink">
       {children}
     </p>
   </div>
@@ -46,6 +46,7 @@ const Means = ({
   </div>
 );
 
+/** Fixed-height header: number and heading share a top line, the divider sits at the same y in every column. */
 function Title({
   n,
   children,
@@ -56,13 +57,13 @@ function Title({
   core?: boolean;
 }) {
   return (
-    <div className="flex items-end gap-3 border-b-[4px] border-ink pb-3">
+    <div className="grid h-[90px] grid-cols-[auto_1fr] items-start gap-x-3 border-b-[4px] border-ink">
       <span
-        className={`display text-[84px] leading-[0.78] ${core ? "text-cobalt" : "text-cobalt/80"}`}
+        className={`display text-[84px] leading-[0.8] ${core ? "text-cobalt" : "text-cobalt/80"}`}
       >
         {n}
       </span>
-      <span className="display text-[34px] leading-[0.95] text-ink">
+      <span className="display pt-[3px] text-[32px] leading-[1] text-ink">
         {children}
       </span>
     </div>
@@ -139,7 +140,7 @@ export default function S4Architects() {
         className="mt-[44px] grid gap-x-[40px]"
         style={{
           gridTemplateColumns: "300px 350px 350px 1fr",
-          gridTemplateRows: "auto auto 232px auto",
+          gridTemplateRows: "auto auto 262px auto",
           rowGap: 18,
         }}
       >
@@ -199,22 +200,22 @@ export default function S4Architects() {
 
         {/* ── Row 1: titles ── */}
         <div className="rise" style={at(250)}>
-          <Title n="01">Where architects find inspiration</Title>
+          <Title n="01">Expanding sources of inspiration</Title>
         </div>
         <div className="rise" style={at(450)}>
-          <Title n="02">Context matters</Title>
+          <Title n="02">Designing with context</Title>
         </div>
         <div className="rise" style={at(650)}>
           <Title n="03" core>
-            ChatGPT can already generate visuals
+            Beyond AI visualisation
           </Title>
         </div>
 
         {/* ── Row 2: what we heard ── */}
         <div className="rise" style={at(300)}>
           <Heard>
-            Experience, architectural books, online references and
-            brainstorming.
+            Architects draw inspiration from experience, architectural books,
+            online references and brainstorming.
           </Heard>
         </div>
         <div className="rise" style={at(500)}>
@@ -225,23 +226,35 @@ export default function S4Architects() {
         </div>
         <div className="rise" style={at(700)}>
           <Heard>
-            Ordinary ChatGPT prompting produced a useful proposal for a Katong
-            design competition.
+            Ordinary ChatGPT prompting already produced a useful proposal for a
+            Katong design competition.
           </Heard>
         </div>
 
         {/* ── Row 3: evidence ── */}
-        <div className="rise flex gap-3" style={at(350)}>
-          <img
-            src={IMG.srcBooks}
-            alt="Architecture books"
-            className="h-full w-1/2 rotate-[-1.5deg] border-[5px] border-white object-cover shadow-[0_8px_16px_-8px_rgb(0_0_0/0.45)]"
-          />
-          <img
-            src={IMG.srcWeb}
-            alt="An online search for architectural references"
-            className="h-full w-1/2 rotate-[1.5deg] border-[5px] border-white object-cover object-left-top shadow-[0_8px_16px_-8px_rgb(0_0_0/0.45)]"
-          />
+        <div className="rise flex flex-col" style={at(350)}>
+          <div className="flex h-[112px] shrink-0 gap-3">
+            <img
+              src={IMG.srcBooks}
+              alt="Architecture books"
+              className="h-full w-1/2 rotate-[-1.5deg] border-[5px] border-white object-cover shadow-[0_8px_16px_-8px_rgb(0_0_0/0.45)]"
+            />
+            <img
+              src={IMG.srcWeb}
+              alt="An online search for architectural references"
+              className="h-full w-1/2 rotate-[1.5deg] border-[5px] border-white object-cover object-left-top shadow-[0_8px_16px_-8px_rgb(0_0_0/0.45)]"
+            />
+          </div>
+          <div className="mt-5 border-l-[3px] border-dashed border-route pl-3">
+            <div className="mono text-[13px] font-semibold uppercase tracking-[0.16em] text-route">
+              Our observation
+            </div>
+            <p className="mt-1 text-[18px] leading-[1.3] text-ink-2">
+              In a compact city like Singapore, our everyday exposure to
+              different cultures, landscapes and architecture is geographically
+              limited.
+            </p>
+          </div>
         </div>
         <div
           className="rise border-2 border-dashed border-ink-3/60 bg-sheet/70"
@@ -288,20 +301,20 @@ export default function S4Architects() {
         {/* ── Row 4: what it means for BOT ── */}
         <div className="rise" style={at(400)}>
           <Means>
-            Broaden inspiration with ideas from different cultures, environments
-            and disciplines.
+            Expand architects’ sources of inspiration through ideas from
+            unfamiliar cultures, environments and disciplines.
           </Means>
         </div>
         <div className="rise" style={at(600)}>
           <Means>
-            Build project briefs, site plans and environmental context into the
-            creative process.
+            Ground creative exploration in the project brief, site plan and
+            surroundings.
           </Means>
         </div>
         <div className="rise" style={at(800)}>
           <Means core>
-            Go beyond image generation: push architectural creativity through
-            structured human–AI co-creation.
+            Go beyond image generation to push the boundaries of architectural
+            creativity through structured human–AI co-creation.
           </Means>
         </div>
       </div>

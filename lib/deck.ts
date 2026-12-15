@@ -58,7 +58,7 @@ export const SLIDES: SlideMeta[] = [
     seconds: 50,
     steps: 1,
     notes:
-      "Jin interviewed Mr Ong Eng Woon, founder and director of Mode Architects, face to face. We heard three things. First, inspiration comes from experience, books, online references and brainstorming, so BOT should broaden it with ideas from other cultures, environments and disciplines. Second, context matters: good architecture responds to its site, surroundings and client, so BOT builds in briefs, site plans and context. Third, and most important, ordinary ChatGPT already produced a useful proposal for a Katong competition. So BOT has to go beyond image generation, pushing creativity through structured human–AI co-creation. He also valued seeing a building in different conditions, which became our day, night and rain views. That gave us our design brief.",
+      "Jin interviewed Mr Ong Eng Woon, founder and director of Mode Architects, face to face. First, architects draw inspiration from experience, books, online references and brainstorming. Our own observation: in a compact city like Singapore, our everyday exposure to other cultures and landscapes is limited, so BOT should bring in ideas from unfamiliar cultures, environments and disciplines. Second, good architecture responds to its site, surroundings and client, so BOT grounds exploration in the brief, site plan and surroundings. Third, and most important, ordinary ChatGPT already produced a useful proposal for a Katong competition. So BOT has to go beyond image generation, through structured human–AI co-creation. He also valued seeing a building in different conditions, which became our day, night and rain views. That gave us our design brief.",
   },
   {
     id: "experiments",
