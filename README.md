@@ -10,7 +10,7 @@ A seven-slide, browser-based presentation for **MGMT6114 Creative Idea Generatio
 | 2 | Today, we build something different | 20 s |
 | 3 | It started with eleven ideas | 40 s |
 | 4 | Understanding how architects create | 50 s |
-| 5 | Before building BOT, we tested how it should think | 80 s |
+| 5 | What we learnt from our experiments | 80 s |
 | 6 | From experiments to experience | 80 s |
 | 7 | Enough talking. Let's build. | 20 s |
 

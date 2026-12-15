@@ -27,3 +27,10 @@ Where every claim and image in the deck comes from. The rule throughout: no inve
 3. **Slide 6, "Tested with":** friends and a practising architect. Your brief says the app was tested with these groups, but I found no written findings from those sessions (report Appendix I is empty). So the slide only says what each group examined and attributes no findings to them. The documented cycles come from team testing, developer walkthroughs and Experiment 01. If you have notes from the friend or architect sessions, add them to the report and, if you like, to the cycle cards.
 4. **Experiment participant name:** Appendix F1.1 says "Participant: Ming". The team list says *Minh*. This isn't shown on a slide, but check it in the report.
 5. **Course brief:** it says *"Final presentation not to exceed 12 mins (no more than 1-2 slides on the process)"*. This deck follows your instruction that the professor asked for five minutes on process. If that instruction is newer than the brief, no action is needed.
+
+## Slide 5 · Experiment 02 (added 15 Dec)
+
+- **Source:** the team's experiment summary slide (`Experiment.pptx`, 14 Dec 2026): Fast Ideation (selection-led) vs Deep Co-creation (open-ended-first), **4.03 vs 4.82**, labelled there as *mean self-ratings*; "E02: six tests, one matched pair"; the interaction-design implication is marked as a *proposed refinement direction*.
+- Neither report version (13 Dec, draft) contains Experiment 02, so the slide labels the figures only as "mean participant self-rating (/5)". **Please confirm what participants rated** (e.g. their own contribution, or overall creativity) and add the raw records to the report appendix.
+- "Already in BOT: My Own Idea · My Twist" is from the app history (My Twist since V2; My Own Idea present by 13 Dec), i.e. before Experiment 02. Open-ended prompts and iterative refinement are shown as *proposed next*.
+- The Framed Grove (Analogical, 4.10) vs Sky Commons (ordinary AI, 2.95) comparison was removed from the slide; it remains in report Appendix G1 and can be mentioned verbally.

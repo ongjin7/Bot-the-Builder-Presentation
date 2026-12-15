@@ -8,10 +8,10 @@ The same notes appear in the deck: press **N** for an overlay or **P** for the p
 | 2 | Today, we build something different | 20 s | 41 |
 | 3 | It started with eleven ideas | 40 s | 115 |
 | 4 | Understanding how architects create | 50 s | 115 |
-| 5 | Before building BOT, we tested how it should think | 80 s | 185 |
+| 5 | What we learnt from our experiments | 80 s | 138 |
 | 6 | From experiments to experience | 80 s | 186 |
 | 7 | Enough talking. Let's build. | 20 s | 38 |
-| | **Total** | **5:00** | **700** (≈ 140 words a minute) |
+| | **Total** | **5:00** | **653** (≈ 131 words a minute) |
 
 ## 01 · BOT the Builder (10 s)
 
@@ -31,15 +31,9 @@ We didn't start with architecture. We began with divergent thinking and deferred
 
 Jin interviewed Mr Ong Eng Woon, founder and director of Mode Architects, face to face. We heard three things. First, inspiration comes from experience, books, online references and brainstorming, so BOT should broaden it with ideas from other cultures, environments and disciplines. Second, context matters: good architecture responds to its site, surroundings and client, so BOT builds in briefs, site plans and context. Third, and most important, ordinary ChatGPT already produced a useful proposal for a Katong competition. So BOT has to go beyond image generation, pushing creativity through structured human–AI co-creation. He also valued seeing a building in different conditions, which became our day, night and rain views. That gave us our design brief.
 
-## 05 · Before building BOT, we tested how it should think (80 s)
+## 05 · What we learnt from our experiments (80 s)
 
-Before writing any code, we made the idea tangible. We walked the architect through two showcase artefacts, challenged them as a team, and whiteboarded the journey we wanted an architect to experience, both its function and its feel.
-
-Then we tested how BOT should think. Five of us planned thirteen tests across three briefs, a school, a condominium and a hotel, comparing Analogical Thinking, Creative Blending and TRIZ with a strong ordinary-AI baseline. Creative Blending had the best weighted score; TRIZ had the highest creativity index.
-
-The clearest contrast came from one participant on the same condominium brief. Analogical Thinking produced Framed Grove, at 4.10. Ordinary AI produced Sky Commons, at 2.95, and it closely resembled Sky Habitat, a precedent in the brief: design fixation.
-
-What we took forward: Blending and Analogy complement each other, so BOT uses both. TRIZ was interesting, but its feasibility was weakest. And in two recorded sessions, all sixteen participant responses were selections of AI options, so agency is not the same as an original contribution. These were small, self-assessed samples, so they guided our design rather than proving superiority.
+We ran two small experiments. Experiment one compared three creativity techniques against ordinary AI prompting. Creative Blending scored highest overall, Analogical Thinking was useful for adapting principles from other domains, and TRIZ produced interesting ideas, though some were less practical. Ordinary AI scored lowest. So we combined Analogical Thinking and Creative Blending: the Borrow and the Blend in BOT. We also noticed that in two recorded sessions, all sixteen responses simply picked AI options. So experiment two compared Fast Ideation, selecting from AI options, with Deep Co-creation, starting from open-ended questions. Deep Co-creation was rated 4.82 against 4.03, and open questions drew out more of participants' own ideas. BOT already had My Own Idea and My Twist; next, we would add more open-ended prompts and iterative refinement. The samples were small and self-assessed, so these results are directional.
 
 ## 06 · From experiments to experience (80 s)
 

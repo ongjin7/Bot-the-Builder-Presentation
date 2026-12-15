@@ -62,11 +62,11 @@ export const SLIDES: SlideMeta[] = [
   },
   {
     id: "experiments",
-    title: "Before building BOT, we tested how it should think",
+    title: "What we learnt from our experiments",
     seconds: 80,
     steps: 1,
     notes:
-      "Before writing any code, we made the idea tangible. We walked the architect through two showcase artefacts, challenged them as a team, and whiteboarded the journey we wanted an architect to experience, both its function and its feel. Then we tested how BOT should think. Five of us planned thirteen tests across three briefs, a school, a condominium and a hotel, comparing Analogical Thinking, Creative Blending and TRIZ with a strong ordinary-AI baseline. Creative Blending had the best weighted score; TRIZ had the highest creativity index. The clearest contrast came from one participant on the same condominium brief. Analogical Thinking produced Framed Grove, at 4.10. Ordinary AI produced Sky Commons, at 2.95, and it closely resembled Sky Habitat, a precedent in the brief: design fixation. What we took forward: Blending and Analogy complement each other, so BOT uses both. TRIZ was interesting, but its feasibility was weakest. And in two recorded sessions, all sixteen participant responses were selections of AI options, so agency is not the same as an original contribution. These were small, self-assessed samples, so they guided our design rather than proving superiority.",
+      "We ran two small experiments. Experiment one compared three creativity techniques against ordinary AI prompting. Creative Blending scored highest overall, Analogical Thinking was useful for adapting principles from other domains, and TRIZ produced interesting ideas, though some were less practical. Ordinary AI scored lowest. So we combined Analogical Thinking and Creative Blending: the Borrow and the Blend in BOT. We also noticed that in two recorded sessions, all sixteen responses simply picked AI options. So experiment two compared Fast Ideation, selecting from AI options, with Deep Co-creation, starting from open-ended questions. Deep Co-creation was rated 4.82 against 4.03, and open questions drew out more of participants' own ideas. BOT already had My Own Idea and My Twist; next, we would add more open-ended prompts and iterative refinement. The samples were small and self-assessed, so these results are directional.",
   },
   {
     id: "iterations",
