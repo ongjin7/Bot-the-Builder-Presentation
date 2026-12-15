@@ -54,11 +54,11 @@ export const SLIDES: SlideMeta[] = [
   },
   {
     id: "architects",
-    title: "Understanding how architects create",
+    title: "From practitioner insights to product requirements",
     seconds: 50,
     steps: 1,
     notes:
-      "Next, we interviewed Mr Ong Eng Woon, founder and director of Mode Architects. Three insights stood out. First, inspiration today comes from experience, books, web searches and brainstorming, and the process is still largely manual. AI could widen that pool. Second, context is a source of creativity: a slope suggests a basement, and a river or park can shape the building's identity. Third, AI can offer more than visualisation. For a Katong competition, he gave ChatGPT a location plan and asked for a Peranakan concept, and got a good first cut. But research also shows AI images can increase design fixation. These insights became our platform requirements and this problem statement.",
+      "Jin interviewed Mr Ong Eng Woon, founder and director of Mode Architects, face to face. We then ran a simple requirements analysis: what we heard, what architects need, and what we would build. Inspiration draws heavily on experience and references, so architects need ideas beyond the familiar: cross-domain inspirations. Architecture must respond to its site, so BOT takes a structured brief, site plan and location map. ChatGPT already gives a useful first cut, so the opportunity is to explore before committing, through human–AI co-creation. And seeing a building in different conditions matters, so BOT renders consistent day, night and rain views. The features are our interpretation, and they shaped our problem statement.",
   },
   {
     id: "experiments",
