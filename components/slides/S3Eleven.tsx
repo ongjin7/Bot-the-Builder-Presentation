@@ -289,22 +289,23 @@ export default function S3Eleven() {
 
         {/* Row 3, col 3: the lenses */}
         <div className="rise" style={at(600)}>
-          <div className="flex text-center" style={{ paddingLeft: 136 }}>
-            <div
-              className="mono flex-[3] border-x-2 border-t-2 border-ink-3 pb-1 pt-[3px] text-[12px] font-semibold uppercase tracking-[0.14em] text-ink-3"
-              style={{ marginRight: 6 }}
-            >
-              IDEO’s three
-            </div>
-            <div className="mono flex-1 border-x-2 border-t-2 border-signal pb-1 pt-[3px] text-[12px] font-semibold uppercase tracking-[0.14em] text-ink">
-              Ours
-            </div>
-          </div>
           <table
             className="w-full border-separate"
             style={{ borderSpacing: "6px 6px", margin: "0 -6px" }}
           >
             <thead>
+              <tr>
+                <th />
+                <th
+                  colSpan={3}
+                  className="mono h-[24px] border-x-2 border-t-2 border-ink-3 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink-3"
+                >
+                  IDEO’s three
+                </th>
+                <th className="mono h-[24px] border-x-2 border-t-2 border-signal text-[12px] font-semibold uppercase tracking-[0.14em] text-ink">
+                  Ours
+                </th>
+              </tr>
               <tr>
                 <th className="w-[124px]" />
                 {LENSES.map((l, i) => (
