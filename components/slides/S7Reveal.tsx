@@ -1,5 +1,5 @@
 import { IMG } from "@/lib/assets";
-import { APP_URL, DEMO_URL } from "@/lib/deck";
+import { DEMO_URL, LAUNCH_URL } from "@/lib/deck";
 import { BotMascot } from "../ui";
 
 // Round names as they appear in the app (docs/WORKFLOW.md).
@@ -43,7 +43,7 @@ export default function S7Reveal() {
 
         <div className="mt-12 flex items-center gap-6">
           <a
-            href={APP_URL}
+            href={LAUNCH_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="display flex items-center gap-4 bg-signal px-8 py-4 text-[36px] leading-none text-ink transition-transform hover:scale-[1.02] focus:outline-none focus-visible:ring-4 focus-visible:ring-white"

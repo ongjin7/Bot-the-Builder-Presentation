@@ -7,6 +7,9 @@
 /** The deployed BOT the Builder app (repo homepage of ongjin7/MGMT6114-BOT-THE-BUILDER). */
 export const APP_URL = "https://mgmt-6114-bot-the-builder.vercel.app/";
 
+/** Where "Launch BOT the Builder" on the walkthrough slide goes: the app's login page. */
+export const LAUNCH_URL = "https://mgmt-6114-bot-the-builder.vercel.app/login";
+
 /**
  * Backup: saved outputs from the app's three published demo journeys, served by this
  * presentation itself (no AI calls, works even if the app or the network is slow).
@@ -14,7 +17,13 @@ export const APP_URL = "https://mgmt-6114-bot-the-builder.vercel.app/";
 export const DEMO_URL = "/backup";
 
 export const TEAM = ["Jin", "Minh", "Rizwan", "Sean", "Yige"];
-export const MODULE = { code: "MGMT6114", name: "Creative Idea Generation with AI", group: "Group 5", prof: "Prof. F. Ted Tschang", date: "17 December 2026" };
+export const MODULE = {
+  code: "MGMT6114",
+  name: "Creative Idea Generation with AI",
+  group: "Group 5",
+  prof: "Prof. F. Ted Tschang",
+  date: "17 December 2026",
+};
 
 export type SlideMeta = {
   id: string;
