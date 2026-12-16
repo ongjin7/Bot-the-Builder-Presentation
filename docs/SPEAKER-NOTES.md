@@ -12,7 +12,7 @@ The same notes appear in the deck: press **N** for an overlay or **P** for the p
 | 6 | How our experiments shaped BOT | 80 s | 138 |
 | 7 | The architecture behind BOT | 40 s | 122 |
 | 8 | Product walkthrough | 20 s | 40 |
-| 9 | Conclusion (after the walkthrough) | 30 s | 73 |
+| 9 | Conclusion (after the walkthrough) | 30 s | 78 |
 | | **Slides 1–8 (before the demo)** | **5:40** | **749** (≈ 132 words a minute) |
 
 ## 01 · BOT the Builder (10 s)
@@ -53,7 +53,7 @@ Everything you have just seen comes together in the product. Let's walk through 
 
 Press **9** when you return from the app.
 
-Today we took you through our ideation, design, prototype, experiments and iterations, which led to BOT the Builder as it is today. Our key learning: AI can indeed spark creativity in architecture. But how we design the process to push creative boundaries, and where we build in human interjection points, still matter most. Humans always remain in control, and every concept becomes information that helps spark better designs in the future. Thank you.
+Today we took you through our ideation, design, prototypes, experiments and iterations, which led to BOT the Builder as it is today. Our key learning: AI can indeed spark creativity in architecture. But it takes three things: design a process that captures the required features, brief and requirements; build a strong creative engine; and empower human–AI collaboration, with the architect always in control. Every concept then becomes information that helps spark better designs in the future. Thank you.
 
 ## Delivery tips
 

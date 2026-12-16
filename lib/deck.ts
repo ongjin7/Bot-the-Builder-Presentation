@@ -112,7 +112,7 @@ export const SLIDES: SlideMeta[] = [
     seconds: 30,
     steps: 1,
     notes:
-      "Today we took you through our ideation, design, prototype, experiments and iterations, which led to BOT the Builder as it is today. Our key learning: AI can indeed spark creativity in architecture. But how we design the process to push creative boundaries, and where we build in human interjection points, still matter most. Humans always remain in control, and every concept becomes information that helps spark better designs in the future. Thank you.",
+      "Today we took you through our ideation, design, prototypes, experiments and iterations, which led to BOT the Builder as it is today. Our key learning: AI can indeed spark creativity in architecture. But it takes three things: design a process that captures the required features, brief and requirements; build a strong creative engine; and empower human–AI collaboration, with the architect always in control. Every concept then becomes information that helps spark better designs in the future. Thank you.",
   },
 ];
 

@@ -18,19 +18,11 @@ const JOURNEY = [
 const PRINCIPLES = [
   {
     n: "01",
-    t: "Design the process",
-    d: "How we structure the exploration is what pushes the creative boundaries.",
+    t: "Design a process",
+    d: "to capture required features, brief and requirements",
   },
-  {
-    n: "02",
-    t: "Build in human interjection points",
-    d: "Moments where architects add their own ideas, twist and redirect.",
-  },
-  {
-    n: "03",
-    t: "Humans stay in control",
-    d: "The architect always makes the final call.",
-  },
+  { n: "02", t: "Build a strong creative engine", d: "" },
+  { n: "03", t: "Empower human–AI collaboration", d: "" },
 ];
 
 export default function S8Conclusion() {
@@ -86,13 +78,21 @@ export default function S8Conclusion() {
             className="rise border-t-[3px] border-white pt-4"
             style={at(600 + i * 180)}
           >
-            <div className="flex items-baseline gap-3">
-              <span className="display text-[54px] leading-none text-signal">
+            <div className="grid grid-cols-[auto_1fr] items-start gap-x-4">
+              <span className="display text-[64px] leading-[0.8] text-signal">
                 {p.n}
               </span>
-              <span className="display text-[36px] leading-[0.95]">{p.t}</span>
+              <span className="pt-[2px]">
+                <span className="display block text-[40px] leading-[1]">
+                  {p.t}
+                </span>
+                {p.d && (
+                  <span className="mt-2 block text-[24px] leading-snug text-white/85">
+                    {p.d}
+                  </span>
+                )}
+              </span>
             </div>
-            <p className="mt-3 text-[24px] leading-snug text-white/85">{p.d}</p>
           </div>
         ))}
       </div>
