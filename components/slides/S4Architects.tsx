@@ -47,24 +47,37 @@ const Means = ({
   );
 
 /** Fixed-height header: number and heading share a top line, the divider sits at the same y in every column. */
+/** Each finding is framed as a need: a small kicker, a big verb, then the rest of the phrase. Fixed height, so dividers align. */
 function Title({
   n,
-  children,
+  verb,
+  rest,
   core = false,
 }: {
   n: string;
-  children: ReactNode;
+  verb: string;
+  rest: string;
   core?: boolean;
 }) {
   return (
-    <div className="grid h-[90px] grid-cols-[auto_1fr] items-start gap-x-3 border-b-[3px] border-ink">
+    <div className="grid h-[106px] grid-cols-[auto_1fr] items-start gap-x-4 border-b-[3px] border-ink">
       <span
         className={`display text-[84px] leading-[0.8] ${core ? "text-cobalt" : "text-cobalt/80"}`}
       >
         {n}
       </span>
-      <span className="display pt-[3px] text-[32px] leading-[1] text-ink">
-        {children}
+      <span className="block">
+        <span className="mono block text-[13px] font-semibold uppercase tracking-[0.18em] text-ink-3">
+          There is a need to
+        </span>
+        <span
+          className={`display mt-[2px] block text-[54px] leading-[0.9] ${core ? "bg-signal px-2 text-cobalt" : "text-cobalt"} w-fit`}
+        >
+          {verb}
+        </span>
+        <span className="display mt-[2px] block text-[26px] leading-[1] text-ink">
+          {rest}
+        </span>
       </span>
     </div>
   );
@@ -366,7 +379,7 @@ export default function S4Architects() {
         className="mt-[44px] grid gap-x-[40px]"
         style={{
           gridTemplateColumns: "300px 340px 380px 1fr",
-          gridTemplateRows: "auto auto 284px auto",
+          gridTemplateRows: "auto auto 268px auto",
           rowGap: 22,
         }}
       >
@@ -426,15 +439,13 @@ export default function S4Architects() {
 
         {/* ── Row 1: titles ── */}
         <div className="rise" style={at(250)}>
-          <Title n="01">Expanding sources of inspiration</Title>
+          <Title n="01" verb="Expand" rest="sources of inspiration" />
         </div>
         <div className="rise" style={at(450)}>
-          <Title n="02">Designing with context</Title>
+          <Title n="02" verb="Design" rest="with context" />
         </div>
         <div className="rise" style={at(650)}>
-          <Title n="03" core>
-            Beyond AI visualisation
-          </Title>
+          <Title n="03" verb="Go beyond" rest="basic AI visualisation" core />
         </div>
 
         {/* ── Row 2: what we heard ── */}
