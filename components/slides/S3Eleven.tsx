@@ -379,9 +379,9 @@ export default function S3Eleven() {
         style={at(1200)}
       >
         <BotMascot tools className="h-[92px] w-auto" />
-        <div className="hand whitespace-nowrap pb-1 text-[44px] leading-[1.05] text-cobalt">
-          We chose architecture for its creative potential, not simply our
-          existing expertise.
+        <div className="hand whitespace-nowrap pb-1 text-[40px] leading-[1.05] text-cobalt">
+          We chose architecture for its untapped creative potential, despite not
+          having existing expertise in this domain.
           <svg
             viewBox="0 0 600 14"
             preserveAspectRatio="none"
