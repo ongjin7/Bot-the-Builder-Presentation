@@ -40,6 +40,10 @@ The deck makes **no AI or API calls**. All images are pre-sized WebP files in `p
   - **LAUNCH BOT THE BUILDER →** opens the live app in a new tab.
   - **View prepared demo** opens `/backup` in a new tab: the saved outputs of the app's three demo journeys, with links that replay each journey in the app's Demo Mode.
 
+## Exporting a PDF
+
+Open the deck with `?export` (for example `http://localhost:3000/?export#/1`). Export mode hides the on-screen controls, removes drop shadows and shows every animation in its final frame. Screenshot each slide at 2× (3840 × 2160) and combine the images into a PDF. An image-based PDF looks identical in Preview, iOS Files, Books and Keynote.
+
 Speaker notes are in `docs/SPEAKER-NOTES.md`, the demo script is in `docs/WALKTHROUGH.md`, and the sources are in `docs/EVIDENCE.md`. Read EVIDENCE.md's *Please confirm* list before presenting.
 
 ## Local development

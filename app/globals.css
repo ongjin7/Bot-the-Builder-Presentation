@@ -268,3 +268,13 @@ body {
   .bp-draw * { animation: none !important; stroke-dashoffset: 0; }
   .rv { transition: none; }
 }
+
+/* Export mode (?export): flat rendering for PDF and image export (e.g. reliable on iOS). */
+.export .deck-chrome { display: none !important; }
+.export *,
+.export *::before,
+.export *::after { box-shadow: none !important; text-shadow: none !important; }
+.export [class*="drop-shadow"] { filter: none !important; }
+.export *,
+.export *::before,
+.export *::after { animation-duration: 0s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
